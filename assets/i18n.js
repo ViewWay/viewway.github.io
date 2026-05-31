@@ -243,7 +243,7 @@ const translations = {
     "de": "15 Crates, Full-Stack (Rust-Backend + React-Frontend), LLM-Integration",
     "es": "15 crates, full-stack (backend Rust + frontend React), integración LLM"
   },
-  "proj_nexus_what": {
+  "proj_hiver_what": {
     "en": "A high-availability web framework with custom io-uring async runtime, 58 crates covering HTTP, data layer, observability, and Web3.",
     "zh-CN": "一个高可用Web框架，自研io-uring异步运行时，58个crate覆盖HTTP、数据层、可观测性和Web3。",
     "zh-TW": "一個高可用Web框架，自研io-uring異步運行時，58個crate覆蓋HTTP、資料層、可觀測性和Web3。",
@@ -253,7 +253,7 @@ const translations = {
     "de": "Ein hochverfügbares Web-Framework mit benutzerdefiniertem io-uring Async-Runtime, 58 Crates für HTTP, Daten, Observability und Web3.",
     "es": "Un framework web de alta disponibilidad con runtime async io-uring personalizado, 58 crates cubriendo HTTP, datos, observabilidad y Web3."
   },
-  "proj_nexus_features": {
+  "proj_hiver_features": {
     "en": "Custom async runtime, circuit breaker, distributed tracing, ORM, i18n, 220K+ lines",
     "zh-CN": "自定义异步运行时, 熔断器, 分布式追踪, ORM, 国际化, 220K+行",
     "zh-TW": "自定義異步運行時, 熔斷器, 分散式追蹤, ORM, 國際化, 220K+行",
@@ -512,7 +512,7 @@ const translations = {
     "en": "UCEF: Universal Context Extension Framework", "zh-CN": "UCEF：通用上下文扩展框架", "zh-TW": "UCEF：通用上下文擴展框架", "ja": "UCEF：汎用コンテキスト拡張フレームワーク",
     "ko": "UCEF: 범용 컨텍스트 확장 프레임워크", "fr": "UCEF : Framework d'extension de contexte universel", "de": "UCEF: Universelles Kontexterweiterungs-Framework", "es": "UCEF: Framework de extensión de contexto universal"
   },
-  "proj_nexus_short": {
+  "proj_hiver_short": {
     "en": "Production-grade Rust web framework with custom io-uring async runtime, 58 crates, 220K+ lines.",
     "zh-CN": "生产级Rust Web框架，自研io-uring异步运行时，58个crate，220K+行。",
     "zh-TW": "生產級Rust Web框架，自研io-uring異步運行時，58個crate，220K+行。",
@@ -626,7 +626,7 @@ const translations = {
     "de": "Modellunabhängiges Framework, das jedem LLM ermöglicht, Dokumente weit über sein Kontextfenster hinaus zu verarbeiten. +10,3% (GLM-4) und +19,3% (DeepSeek-v3) Verbesserung auf LongBench.",
     "es": "Framework agnóstico que permite a cualquier LLM procesar documentos que exceden su ventana de contexto. Mejora de +10.3% (GLM-4) y +19.3% (DeepSeek-v3) sobre RAG base en LongBench."
   },
-  "cv_nexus_detail": {
+  "cv_hiver_detail": {
     "en": "High-availability web framework with custom io-uring async runtime. 58 crates covering HTTP server, data layer (ORM, connection pool), observability (tracing, metrics), i18n, and Web3. 220K+ lines of Rust.",
     "zh-CN": "高可用Web框架，自研io-uring异步运行时。58个crate覆盖HTTP服务器、数据层（ORM、连接池）、可观测性（追踪、指标）、国际化和Web3。220K+行Rust。",
     "zh-TW": "高可用Web框架，自研io-uring異步運行時。58個crate覆蓋HTTP伺服器、資料層（ORM、連接池）、可觀測性（追蹤、指標）、國際化和Web3。220K+行Rust。",

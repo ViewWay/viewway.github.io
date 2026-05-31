@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiver — Production-Grade Rust Web Framework</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+/* ═══════════════════════════════════════════════════════
+   Hiver Documentation — Spring / Salvo Inspired
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --sidebar-w: 260px;
+  --nav-h: 56px;
+  --bg: #0b0d17;
+  --bg-card: #111322;
+  --bg-code: #0d0f1a;
+  --border: rgba(255,255,255,0.06);
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --accent: #818cf8;
+  --accent2: #a78bfa;
+  --accent-bg: rgba(99,102,241,0.08);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.7; font-size: 16px; overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent2); }
+code {
+  font-family: "SF Mono","Fira Code","Cascadia Code",Consolas,monospace;
+  font-size: 0.88em; background: var(--accent-bg); padding: 2px 6px;
+  border-radius: 4px; color: var(--accent2);
+}
+pre { margin: 16px 0; }
+
+/* ── Top Nav ─────────────────────────────────────────── */
+.hv-topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h); display: flex; align-items: center;
+  padding: 0 32px; gap: 32px;
+  background: rgba(11,13,23,0.88); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.hv-topnav-brand {
+  font-size: 1.25em; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; text-decoration: none; white-space: nowrap;
+}
+.hv-topnav-links { display: flex; gap: 20px; align-items: center; }
+.hv-topnav-links a {
+  color: var(--text-dim); font-weight: 500; font-size: 0.9em;
+  transition: color 0.2s;
+}
+.hv-topnav-links a:hover, .hv-topnav-links a.active { color: var(--accent2); }
+.hv-topnav-spacer { flex: 1; }
+.hv-topnav-right { display: flex; align-items: center; gap: 12px; }
+.hv-topnav-right a {
+  color: var(--text-dim); font-size: 0.9em; font-weight: 500;
+  padding: 6px 16px; border-radius: 8px; border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.hv-topnav-right a:hover { border-color: var(--accent); color: var(--accent2); }
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.hv-sidebar {
+  position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+  width: var(--sidebar-w); z-index: 100; overflow-y: auto;
+  padding: 24px 0 48px; border-right: 1px solid var(--border);
+  background: var(--bg);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparent;
+}
+.hv-sidebar::-webkit-scrollbar { width: 4px; }
+.hv-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.hv-sidebar-group { margin-bottom: 8px; }
+.hv-sidebar-group-title {
+  padding: 8px 24px; font-size: 0.72em; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim);
+}
+.hv-sidebar a {
+  display: block; padding: 6px 24px; color: var(--text-dim);
+  font-size: 0.88em; font-weight: 500; transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.hv-sidebar a:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+.hv-sidebar a.active {
+  color: var(--accent2); border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ── Main Content ────────────────────────────────────── */
+.hv-main {
+  margin-left: var(--sidebar-w); padding-top: var(--nav-h);
+  min-height: 100vh;
+}
+.hv-content {
+  max-width: 860px; margin: 0 auto; padding: 48px 48px 120px;
+}
+
+/* ── Hero Banner ─────────────────────────────────────── */
+.hv-hero-banner {
+  padding: 80px 48px 64px; text-align: center; position: relative;
+  background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(99,102,241,0.1) 0%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+.hv-hero-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%236366f1' fill-opacity='0.025'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2l2 3.5-2 3z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hv-hero-badge {
+  display: inline-block; padding: 6px 18px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent2);
+  font-size: 0.82em; font-weight: 600; margin-bottom: 20px;
+  border: 1px solid rgba(99,102,241,0.2);
+}
+.hv-hero-banner h1 {
+  font-size: 3.5em; font-weight: 900; letter-spacing: -0.04em;
+  color: #fff; position: relative; z-index: 1; margin-bottom: 16px;
+}
+.hv-hero-banner .hv-hero-sub {
+  font-size: 1.15em; color: var(--text-dim); max-width: 640px;
+  margin: 0 auto 32px; line-height: 1.7; position: relative; z-index: 1;
+}
+.hv-hero-actions {
+  display: flex; gap: 12px; justify-content: center;
+  position: relative; z-index: 1; flex-wrap: wrap;
+}
+.hv-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 24px; border-radius: 10px; font-weight: 600;
+  font-size: 0.92em; transition: all 0.25s; cursor: pointer; text-decoration: none;
+}
+.hv-btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff; border: none;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+}
+.hv-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(99,102,241,0.45); color: #fff; }
+.hv-btn-outline {
+  background: transparent; color: var(--accent2);
+  border: 1px solid rgba(167,139,250,0.3);
+}
+.hv-btn-outline:hover { background: var(--accent-bg); border-color: var(--accent2); color: var(--accent2); }
+
+/* ── Stats Strip ─────────────────────────────────────── */
+.hv-stats-strip {
+  display: flex; justify-content: center; gap: 48px; padding: 32px 0;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.hv-stats-strip .hv-stat { text-align: center; }
+.hv-stats-strip .hv-stat-num {
+  font-size: 2em; font-weight: 800; display: block;
+  background: linear-gradient(135deg, #818cf8, #c4b5fd);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hv-stats-strip .hv-stat-label { font-size: 0.85em; color: var(--text-dim); }
+
+/* ── Section Typography ──────────────────────────────── */
+.hv-section { margin-bottom: 72px; scroll-margin-top: 80px; }
+.hv-section h2 {
+  font-size: 1.8em; font-weight: 700; color: #fff;
+  margin-bottom: 12px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.hv-section h3 {
+  font-size: 1.25em; font-weight: 600; color: #fff;
+  margin: 32px 0 10px;
+}
+.hv-section p { margin: 10px 0; color: var(--text); line-height: 1.8; }
+.hv-section ul, .hv-section ol { margin: 10px 0; padding-left: 24px; }
+.hv-section li { margin: 6px 0; color: var(--text); line-height: 1.7; }
+.hv-section li::marker { color: var(--accent); }
+
+/* ── Code Block ──────────────────────────────────────── */
+.hv-codeblock {
+  background: var(--bg-code); border-radius: 12px; padding: 20px 24px;
+  overflow-x: auto; font-family: "SF Mono","Fira Code",Consolas,monospace;
+  font-size: 0.85em; line-height: 1.65; white-space: pre;
+  border: 1px solid var(--border); position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2); margin: 16px 0;
+}
+.hv-codeblock .kw { color: #ff7b72; }
+.hv-codeblock .fn { color: #d2a8ff; }
+.hv-codeblock .str { color: #a5d6ff; }
+.hv-codeblock .cm { color: #6e7681; font-style: italic; }
+.hv-codeblock .ty { color: #ffa657; }
+.hv-codeblock .op { color: #c9d1d9; }
+.hv-codeblock .mac { color: #79c0ff; }
+.hv-codeblock-label {
+  position: absolute; top: 10px; right: 14px;
+  font-size: 0.72em; color: #6e7681;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.hv-code-title {
+  font-size: 0.9em; color: var(--text-dim); margin: 20px 0 6px;
+  font-weight: 600;
+}
+
+/* ── Feature Grid ────────────────────────────────────── */
+.hv-feature-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px; margin: 20px 0;
+}
+.hv-feature-card {
+  background: var(--bg-card); border-radius: 12px; padding: 24px;
+  border: 1px solid var(--border); transition: border-color 0.2s;
+}
+.hv-feature-card:hover { border-color: rgba(99,102,241,0.3); }
+.hv-feature-card .hv-fc-icon { font-size: 2em; margin-bottom: 12px; display: block; }
+.hv-feature-card h4 { color: #fff; font-size: 1.05em; margin-bottom: 8px; }
+.hv-feature-card p { color: var(--text-dim); font-size: 0.9em; margin: 0; line-height: 1.65; }
+
+/* ── Architecture Diagram ────────────────────────────── */
+.hv-arch-diagram {
+  background: var(--bg-code); border-radius: 12px; padding: 24px 28px;
+  font-family: "SF Mono","Fira Code",Consolas,monospace;
+  font-size: 0.78em; line-height: 1.45; overflow-x: auto;
+  white-space: pre; color: var(--text-dim); margin: 16px 0;
+  border: 1px solid var(--border); box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+
+/* ── Crate Tags ──────────────────────────────────────── */
+.hv-crate-group { margin: 16px 0; }
+.hv-crate-group h4 {
+  font-size: 0.92em; color: var(--accent2); font-weight: 600; margin-bottom: 8px;
+}
+.hv-crate-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.hv-crate-tag {
+  background: var(--accent-bg); border: 1px solid rgba(99,102,241,0.15);
+  border-radius: 6px; padding: 4px 10px;
+  font-family: "SF Mono","Fira Code",Consolas,monospace;
+  font-size: 0.8em; color: var(--accent2); transition: all 0.2s;
+}
+.hv-crate-tag:hover { background: rgba(99,102,241,0.15); border-color: var(--accent); }
+
+/* ── Roadmap Timeline ────────────────────────────────── */
+.hv-timeline { list-style: none; padding: 0; margin: 20px 0; }
+.hv-timeline li {
+  display: flex; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hv-timeline li:last-child { border-bottom: none; }
+.hv-phase-num {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85em;
+}
+.hv-phase-body h4 { color: #fff; margin-bottom: 4px; }
+.hv-phase-body p { color: var(--text-dim); font-size: 0.9em; margin: 0; line-height: 1.55; }
+
+/* ── Config Table ────────────────────────────────────── */
+.hv-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9em; }
+.hv-table th {
+  text-align: left; padding: 10px 14px; background: var(--bg-card);
+  color: var(--accent2); font-weight: 600; border-bottom: 2px solid var(--border);
+}
+.hv-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text);
+}
+.hv-table code { font-size: 0.88em; }
+
+/* ── Alert / Tip ─────────────────────────────────────── */
+.hv-alert {
+  padding: 16px 20px; border-radius: 10px; margin: 16px 0;
+  border-left: 3px solid; font-size: 0.92em; line-height: 1.6;
+}
+.hv-alert-info { background: rgba(99,102,241,0.06); border-color: var(--accent); color: var(--text); }
+.hv-alert-tip { background: rgba(52,211,153,0.06); border-color: #34d399; color: var(--text); }
+.hv-alert-warn { background: rgba(251,191,36,0.06); border-color: #fbbf24; color: var(--text); }
+
+/* ── Footer ──────────────────────────────────────────── */
+.hv-footer {
+  padding: 32px; text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.82em;
+}
+.hv-footer a { color: var(--accent); }
+
+/* ── Mobile Toggle ───────────────────────────────────── */
+.hv-menu-btn {
+  display: none; background: none; border: none; color: var(--text);
+  font-size: 1.4em; cursor: pointer; padding: 4px 8px;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hv-sidebar { display: none; }
+  .hv-sidebar.open { display: block; }
+  .hv-main { margin-left: 0; }
+  .hv-menu-btn { display: block; }
+  .hv-hero-banner h1 { font-size: 2.5em; }
+  .hv-content { padding: 32px 20px 80px; }
+  .hv-stats-strip { gap: 24px; }
+  .hv-feature-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .hv-hero-banner { padding: 48px 20px 40px; }
+  .hv-hero-banner h1 { font-size: 2em; }
+  .hv-hero-actions { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Top Navigation ═══ -->
+<nav class="hv-topnav">
+  <button class="hv-menu-btn" onclick="document.querySelector('.hv-sidebar').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+  <a href="/Hiver/" class="hv-topnav-brand">Hiver</a>
+  <div class="hv-topnav-links">
+    <a href="#overview">Overview</a>
+    <a href="#quick-start">Quick Start</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#features">Features</a>
+    <a href="#api">API</a>
+    <a href="#crates">Crates</a>
+  </div>
+  <div class="hv-topnav-spacer"></div>
+  <div class="hv-topnav-right">
+    <a href="https://github.com/ViewWay/hiver">GitHub</a>
+  </div>
+</nav>
+
+<!-- ═══ Sidebar ═══ -->
+<aside class="hv-sidebar">
+  <div class="hv-sidebar-group">
+    <div class="hv-sidebar-group-title">Getting Started</div>
+    <a href="#overview">Overview</a>
+    <a href="#quick-start">Quick Start</a>
+    <a href="#installation">Installation</a>
+    <a href="#hello-world">Hello World</a>
+  </div>
+  <div class="hv-sidebar-group">
+    <div class="hv-sidebar-group-title">Core Concepts</div>
+    <a href="#architecture">Architecture</a>
+    <a href="#thread-per-core">Thread-per-Core</a>
+    <a href="#io-uring">io_uring</a>
+    <a href="#routing">Routing</a>
+    <a href="#middleware">Middleware</a>
+  </div>
+  <div class="hv-sidebar-group">
+    <div class="hv-sidebar-group-title">Features</div>
+    <a href="#features">Feature Overview</a>
+    <a href="#resilience">Resilience</a>
+    <a href="#data-layer">Data Layer</a>
+    <a href="#observability">Observability</a>
+    <a href="#web3">Web3</a>
+  </div>
+  <div class="hv-sidebar-group">
+    <div class="hv-sidebar-group-title">Reference</div>
+    <a href="#api">API Examples</a>
+    <a href="#configuration">Configuration</a>
+    <a href="#crates">Crate Ecosystem</a>
+    <a href="#deployment">Deployment</a>
+  </div>
+  <div class="hv-sidebar-group">
+    <div class="hv-sidebar-group-title">Project</div>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#contributing">Contributing</a>
+  </div>
+</aside>
+
+<!-- ═══ Main Content ═══ -->
+<div class="hv-main">
+
+<!-- ═══ Hero Banner ═══ -->
+<div class="hv-hero-banner">
+  <div class="hv-hero-badge">v0.1.0 &middot; 58 Crates &middot; 220K+ LOC</div>
+  <h1>Hiver</h1>
+  <p class="hv-hero-sub">A production-grade Rust web framework with a custom io_uring async runtime.<br>Thread-per-core architecture for zero-overhead performance.</p>
+  <div class="hv-hero-actions">
+    <a href="#quick-start" class="hv-btn hv-btn-primary">Quick Start &rarr;</a>
+    <a href="#api" class="hv-btn hv-btn-outline">API Reference</a>
+    <a href="https://github.com/ViewWay/hiver" class="hv-btn hv-btn-outline">GitHub</a>
+  </div>
+</div>
+
+<!-- ═══ Stats ═══ -->
+<div class="hv-stats-strip">
+  <div class="hv-stat"><span class="hv-stat-num">58</span><span class="hv-stat-label">Crates</span></div>
+  <div class="hv-stat"><span class="hv-stat-num">220K+</span><span class="hv-stat-label">Lines of Rust</span></div>
+  <div class="hv-stat"><span class="hv-stat-num">8</span><span class="hv-stat-label">Completed Phases</span></div>
+  <div class="hv-stat"><span class="hv-stat-num">3</span><span class="hv-stat-label">OS Backends</span></div>
+</div>
+
+<div class="hv-content">
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Overview
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="overview">
+  <h2>Overview</h2>
+  <p>Hiver is a full-stack Rust web framework designed for production workloads. Unlike frameworks built on top of Tokio or async-std, Hiver ships its own async runtime optimized specifically for web server patterns &mdash; thread-per-core with io_uring as the primary backend.</p>
+  <p>The framework provides everything you need to build and deploy web applications:</p>
+
+  <div class="hv-feature-grid">
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#9889;</span>
+      <h4>Custom Runtime</h4>
+      <p>io_uring (Linux), epoll (Linux fallback), kqueue (macOS/BSD). Thread-per-core, zero lock contention on the hot path.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#127760;</span>
+      <h4>HTTP Stack</h4>
+      <p>HTTP/1.1 parser, TLS, WebSocket, static file serving, cookie/session support. All built from scratch.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128295;</span>
+      <h4>Middleware</h4>
+      <p>CORS, compression, authentication, rate limiting, structured logging, request tracing. Composable pipeline.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128737;</span>
+      <h4>Resilience</h4>
+      <p>Circuit breaker, exponential backoff retry, timeout, bulkhead isolation, fallback. Battle-tested patterns.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128451;</span>
+      <h4>Data Layer</h4>
+      <p>Compile-time ORM, migration runner, async connection pool, Redis cache, first-class PostgreSQL support.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128200;</span>
+      <h4>Observability</h4>
+      <p>OpenTelemetry tracing, Prometheus metrics, structured JSON logging, health check endpoints. Zero config.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128279;</span>
+      <h4>Web3</h4>
+      <p>Ethereum JSON-RPC, ABI encoding/decoding, contract bindings, wallet management, multi-chain support.</p>
+    </div>
+    <div class="hv-feature-card">
+      <span class="hv-fc-icon">&#128736;</span>
+      <h4>Developer Tools</h4>
+      <p>CLI scaffolding, hot-reload dev server, i18n with fluent bindings, TOML config, comprehensive error types.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Quick Start
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="quick-start">
+  <h2>Quick Start</h2>
+  <p>Get up and running in under a minute.</p>
+
+  <h3 id="installation">Installation</h3>
+  <p>Add Hiver to your <code>Cargo.toml</code>:</p>
+  <div class="hv-codeblock"><span class="kw">[dependencies]</span>
+hiver = { version = <span class="str">"0.1"</span>, features = [<span class="str">"full"</span>] }</div>
+
+  <div class="hv-alert hv-alert-tip">
+    <strong>Tip:</strong> The <code>"full"</code> feature enables all crates. For smaller binaries, pick only what you need: <code>"http"</code>, <code>"orm"</code>, <code>"web3"</code>, etc.
+  </div>
+
+  <h3 id="hello-world">Hello World</h3>
+  <div class="hv-codeblock"><span class="hv-codeblock-label">src/main.rs</span><span class="kw">use</span> <span class="op">hiver::prelude::*</span>;
+
+<span class="kw">fn</span> <span class="fn">main</span>() -&gt; <span class="ty">Result</span>&lt;()&gt; {
+    <span class="kw">let</span> app = <span class="fn">App::new</span>()
+        .<span class="fn">route</span>(<span class="str">"/"</span>, <span class="fn">get</span>(<span class="str">"Hello from Hiver!"</span>))
+        .<span class="fn">route</span>(<span class="str">"/api/health"</span>, <span class="fn">get</span>(health_handler))
+        .<span class="fn">middleware</span>(<span class="fn">cors::default</span>())
+        .<span class="fn">middleware</span>(<span class="fn">logger::new</span>());
+
+    <span class="ty">Server</span>::<span class="fn">builder</span>()
+        .<span class="fn">bind</span>(<span class="str">"0.0.0.0:8080"</span>)?
+        .<span class="fn">workers</span>(<span class="ty">num_cpus</span>::<span class="fn">get</span>())
+        .<span class="fn">run</span>(app)
+}
+
+<span class="kw">async fn</span> <span class="fn">health_handler</span>() -&gt; <span class="ty">Json</span>&lt;<span class="ty">HealthResponse</span>&gt; {
+    <span class="ty">Json</span>(<span class="ty">HealthResponse</span> { status: <span class="str">"ok"</span>.into() })
+}</div>
+
+  <p>Run with <code>cargo run</code>, then visit <code>http://localhost:8080</code>.</p>
+
+  <div class="hv-codeblock"><span class="hv-codeblock-label">terminal</span>$ cargo run
+   Compiling hiver-demo v0.1.0
+    Finished dev [unoptimized + debuginfo] target(s) in 2.3s
+     Running target/debug/hiver-demo
+[INFO] Hiver server listening on 0.0.0.0:8080
+[INFO] Workers: 8 (thread-per-core)</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Architecture
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="architecture">
+  <h2>Architecture</h2>
+  <p>Hiver uses a thread-per-core model. Each CPU core runs one dedicated worker thread with its own io_uring instance. There are no shared locks on the hot path &mdash; each thread owns its connections end-to-end.</p>
+
+  <div class="hv-arch-diagram">          Request Flow (Linux io_uring)
+┌──────────────────────────────────────────────────────────┐
+│                      TCP Listener                        │
+│              (SO_REUSEPORT, per-thread)                  │
+└──────────────┬───────────────────────────────┬───────────┘
+               │                               │
+     ┌─────────▼─────────┐           ┌─────────▼─────────┐
+     │   Worker Thread 0  │           │   Worker Thread N  │
+     │  ┌───────────────┐ │           │  ┌───────────────┐ │
+     │  │  io_uring SQ  │ │    ...    │  │  io_uring SQ  │ │
+     │  │  io_uring CQ  │ │           │  │  io_uring CQ  │ │
+     │  └───────┬───────┘ │           │  └───────┬───────┘ │
+     │          │         │           │          │         │
+     │  ┌───────▼───────┐ │           │  ┌───────▼───────┐ │
+     │  │ HTTP Parser   │ │           │  │ HTTP Parser   │ │
+     │  │ Router        │ │           │  │ Router        │ │
+     │  │ Middleware    │ │           │  │ Middleware    │ │
+     │  │ Handler       │ │           │  │ Handler       │ │
+     │  └───────────────┘ │           │  └───────────────┘ │
+     └────────────────────┘           └────────────────────┘</div>
+
+  <h3 id="thread-per-core">Thread-per-Core</h3>
+  <p>Traditional async frameworks (Tokio, async-std) use a shared thread pool with work-stealing. This introduces lock contention and cache bouncing. Hiver takes a different approach:</p>
+  <ul>
+    <li><strong>Zero contention</strong> &mdash; each thread processes its own connections exclusively</li>
+    <li><strong>Cache-friendly</strong> &mdash; data stays on the same CPU core's L1/L2 cache</li>
+    <li><strong>SO_REUSEPORT</strong> &mdash; kernel distributes incoming connections across threads</li>
+    <li><strong>Predictable latency</strong> &mdash; no work-stealing storms under load</li>
+  </ul>
+
+  <h3 id="io-uring">io_uring</h3>
+  <p>On Linux 5.1+, Hiver uses io_uring for all I/O operations. This eliminates the overhead of traditional epoll:</p>
+  <ul>
+    <li><strong>Batched syscalls</strong> &mdash; submit multiple I/O operations in a single system call</li>
+    <li><strong>Kernel-side polling</strong> &mdash; optional <code>IORING_SETUP_SQPOLL</code> for zero-syscall operation</li>
+    <li><strong>Async everything</strong> &mdash; files, sockets, timers, all through the same interface</li>
+    <li><strong>Cross-platform fallback</strong> &mdash; epoll on older Linux, kqueue on macOS/BSD</li>
+  </ul>
+
+  <div class="hv-alert hv-alert-info">
+    <strong>Note:</strong> On macOS and BSD, Hiver automatically falls back to kqueue. The API surface is identical &mdash; your code compiles and runs the same way on all platforms.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Routing & Middleware
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="routing">
+  <h2>Routing &amp; Middleware</h2>
+
+  <h3>Routing</h3>
+  <p>Hiver provides a declarative routing DSL with support for parameters, wildcards, and nested routers:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::prelude::*</span>;
+
+<span class="kw">let</span> app = <span class="fn">App::new</span>()
+    <span class="cm">// Static routes</span>
+    .<span class="fn">route</span>(<span class="str">"/"</span>, <span class="fn">get</span>(index))
+    .<span class="fn">route</span>(<span class="str">"/about"</span>, <span class="fn">get</span>(about))
+
+    <span class="cm">// Path parameters</span>
+    .<span class="fn">route</span>(<span class="str">"/users/:id"</span>, <span class="fn">get</span>(get_user))
+    .<span class="fn">route</span>(<span class="str">"/posts/:slug/comments/:cid"</span>, <span class="fn">get</span>(get_comment))
+
+    <span class="cm">// Wildcard</span>
+    .<span class="fn">route</span>(<span class="str">"/static/**path"</span>, <span class="fn">get</span>(serve_file))
+
+    <span class="cm">// Method grouping</span>
+    .<span class="fn">group</span>(<span class="str">"/api"</span>, |api| {
+        api.<span class="fn">route</span>(<span class="str">"/users"</span>, <span class="fn">get</span>(list_users))
+           .<span class="fn">route</span>(<span class="str">"/users"</span>, <span class="fn">post</span>(create_user))
+           .<span class="fn">route</span>(<span class="str">"/users/:id"</span>, <span class="fn">put</span>(update_user))
+           .<span class="fn">route</span>(<span class="str">"/users/:id"</span>, <span class="fn">delete</span>(delete_user))
+    });</div>
+
+  <h3 id="middleware">Middleware Pipeline</h3>
+  <p>Middleware forms a layered pipeline. Request flows top-to-bottom, response flows bottom-to-top:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::prelude::*</span>;
+
+<span class="kw">let</span> app = <span class="fn">App::new</span>()
+    .<span class="fn">middleware</span>(<span class="fn">logger::new</span>())            <span class="cm">// 1. Request/response logging</span>
+    .<span class="fn">middleware</span>(<span class="fn">cors::default</span>())           <span class="cm">// 2. CORS headers</span>
+    .<span class="fn">middleware</span>(<span class="fn">compress::gzip</span>())          <span class="cm">// 3. Response compression</span>
+    .<span class="fn">middleware</span>(<span class="fn">auth::jwt</span>(<span class="str">"secret"</span>))       <span class="cm">// 4. JWT authentication</span>
+    .<span class="fn">middleware</span>(<span class="fn">limit::per_ip</span>(<span class="ty">100</span>))        <span class="cm">// 5. Rate limiting</span>
+    .<span class="fn">route</span>(<span class="str">"/api/*"</span>, <span class="fn">get</span>(api_handler));</div>
+
+  <div class="hv-alert hv-alert-tip">
+    <strong>Tip:</strong> Order matters. Put logging first so it wraps the entire request lifecycle. Put rate limiting early to reject abuse before it hits heavier middleware.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Features Deep Dive
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="features">
+  <h2>Features</h2>
+
+  <h3 id="resilience">Resilience Patterns</h3>
+  <p>Production systems need more than basic retry logic. Hiver ships with a full resilience stack:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::resilience::{</span><span class="ty">CircuitBreaker</span><span class="op">,</span> <span class="ty">Retry</span><span class="op">,</span> <span class="ty">Bulkhead</span><span class="op">,</span> <span class="ty">Timeout</span><span class="op">}</span>;
+
+<span class="kw">let</span> cb = <span class="ty">CircuitBreaker</span>::<span class="fn">builder</span>()
+    .<span class="fn">failure_threshold</span>(<span class="ty">5</span>)
+    .<span class="fn">reset_timeout</span>(<span class="ty">Duration</span>::<span class="fn">from_secs</span>(<span class="ty">30</span>))
+    .<span class="fn">build</span>();
+
+<span class="kw">let</span> retry = <span class="ty">Retry</span>::<span class="fn">exponential_backoff</span>(<span class="ty">3</span>)
+    .<span class="fn">max_delay</span>(<span class="ty">Duration</span>::<span class="fn">from_secs</span>(<span class="ty">5</span>));
+
+<span class="kw">let</span> bulkhead = <span class="ty">Bulkhead</span>::<span class="fn">new</span>(<span class="ty">20</span>);  <span class="cm">// max 20 concurrent calls</span>
+
+<span class="kw">let</span> client = <span class="ty">HttpClient</span>::<span class="fn">new</span>()
+    .<span class="fn">with</span>(cb)
+    .<span class="fn">with</span>(retry)
+    .<span class="fn">with</span>(bulkhead)
+    .<span class="fn">with</span>(<span class="ty">Timeout</span>::<span class="fn">from_secs</span>(<span class="ty">10</span>));
+
+<span class="kw">let</span> resp = client.<span class="fn">get</span>(<span class="str">"https://api.example.com/data"</span>).<span class="kw">await</span>?;</div>
+
+  <h3 id="data-layer">Data Layer</h3>
+  <p>Hiver includes a type-safe ORM with compile-time query validation:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::orm::*</span>;
+
+<span class="cm">// Define a model</span>
+<span class="kw">derive</span>(<span class="mac">Model</span>)
+<span class="kw">struct</span> <span class="ty">User</span> {
+    <span class="kw">id</span>: <span class="ty">i64</span>,
+    <span class="kw">name</span>: <span class="ty">String</span>,
+    <span class="kw">email</span>: <span class="ty">String</span>,
+    <span class="kw">created_at</span>: <span class="ty">DateTime</span>,
+}
+
+<span class="cm">// Query with type-safe filters</span>
+<span class="kw">let</span> users: <span class="ty">Vec</span>&lt;<span class="ty">User</span>&gt; = <span class="ty">User</span>::<span class="fn">query</span>()
+    .<span class="fn">filter</span>(<span class="str">"email"</span>.<span class="fn">ends_with</span>(<span class="str">"@example.com"</span>))
+    .<span class="fn">order_by</span>(<span class="str">"created_at"</span>, <span class="ty">Desc</span>)
+    .<span class="fn">limit</span>(<span class="ty">50</span>)
+    .<span class="fn">fetch_all</span>(&amp;<span class="kw">mut</span> pool)
+    .<span class="kw">await</span>?;</div>
+
+  <h3 id="observability">Observability</h3>
+  <p>Structured logging, tracing, and metrics are built in:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::telemetry::*</span>;
+
+<span class="cm">// Initialize telemetry (one line)</span>
+<span class="fn">init_telemetry</span>(<span class="ty">TelemetryConfig</span>::default()
+    .<span class="fn">with_otlp_endpoint</span>(<span class="str">"http://localhost:4317"</span>)
+    .<span class="fn">with_prometheus</span>(<span class="ty">9854</span>)
+    .<span class="fn">with_json_logging</span>());
+
+<span class="cm">// Automatic span per request</span>
+<span class="cm">// GET /api/users/42 200 2.3ms trace_id=abc123</span>
+
+<span class="cm">// Custom spans</span>
+<span class="kw">let</span> span = <span class="fn">span</span>(<span class="str">"database_query"</span>);
+span.<span class="fn">set_attribute</span>(<span class="str">"query"</span>, <span class="str">"SELECT * FROM users"</span>);
+span.<span class="fn">set_attribute</span>(<span class="str">"rows"</span>, <span class="ty">42</span>);</div>
+
+  <h3 id="web3">Web3 Integration</h3>
+  <p>Interact with Ethereum chains directly from your handlers:</p>
+
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::web3::*</span>;
+
+<span class="kw">let</span> client = <span class="ty">EthClient</span>::<span class="fn">new</span>(<span class="str">"https://mainnet.infura.io/v3/YOUR_KEY"</span>);
+
+<span class="cm">// Get balance</span>
+<span class="kw">let</span> balance = client.<span class="fn">get_balance</span>(<span class="str">"0x..."</span>).<span class="kw">await</span>?;
+
+<span class="cm">// Call contract</span>
+<span class="kw">let</span> contract = <span class="ty">Contract</span>::<span class="fn">from_abi</span>(<span class="str">"./erc20.json"</span>)?;
+<span class="kw">let</span> name: <span class="ty">String</span> = contract.<span class="fn">call</span>(<span class="str">"name"</span>(), &amp;[]).<span class="kw">await</span>?;
+
+<span class="cm">// Send transaction</span>
+<span class="kw">let</span> tx = client.<span class="fn">send_transaction</span>(<span class="ty">TxRequest</span> {
+    to: <span class="str">"0x..."</span>.<span class="fn">into</span>(),
+    value: <span class="fn">ether</span>(<span class="ty">1</span>),
+    ..<span class="ty">Default::default</span>()
+}).<span class="kw">await</span>?;</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: API Examples
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="api">
+  <h2>API Examples</h2>
+
+  <h3>REST API with JSON</h3>
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::prelude::*</span>;
+<span class="kw">use</span> <span class="op">serde::{Serialize, Deserialize}</span>;
+
+<span class="kw">derive</span>(<span class="mac">Serialize</span>, <span class="mac">Deserialize</span>)
+<span class="kw">struct</span> <span class="ty">CreateUser</span> {
+    <span class="kw">name</span>: <span class="ty">String</span>,
+    <span class="kw">email</span>: <span class="ty">String</span>,
+}
+
+<span class="kw">async fn</span> <span class="fn">create_user</span>(<span class="kw">mut</span> req: <span class="ty">Request</span>) -&gt; <span class="ty">Result</span>&lt;<span class="ty">Json</span>&lt;<span class="ty">User</span>&gt;&gt; {
+    <span class="kw">let</span> body: <span class="ty">CreateUser</span> = req.<span class="fn">json</span>().<span class="kw">await</span>?;
+    <span class="kw">let</span> user = <span class="fn">db::insert_user</span>(&amp;body).<span class="kw">await</span>?;
+    <span class="ty">Ok</span>(<span class="ty">Json</span>(user))
+}
+
+<span class="kw">async fn</span> <span class="fn">list_users</span>(req: <span class="ty">Request</span>) -&gt; <span class="ty">Result</span>&lt;<span class="ty">Json</span>&lt;<span class="ty">Vec</span>&lt;<span class="ty">User</span>&gt;&gt;&gt; {
+    <span class="kw">let</span> page = req.<span class="fn">query</span>(<span class="str">"page"</span>).<span class="fn">unwrap_or</span>(<span class="ty">1</span>);
+    <span class="kw">let</span> users = <span class="fn">db::list_users</span>(page, <span class="ty">20</span>).<span class="kw">await</span>?;
+    <span class="ty">Ok</span>(<span class="ty">Json</span>(users))
+}</div>
+
+  <h3>WebSocket</h3>
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::ws::*</span>;
+
+<span class="kw">async fn</span> <span class="fn">ws_handler</span>(<span class="kw">mut</span> ws: <span class="ty">WebSocket</span>) -&gt; <span class="ty">Result</span>&lt;()&gt; {
+    <span class="kw">while let</span> <span class="ty">Some</span>(msg) = ws.<span class="fn">recv</span>().<span class="kw">await</span>? {
+        <span class="kw">match</span> msg {
+            <span class="ty">Message::Text</span>(text) =&gt; {
+                ws.<span class="fn">send</span>(<span class="ty">Message::Text</span>(<span class="fn">format!</span>(<span class="str">"Echo: {}"</span>, text))).<span class="kw">await</span>?;
+            }
+            <span class="ty">Message::Close</span> =&gt; <span class="kw">break</span>,
+            _ =&gt; {}
+        }
+    }
+    <span class="ty">Ok</span>(())
+}
+
+<span class="cm">// Register</span>
+app.<span class="fn">route</span>(<span class="str">"/ws"</span>, <span class="fn">get</span>(<span class="fn">ws_upgrade</span>(ws_handler)));</div>
+
+  <h3>Static Files</h3>
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::static_files</span>;
+
+<span class="kw">let</span> app = <span class="fn">App::new</span>()
+    .<span class="fn">mount</span>(<span class="str">"/assets"</span>, <span class="fn">static_files::dir</span>(<span class="str">"./public"</span>)
+        .<span class="fn">cache_control</span>(<span class="str">"max-age=31536000"</span>)
+        .<span class="fn">index_file</span>(<span class="str">"index.html"</span>)
+        .<span class="fn">fallback_404</span>());</div>
+
+  <h3>Error Handling</h3>
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::error::*</span>;
+
+<span class="cm">// Custom error type that auto-converts to HTTP responses</span>
+<span class="kw">derive</span>(<span class="mac">ThisError</span>, <span class="mac">HttpError</span>)
+<span class="kw">enum</span> <span class="ty">AppError</span> {
+    <span class="kw">#[error</span>(<span class="str">"User not found"</span>)<span class="kw">]</span>
+    <span class="kw">#[status</span>(<span class="ty">404</span>)<span class="kw">]</span>
+    <span class="ty">NotFound</span>,
+
+    <span class="kw">#[error</span>(<span class="str">"Unauthorized"</span>)<span class="kw">]</span>
+    <span class="kw">#[status</span>(<span class="ty">401</span>)<span class="kw">]</span>
+    <span class="ty">Unauthorized</span>,
+
+    <span class="kw">#[error</span>(<span class="str">"Database error: {0}"</span>)<span class="kw">]</span>
+    <span class="kw">#[status</span>(<span class="ty">500</span>)<span class="kw">]</span>
+    <span class="ty">Database</span>(<span class="ty">String</span>),
+}
+
+<span class="cm">// Handlers return Result&lt;T, AppError&gt;</span>
+<span class="kw">async fn</span> <span class="fn">get_user</span>(req: <span class="ty">Request</span>) -&gt; <span class="ty">Result</span>&lt;<span class="ty">Json</span>&lt;<span class="ty">User</span>&gt;, <span class="ty">AppError</span>&gt; {
+    <span class="kw">let</span> id = req.<span class="fn">param</span>(<span class="str">"id"</span>)?;
+    <span class="kw">let</span> user = <span class="fn">db::find_user</span>(id).<span class="kw">await</span>?
+        .<span class="fn">ok_or</span>(<span class="ty">AppError</span>::<span class="ty">NotFound</span>)?;
+    <span class="ty">Ok</span>(<span class="ty">Json</span>(user))
+}</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Configuration
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="configuration">
+  <h2>Configuration</h2>
+  <p>Hiver uses TOML for configuration. Create a <code>hiver.toml</code> in your project root:</p>
+
+  <div class="hv-codeblock"><span class="hv-codeblock-label">hiver.toml</span><span class="kw">[server]</span>
+<span class="fn">bind</span> = <span class="str">"0.0.0.0:8080"</span>
+<span class="fn">workers</span> = <span class="ty">8</span>                <span class="cm"># defaults to num_cpus</span>
+<span class="fn">backlog</span> = <span class="ty">1024</span>
+<span class="fn">keepalive</span> = <span class="str">"75s"</span>
+<span class="fn">graceful_shutdown_timeout</span> = <span class="str">"30s"</span>
+
+<span class="kw">[tls]</span>
+<span class="fn">cert</span> = <span class="str">"./certs/fullchain.pem"</span>
+<span class="fn">key</span> = <span class="str">"./certs/privkey.pem"</span>
+
+<span class="kw">[logging]</span>
+<span class="fn">level</span> = <span class="str">"info"</span>
+<span class="fn">format</span> = <span class="str">"json"</span>           <span class="cm"># or "pretty" for dev</span>
+
+<span class="kw">[database]</span>
+<span class="fn">url</span> = <span class="str">"postgres://user:pass@localhost/hiver"</span>
+<span class="fn">pool_size</span> = <span class="ty">20</span>
+<span class="fn">connect_timeout</span> = <span class="str">"5s"</span>
+<span class="fn">idle_timeout</span> = <span class="str">"600s"</span>
+
+<span class="kw">[redis]</span>
+<span class="fn">url</span> = <span class="str">"redis://localhost:6379"</span>
+<span class="fn">pool_size</span> = <span class="ty">10</span>
+
+<span class="kw">[cors]</span>
+<span class="fn">origins</span> = [<span class="str">"https://example.com"</span>]
+<span class="fn">methods</span> = [<span class="str">"GET"</span>, <span class="str">"POST"</span>, <span class="str">"PUT"</span>, <span class="str">"DELETE"</span>]
+<span class="fn">max_age</span> = <span class="str">"3600s"</span>
+
+<span class="kw">[rate_limit]</span>
+<span class="fn">requests_per_second</span> = <span class="ty">100</span>
+<span class="fn">burst</span> = <span class="ty">200</span></div>
+
+  <h3>Environment Variable Override</h3>
+  <p>Any config key can be overridden with <code>HIVER_</code> prefix:</p>
+  <div class="hv-codeblock"><span class="hv-codeblock-label">shell</span>$ <span class="fn">export</span> HIVER_SERVER_BIND=<span class="str">"0.0.0.0:3000"</span>
+$ <span class="fn">export</span> HIVER_DATABASE_URL=<span class="str">"postgres://prod:pass@db/hiver"</span>
+$ <span class="fn">export</span> HIVER_LOGGING_LEVEL=<span class="str">"warn"</span></div>
+
+  <h3>Config Reference</h3>
+  <table class="hv-table">
+    <thead>
+      <tr><th>Key</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>server.bind</code></td><td>string</td><td><code>"0.0.0.0:8080"</code></td><td>Listen address</td></tr>
+      <tr><td><code>server.workers</code></td><td>usize</td><td>num_cpus</td><td>Worker thread count</td></tr>
+      <tr><td><code>server.backlog</code></td><td>u32</td><td><code>512</code></td><td>TCP listen backlog</td></tr>
+      <tr><td><code>server.keepalive</code></td><td>duration</td><td><code>"75s"</code></td><td>TCP keepalive interval</td></tr>
+      <tr><td><code>logging.level</code></td><td>string</td><td><code>"info"</code></td><td>Log level: trace/debug/info/warn/error</td></tr>
+      <tr><td><code>logging.format</code></td><td>string</td><td><code>"json"</code></td><td>Log format: json / pretty</td></tr>
+      <tr><td><code>database.pool_size</code></td><td>usize</td><td><code>10</code></td><td>Connection pool size per worker</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Deployment
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="deployment">
+  <h2>Deployment</h2>
+
+  <h3>Docker</h3>
+  <div class="hv-codeblock"><span class="hv-codeblock-label">Dockerfile</span><span class="kw">FROM</span> rust:1.82 <span class="kw">AS</span> builder
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> . .
+<span class="kw">RUN</span> cargo build --release
+
+<span class="kw">FROM</span> debian:bookworm-slim
+<span class="kw">COPY</span> --from=builder /app/target/release/myapp /usr/local/bin/
+<span class="kw">COPY</span> hiver.toml /etc/hiver.toml
+<span class="kw">EXPOSE</span> 8080
+<span class="kw">CMD</span> [<span class="str">"myapp"</span>]</div>
+
+  <h3>Systemd</h3>
+  <div class="hv-codeblock"><span class="hv-codeblock-label">/etc/systemd/system/hiver.service</span><span class="kw">[Unit]</span>
+<span class="fn">Description</span>=Hiver Application
+<span class="fn">After</span>=network.target postgresql.service
+
+<span class="kw">[Service]</span>
+<span class="fn">Type</span>=simple
+<span class="fn">User</span>=hiver
+<span class="fn">ExecStart</span>=/usr/local/bin/myapp --config /etc/hiver.toml
+<span class="fn">Restart</span>=always
+<span class="fn">RestartSec</span>=5
+<span class="fn">Environment</span>=RUST_LOG=info
+
+<span class="kw">[Install]</span>
+<span class="fn">WantedBy</span>=multi-user.target</div>
+
+  <h3>Health Check Endpoint</h3>
+  <div class="hv-codeblock"><span class="kw">use</span> <span class="op">hiver::health</span>;
+
+<span class="kw">let</span> app = <span class="fn">App::new</span>()
+    .<span class="fn">route</span>(<span class="str">"/health"</span>, <span class="fn">get</span>(<span class="fn">health::endpoint</span>()
+        .<span class="fn">check</span>(<span class="str">"database"</span>, <span class="kw">async</span> { db.<span class="fn">ping</span>().<span class="kw">await</span> })
+        .<span class="fn">check</span>(<span class="str">"redis"</span>, <span class="kw">async</span> { redis.<span class="fn">ping</span>().<span class="kw">await</span> })
+    ));</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Crate Ecosystem
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="crates">
+  <h2>Crate Ecosystem</h2>
+  <p>58 crates organized by domain, each with a single responsibility. Use feature flags to pick only what you need.</p>
+
+  <div class="hv-crate-group">
+    <h4>&#9889; Runtime &amp; Async</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-runtime</span>
+      <span class="hv-crate-tag">hiver-io</span>
+      <span class="hv-crate-tag">hiver-uring</span>
+      <span class="hv-crate-tag">hiver-epoll</span>
+      <span class="hv-crate-tag">hiver-kqueue</span>
+      <span class="hv-crate-tag">nadox</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#127760; HTTP</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-http</span>
+      <span class="hv-crate-tag">hiver-http-parser</span>
+      <span class="hv-crate-tag">hiver-router</span>
+      <span class="hv-crate-tag">hiver-server</span>
+      <span class="hv-crate-tag">hiver-tls</span>
+      <span class="hv-crate-tag">hiver-ws</span>
+      <span class="hv-crate-tag">hiver-static</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128295; Middleware</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-middleware</span>
+      <span class="hv-crate-tag">hiver-cors</span>
+      <span class="hv-crate-tag">hiver-compress</span>
+      <span class="hv-crate-tag">hiver-auth</span>
+      <span class="hv-crate-tag">hiver-limit</span>
+      <span class="hv-crate-tag">hiver-logger</span>
+      <span class="hv-crate-tag">hiver-trace</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128737; Resilience</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-circuit-breaker</span>
+      <span class="hv-crate-tag">hiver-retry</span>
+      <span class="hv-crate-tag">hiver-timeout</span>
+      <span class="hv-crate-tag">hiver-bulkhead</span>
+      <span class="hv-crate-tag">hiver-fallback</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128451; Data Layer</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-db</span>
+      <span class="hv-crate-tag">hiver-orm</span>
+      <span class="hv-crate-tag">hiver-migrate</span>
+      <span class="hv-crate-tag">hiver-pool</span>
+      <span class="hv-crate-tag">hiver-redis</span>
+      <span class="hv-crate-tag">hiver-pg</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128200; Observability</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-telemetry</span>
+      <span class="hv-crate-tag">hiver-metrics</span>
+      <span class="hv-crate-tag">hiver-otel</span>
+      <span class="hv-crate-tag">hiver-prometheus</span>
+      <span class="hv-crate-tag">hiver-health</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128279; Web3</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-eth</span>
+      <span class="hv-crate-tag">hiver-web3</span>
+      <span class="hv-crate-tag">hiver-abi</span>
+      <span class="hv-crate-tag">hiver-wallet</span>
+      <span class="hv-crate-tag">hiver-rpc</span>
+    </div>
+  </div>
+  <div class="hv-crate-group">
+    <h4>&#128736; Core &amp; Utilities</h4>
+    <div class="hv-crate-tags">
+      <span class="hv-crate-tag">hiver-core</span>
+      <span class="hv-crate-tag">hiver-config</span>
+      <span class="hv-crate-tag">hiver-cli</span>
+      <span class="hv-crate-tag">hiver-i18n</span>
+      <span class="hv-crate-tag">hiver-error</span>
+      <span class="hv-crate-tag">hiver-bytes</span>
+      <span class="hv-crate-tag">hiver-buf</span>
+      <span class="hv-crate-tag">hiver-test</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Roadmap
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="roadmap">
+  <h2>Roadmap</h2>
+  <p>8 completed phases, from runtime to production data layer.</p>
+
+  <ul class="hv-timeline">
+    <li>
+      <div class="hv-phase-num">1</div>
+      <div class="hv-phase-body">
+        <h4>Custom Async Runtime</h4>
+        <p>io_uring, epoll, kqueue backends with thread-per-core scheduler</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">2</div>
+      <div class="hv-phase-body">
+        <h4>HTTP &amp; Routing</h4>
+        <p>HTTP/1.1 parser, request/response types, routing, static file serving</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">3</div>
+      <div class="hv-phase-body">
+        <h4>Middleware Pipeline</h4>
+        <p>Layered middleware: logging, CORS, compression, authentication, rate limiting</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">4</div>
+      <div class="hv-phase-body">
+        <h4>Resilience Patterns</h4>
+        <p>Circuit breaker, retry with backoff, timeout, bulkhead isolation</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">5</div>
+      <div class="hv-phase-body">
+        <h4>Observability Stack</h4>
+        <p>Structured logging, OpenTelemetry tracing, Prometheus metrics</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">6</div>
+      <div class="hv-phase-body">
+        <h4>Web3 Integration</h4>
+        <p>Ethereum RPC client, ABI bindings, wallet/key management</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">7</div>
+      <div class="hv-phase-body">
+        <h4>Production Hardening</h4>
+        <p>Graceful shutdown, health checks, config management, TLS, i18n, CLI tools</p>
+      </div>
+    </li>
+    <li>
+      <div class="hv-phase-num">8</div>
+      <div class="hv-phase-body">
+        <h4>Data Layer</h4>
+        <p>ORM with migrations, connection pooling, Redis cache, PostgreSQL driver</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: Contributing
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" id="contributing">
+  <h2>Contributing</h2>
+  <p>Hiver is open source and welcomes contributions. Here's how to get started:</p>
+
+  <h3>Development Setup</h3>
+  <div class="hv-codeblock"><span class="hv-codeblock-label">terminal</span><span class="cm"># Clone the repository</span>
+$ git clone https://github.com/ViewWay/hiver.git
+$ <span class="kw">cd</span> hiver
+
+<span class="cm"># Build all crates</span>
+$ cargo build
+
+<span class="cm"># Run tests</span>
+$ cargo test --all
+
+<span class="cm"># Run a specific crate's tests</span>
+$ cargo test -p hiver-http
+
+<span class="cm"># Check formatting and linting</span>
+$ cargo fmt --check
+$ cargo clippy --all-targets -- -D warnings</div>
+
+  <h3>Project Structure</h3>
+  <div class="hv-codeblock">hiver/
+├── crates/
+│   ├── hiver-runtime/      <span class="cm"># Core async runtime</span>
+│   ├── hiver-http/         <span class="cm"># HTTP types and parser</span>
+│   ├── hiver-router/       <span class="cm"># URL routing</span>
+│   ├── hiver-server/       <span class="cm"># Server implementation</span>
+│   ├── hiver-orm/          <span class="cm"># ORM and query builder</span>
+│   ├── hiver-middleware/   <span class="cm"># Middleware trait and pipeline</span>
+│   ├── hiver-circuit-breaker/  <span class="cm"># Resilience: circuit breaker</span>
+│   ├── ...                 <span class="cm"># 50+ more crates</span>
+│   └── hiver/              <span class="cm"># Top-level facade crate</span>
+├── examples/               <span class="cm"># Example applications</span>
+├── docs/                   <span class="cm"># Documentation source</span>
+└── xtask/                  <span class="cm"># Build automation</span></div>
+
+  <div class="hv-alert hv-alert-info">
+    <strong>Note:</strong> Each crate is independently versioned. See the <code>Cargo.toml</code> in each crate directory for its current version and feature flags.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION: CTA
+     ═══════════════════════════════════════════════════════ -->
+<section class="hv-section" style="text-align:center; padding: 48px 0;">
+  <h2 style="border:none; text-align:center;">Start Building with Hiver</h2>
+  <p style="text-align:center;">Explore the source code, read the architecture docs, or start building today.</p>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+    <a href="https://github.com/ViewWay/hiver" class="hv-btn hv-btn-primary">View Source on GitHub</a>
+    <a href="/projects.html" class="hv-btn hv-btn-outline">All Projects</a>
+  </div>
+</section>
+
+</div><!-- .hv-content -->
+
+<!-- ═══ Footer ═══ -->
+<footer class="hv-footer">
+  <p>&copy; 2026 <a href="/">HongLin He</a> &mdash; Hiver Framework &middot; <a href="https://github.com/ViewWay/hiver">GitHub</a></p>
+</footer>
+
+</div><!-- .hv-main -->
+
+<script>
+// Sidebar active link tracking
+(function() {
+  const sections = document.querySelectorAll('.hv-section[id]');
+  const sidebarLinks = document.querySelectorAll('.hv-sidebar a');
+
+  function updateActiveLink() {
+    let current = '';
+    sections.forEach(s => {
+      const top = s.getBoundingClientRect().top;
+      if (top < 120) current = s.id;
+    });
+    sidebarLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+
+  // Close sidebar on mobile when a link is clicked
+  sidebarLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 900) {
+        document.querySelector('.hv-sidebar').classList.remove('open');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
