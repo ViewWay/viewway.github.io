@@ -1242,9 +1242,9 @@ function applyLang(lang) {
   });
 }
 
-function toggleLang() {
+window.toggleLang = function() {
   applyLang(currentLang === 'en' ? 'zh' : 'en');
-}
+};
 
 // Init on load
 applyLang(currentLang);
