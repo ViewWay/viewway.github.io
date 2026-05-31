@@ -128,6 +128,16 @@ const translations = {
     "ja": "最近の動き", "ko": "최근 활동", "fr": "Actualités", "de": "Aktuelles", "es": "Novedades"
   },
   "update_may26": {
+    "en": "Academic Research Skill Pack v2.2 released: 20 agents, 28+ databases, De-AIGC pipeline",
+    "zh-CN": "Academic Research Skill Pack v2.2发布：20个智能体、28+科学数据库、De-AIGC流水线",
+    "zh-TW": "Academic Research Skill Pack v2.2發布：20個智能體、28+科學數據庫、De-AIGC流水線",
+    "ja": "Academic Research Skill Pack v2.2リリース：20エージェント、28+データベース、De-AIGCパイプライン",
+    "ko": "Academic Research Skill Pack v2.2 출시: 20개 에이전트, 28+ 데이터베이스, De-AIGC 파이프라인",
+    "fr": "Academic Research Skill Pack v2.2 publié : 20 agents, 28+ bases de données, pipeline De-AIGC",
+    "de": "Academic Research Skill Pack v2.2 veröffentlicht: 20 Agenten, 28+ Datenbanken, De-AIGC-Pipeline",
+    "es": "Academic Research Skill Pack v2.2 lanzado: 20 agentes, 28+ bases de datos, pipeline De-AIGC"
+  },
+  "update_may26b": {
     "en": "Real benchmark experiments: UCEF on LongBench with GLM-4-flash and DeepSeek-v3",
     "zh-CN": "真实基准实验完成：UCEF在LongBench上使用GLM-4-flash和DeepSeek-v3",
     "zh-TW": "真實基準實驗完成：UCEF在LongBench上使用GLM-4-flash和DeepSeek-v3",
@@ -272,6 +282,26 @@ const translations = {
     "fr": "Parser PEG, compilateur bytecode, GC personnalisé (RC + marquage + générationnel), 42K+ lignes",
     "de": "PEG-Parser, Bytecode-Compiler, benutzerdefiniertes GC (RC + Mark-Sweep + generational), 42K+ Zeilen",
     "es": "Parser PEG, compilador bytecode, GC personalizado (RC + marca-barrido + generacional), 42K+ líneas"
+  },
+  "proj_ars_what": {
+    "en": "An end-to-end academic research skill pack for Claude Code with 20 specialized agents, 28+ scientific databases, 12+ LaTeX venue templates, and 7 non-negotiable Iron Rules.",
+    "zh-CN": "面向Claude Code的端到端学术研究技能包，20个专业智能体、28+科学数据库、12+ LaTeX会议模板、7条不可协商的铁律。",
+    "zh-TW": "面向Claude Code的端到端學術研究技能包，20個專業智能體、28+科學數據庫、12+ LaTeX會議模板、7條不可協商的鐵律。",
+    "ja": "Claude Code向けエンドツーエンド学術研究スキルパック。20の専門エージェント、28+科学データベース、12+ LaTeXテンプレート、7つの鉄則。",
+    "ko": "Claude Code용 엔드투엔드 학술 연구 스킬 팩. 20개 전문 에이전트, 28+ 과학 데이터베이스, 12+ LaTeX 템플릿, 7개 철칙.",
+    "fr": "Un pack de compétences de recherche académique de bout en bout pour Claude Code avec 20 agents spécialisés, 28+ bases de données scientifiques, 12+ modèles LaTeX et 7 Règles de Fer.",
+    "de": "Ein End-to-End-Skillpack für akademische Forschung mit Claude Code: 20 spezialisierte Agenten, 28+ wissenschaftliche Datenbanken, 12+ LaTeX-Templates, 7 eiserne Regeln.",
+    "es": "Un paquete de habilidades de investigación académica integral para Claude Code con 20 agentes especializados, 28+ bases de datos científicas, 12+ plantillas LaTeX y 7 Reglas de Hierro."
+  },
+  "proj_ars_features": {
+    "en": "8-stage pipeline with integrity gates, Material Passport, 5-dimension style calibration, 3-level cross-model verification, De-AIGC",
+    "zh-CN": "8阶段流水线含诚信关卡、Material Passport、5维度风格校准、3级交叉验证、De-AIGC",
+    "zh-TW": "8階段流水線含誠信關卡、Material Passport、5維度風格校準、3級交叉驗證、De-AIGC",
+    "ja": "8段階パイプライン（誠正ゲート付き）、Material Passport、5次元スタイル校正、3レベル相互検証、De-AIGC",
+    "ko": "8단계 파이프라인(무결성 게이트), Material Passport, 5차원 스타일 교정, 3레벨 교차 검증, De-AIGC",
+    "fr": "Pipeline en 8 étapes avec portes d'intégrité, Material Passport, calibration de style en 5 dimensions, vérification croisée en 3 niveaux, De-AIGC",
+    "de": "8-Stufen-Pipeline mit Integrity Gates, Material Passport, 5D-Stil-Kalibrierung, 3-stufige cross-model Verifikation, De-AIGC",
+    "es": "Pipeline de 8 etapas con puertas de integridad, Material Passport, calibración de estilo en 5 dimensiones, verificación cruzada de 3 niveles, De-AIGC"
   },
   "proj_hbe_what": {
     "en": "A production-grade coding enhancement system with 10 specialized agents, 13 skills, and Ralph autonomous loop, supporting 10 languages and 4 AI platforms.",
