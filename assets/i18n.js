@@ -749,6 +749,67 @@ const translations = {
   "cv_download": {
     "en": "Download Full CV (PDF)", "zh-CN": "下载完整简历（PDF）", "zh-TW": "下載完整履歷（PDF）", "ja": "完全な履歴書をダウンロード（PDF）",
     "ko": "전체 이력서 다운로드 (PDF)", "fr": "Télécharger le CV complet (PDF)", "de": "Vollständigen Lebenslauf herunterladen (PDF)", "es": "Descargar CV completo (PDF)"
+  },
+
+  "proj_dlms_what": {
+    "en": "Protocol stack implementations for smart meter communication in 4 languages: Rust, Go, C99, and C++17.",
+    "zh-CN": "4种语言实现的智能电表通信协议栈：Rust、Go、C99和C++17。",
+    "zh-TW": "4種語言實現的智慧電表通信協議棧：Rust、Go、C99和C++17。",
+    "ja": "4言語で実装されたスマートメーター通信プロトコルスタック：Rust、Go、C99、C++17。",
+    "ko": "4개 언어로 구현된 스마트 미터 통신 프로토콜 스택: Rust, Go, C99, C++17.",
+    "fr": "Implémentations de pile protocolaire pour la communication de compteurs intelligents en 4 langages : Rust, Go, C99 et C++17.",
+    "de": "Protokollstapel-Implementierungen für intelligente Zählerkommunikation in 4 Sprachen: Rust, Go, C99 und C++17.",
+    "es": "Implementaciones de pila de protocolo para comunicación de medidores inteligentes en 4 lenguajes: Rust, Go, C99 y C++17."
+  },
+  "proj_dlms_features": {
+    "en": "DLMS/COSEM application layer with HDLC/TCP transport, no_std Rust, zero-malloc C99",
+    "zh-CN": "DLMS/COSEM应用层协议，支持HDLC/TCP传输，no_std Rust，零内存分配C99",
+    "zh-TW": "DLMS/COSEM應用層協議，支持HDLC/TCP傳輸，no_std Rust，零記憶體分配C99",
+    "ja": "HDLC/TCPトランスポートを備えたDLMS/COSEMアプリケーション層、no_std Rust、ゼロmalloc C99",
+    "ko": "HDLC/TCP 전송을 지원하는 DLMS/COSEM 애플리케이션 계층, no_std Rust, 제로 malloc C99",
+    "fr": "Couche applicative DLMS/COSEM avec transport HDLC/TCP, Rust no_std, C99 sans malloc",
+    "de": "DLMS/COSEM Anwendungsschicht mit HDLC/TCP Transport, no_std Rust, zero-malloc C99",
+    "es": "Capa de aplicación DLMS/COSEM con transporte HDLC/TCP, Rust no_std, C99 sin malloc"
+  },
+  "proj_minihes_what": {
+    "en": "Cloud-based intelligent meter reading system with DLMS/COSEM protocol stack integration.",
+    "zh-CN": "基于云的智能抄表系统，集成DLMS/COSEM协议栈。",
+    "zh-TW": "基於雲的智慧抄表系統，集成DLMS/COSEM協議棧。",
+    "ja": "DLMS/COSEMプロトコルスタック統合を備えたクラウドベースのインテリジェント検針システム。",
+    "ko": "DLMS/COSEM 프로토콜 스택 통합을 갖춘 클라우드 기반 지능형 검침 시스템.",
+    "fr": "Système de relevé intelligent basé sur le cloud avec intégration de la pile protocolaire DLMS/COSEM.",
+    "de": "Cloud-basiertes intelligentes Zählerablesesystem mit DLMS/COSEM Protokollstapel-Integration.",
+    "es": "Sistema de lectura inteligente basado en la nube con integración de pila protocolaria DLMS/COSEM."
+  },
+  "proj_minihes_features": {
+    "en": "Multi-communication adapter, energy data management, full-stack application",
+    "zh-CN": "多通信适配器，能源数据管理，全栈应用",
+    "zh-TW": "多通信適配器，能源數據管理，全棧應用",
+    "ja": "マルチ通信アダプタ、エネルギーデータ管理、フルスタックアプリケーション",
+    "ko": "멀티 통신 어댑터, 에너지 데이터 관리, 풀스택 애플리케이션",
+    "fr": "Adaptateur multi-communication, gestion de données énergétiques, application full-stack",
+    "de": "Multi-Kommunikationsadapter, Energiemanagement, Full-Stack-Anwendung",
+    "es": "Adaptador multicomunicación, gestión de datos energéticos, aplicación full-stack"
+  },
+  "proj_rutool_what": {
+    "en": "Using AI to replicate Java's Hutool utility library in Rust with automated test generation.",
+    "zh-CN": "使用AI将Java的Hutool工具库复刻为Rust版本，支持自动测试生成。",
+    "zh-TW": "使用AI將Java的Hutool工具庫複刻為Rust版本，支持自動測試生成。",
+    "ja": "AIを使用してJavaのHutoolユーティリティライブラリをRustに移植し、自動テスト生成をサポート。",
+    "ko": "AI를 사용하여 Java Hutool 유틸리티 라이브러리를 Rust로 복제하고 자동 테스트 생성을 지원.",
+    "fr": "Utilisation de l'IA pour répliquer la bibliothèque utilitaire Hutool de Java en Rust avec génération automatique de tests.",
+    "de": "KI-gestützte Replikation von Java's Hutool-Utility-Bibliothek in Rust mit automatisierter Testgenerierung.",
+    "es": "Uso de IA para replicar la biblioteca utilitaria Hutool de Java en Rust con generación automática de tests."
+  },
+  "proj_rutool_features": {
+    "en": "AI-assisted cross-language porting, automated test generation",
+    "zh-CN": "AI辅助跨语言移植，自动测试生成",
+    "zh-TW": "AI輔助跨語言移植，自動測試生成",
+    "ja": "AI支援のクロス言語移植、自動テスト生成",
+    "ko": "AI 지원 크로스 언어 포팅, 자동 테스트 생성",
+    "fr": "Portage inter-langages assisté par IA, génération automatique de tests",
+    "de": "KI-gestütztes Cross-Language-Porting, automatisierte Testgenerierung",
+    "es": "Portabilidad entre lenguajes asistida por IA, generación automática de tests"
   }
 };
 
