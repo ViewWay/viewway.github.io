@@ -213,7 +213,6 @@ implements <a href="settings/client/HdlcTcpSettings.html" title="org.openmuc.jdl
 <section class="detail" id="sslContext()">
 <h3>sslContext</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/net/ssl/SSLContext.html" title="javax.net.ssl中的类或接口" class="external-link">SSLContext</a></span>&nbsp;<span class="element-name">sslContext</span>()</div>
-<div class="block"><span class="description-from-type-label">从接口复制的说明:&nbsp;<code><a href="settings/client/TcpSettings.html#sslContext()">TcpSettings</a></code></span></div>
 <div class="block">The SSL context of the connection, or <code>null</code> for a plain TCP socket: when set, the TCP transport
  wraps the socket with TLS (JSSE) before the DLMS wrapper/HDLC session layer runs on top, see
  docs/research/tls-transport-research-2026.md. The context carries the key/trust material; the

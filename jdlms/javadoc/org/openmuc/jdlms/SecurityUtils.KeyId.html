@@ -103,6 +103,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">SecurityUtils.KeyId</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Enum.html" title="java.lang中的类或接口" class="external-link">Enum</a>&lt;<a href="SecurityUtils.KeyId.html" title="org.openmuc.jdlms 中的枚举类">SecurityUtils.KeyId</a>&gt;
 implements <a href="datatypes/DlmsEnumeration.html" title="org.openmuc.jdlms.datatypes中的接口">DlmsEnumeration</a></span></div>
+<div class="block">The key slot of the Security Setup object (interface class 64) a key operation addresses: the
+ <code>key_id</code> of the key_transfer method parameter and of the key agreement response, see Blue
+ Book Ed. 16, 4.4.7. Note that the KEK slot (id 3) is not represented here: the KEK never travels
+ over the link, it wraps the keys that do.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -150,10 +154,14 @@ implements <a href="datatypes/DlmsEnumeration.html" title="org.openmuc.jdlms.dat
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keyId()" class="member-name-link">keyId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the <code>key_id</code> slot this constant addresses.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keyName()" class="member-name-link">keyName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the key name as used in the key_transfer method parameter.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SecurityUtils.KeyId.html" title="org.openmuc.jdlms 中的枚举类">SecurityUtils.KeyId</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -246,19 +254,28 @@ implements <a href="datatypes/DlmsEnumeration.html" title="org.openmuc.jdlms.dat
 <section class="detail" id="keyId()">
 <h3>keyId</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">keyId</span>()</div>
+<div class="block">Returns the <code>key_id</code> slot this constant addresses.</div>
+<dl class="notes">
+<dt>返回:</dt>
+<dd>the key slot id (0-2)</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="keyName()">
 <h3>keyName</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a></span>&nbsp;<span class="element-name">keyName</span>()</div>
+<div class="block">Returns the key name as used in the key_transfer method parameter.</div>
+<dl class="notes">
+<dt>返回:</dt>
+<dd>the constant name</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getCode()">
 <h3>getCode</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getCode</span>()</div>
-<div class="block"><span class="description-from-type-label">从接口复制的说明:&nbsp;<code><a href="datatypes/DlmsEnumeration.html#getCode()">DlmsEnumeration</a></code></span></div>
 <div class="block">The numeric code this constant carries on the wire (A-XDR enum value).</div>
 <dl class="notes">
 <dt>指定者:</dt>
