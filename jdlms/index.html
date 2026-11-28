@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jDLMS — Java DLMS/COSEM 协议库（客户端与服务端）</title>
-<meta name="description" content="jDLMS：Java 实现的 DLMS/COSEM 协议库，支持客户端（主站）与服务端（表计），HDLC / M-Bus / TCP / TLS / CoAP 传输。Apache-2.0 许可。">
+<meta name="description" content="jDLMS：Java 实现的 DLMS/COSEM 协议库，支持客户端（主站）与服务端（表计），HDLC / M-Bus / TCP / TLS / CoAP 传输。GPL-3.0-or-later（上游衍生部分）/ Apache-2.0（分支自研代码）。">
 <style>
   :root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --card:#f6f8fa; --border:#d1d9e0; --accent:#0969da; --green:#1a7f37; }
   * { box-sizing:border-box; }
@@ -35,7 +35,7 @@
   <p class="tagline">Java 实现的 DLMS/COSEM 协议库 —— 客户端（主站）与服务端（表计）。<br>
   A DLMS/COSEM protocol library for Java — client (master) and server (meter).</p>
   <div class="badges">
-    <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+    <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-orange" alt="License: GPL-3.0-or-later (work as a whole)"></a>
     <img src="https://img.shields.io/badge/Java-11%2B-blue" alt="Java 11+">
     <img src="https://img.shields.io/badge/Gradle-8.14-green" alt="Gradle 8.14">
     <img src="https://img.shields.io/badge/Protocol-DLMS%2FCOSEM%20·%20GB%20Ed.10%2FEd.12%20·%20BB%20Ed.16-informational" alt="DLMS/COSEM Green Book Ed.10/Ed.12, Blue Book Ed.16">
@@ -53,11 +53,11 @@
       <strong>API 文档 · Javadoc</strong>
       <span>完整 API 参考（Java 11 目标版本）</span>
     </a>
-    <a class="card" href="wiki/zh/">
+    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/zh/README.md">
       <strong>中文 Wiki</strong>
       <span>项目概述、部署分发、测试策略、迁移与兼容性</span>
     </a>
-    <a class="card" href="wiki/en/">
+    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/en/README.md">
       <strong>English Wiki</strong>
       <span>Getting started, contributing, deployment, migration</span>
     </a>
@@ -80,12 +80,12 @@
   </ul>
 
   <h2 id="license">📄 许可证 · License</h2>
-  <p>jDLMS 以 <a href="LICENSE.txt">Apache License 2.0</a> 发布：可商用、可修改、可再分发、可闭源；分发时需保留版权声明、许可证文本与 NOTICE，软件按“原样”提供、不附带担保。
+  <p>本项目是 OpenMUC jDLMS（Copyright 2012-17 Fraunhofer ISE）的分支。上游来源代码为 <strong>GPL-3.0-or-later</strong>（<a href="LICENSE.txt">全文</a>），分支自研代码（版权 2026 ViewWay）为 <strong>Apache-2.0</strong>；只要仓库仍含上游衍生代码，整体以 GPL-3.0-or-later 分发，闭源商用前请阅读 GPL 条款。逐文件来源见仓库中的 <code>license/copyright</code>，清洁室重写计划见 <code>docs/CLEAN_ROOM_PLAN.md</code>。
   Third-party dependencies (jASN1, jRxTx, Bouncy Castle) keep their own licenses — see the <code>license/</code> directory of the repository.</p>
 </main>
 
 <footer>
-  © 2012-17 Fraunhofer ISE · jDLMS contributors · <a href="LICENSE.txt">Apache-2.0</a> ·
+  © 2012-17 Fraunhofer ISE · 2026 ViewWay · <a href="LICENSE.txt">GPL-3.0-or-later</a> (whole work) / Apache-2.0 (fork-authored) ·
   <a href="https://jdlms.is-a.dev">jdlms.is-a.dev</a>
 </footer>
 </body>
