@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jDLMS — Java DLMS/COSEM 协议库（客户端与服务端）</title>
-<meta name="description" content="jDLMS：Java 实现的 DLMS/COSEM 协议库，支持客户端（主站）与服务端（表计），HDLC / M-Bus / TCP / TLS / CoAP 传输。GPL-3.0-or-later（上游衍生部分）/ Apache-2.0（分支自研代码）。">
+<meta name="description" content="jDLMS：Java 实现的 DLMS/COSEM 协议库，支持客户端（主站）与服务端（表计），HDLC / TCP / TLS / CoAP 传输。专有 · All Rights Reserved。">
 <style>
   :root { --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --card:#f6f8fa; --border:#d1d9e0; --accent:#0969da; --green:#1a7f37; }
   * { box-sizing:border-box; }
@@ -35,7 +35,7 @@
   <p class="tagline">Java 实现的 DLMS/COSEM 协议库 —— 客户端（主站）与服务端（表计）。<br>
   A DLMS/COSEM protocol library for Java — client (master) and server (meter).</p>
   <div class="badges">
-    <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-orange" alt="License: GPL-3.0-or-later (work as a whole)"></a>
+    <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-Proprietary-red" alt="License: Proprietary - All Rights Reserved"></a>
     <img src="https://img.shields.io/badge/Java-11%2B-blue" alt="Java 11+">
     <img src="https://img.shields.io/badge/Gradle-8.14-green" alt="Gradle 8.14">
     <img src="https://img.shields.io/badge/Protocol-DLMS%2FCOSEM%20·%20GB%20Ed.10%2FEd.12%20·%20BB%20Ed.16-informational" alt="DLMS/COSEM Green Book Ed.10/Ed.12, Blue Book Ed.16">
@@ -51,19 +51,23 @@
     </a>
     <a class="card" href="javadoc/index.html">
       <strong>API 文档 · Javadoc</strong>
-      <span>完整 API 参考（Java 11 目标版本）</span>
+      <span>公共 API 参考快照（不含 internal 包；编译产物面向 Java 11）</span>
     </a>
-    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/zh/README.md">
+    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/README.md#-中文文档">
       <strong>中文 Wiki</strong>
-      <span>项目概述、部署分发、测试策略、迁移与兼容性</span>
+      <span>架构 wiki 快照（74 篇）：协议分层、传输层、安全机制、服务端开发、部署</span>
     </a>
-    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/en/README.md">
+    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/README.md#-english-docs">
       <strong>English Wiki</strong>
-      <span>Getting started, contributing, deployment, migration</span>
+      <span>Architecture wiki snapshot (55 pages): core concepts, transports, security, server and client API</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/PROTOCOL_COMPLIANCE.md">
       <strong>协议符合性 · Protocol compliance</strong>
       <span>绿皮书 Ed.10/Ed.12、蓝皮书 Ed.16 条款级追溯</span>
+    </a>
+    <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/README.md">
+      <strong>文档索引 · Documentation index</strong>
+      <span>每份文档管什么、改了什么要同步改哪里</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms">
       <strong>GitHub 仓库 · Repository</strong>
@@ -73,19 +77,19 @@
 
   <h2 id="quickstart">🚀 快速开始 · Quick start</h2>
   <ul class="quick">
-    <li>环境：JDK 21（Gradle 工具链），生成代码面向 Java 11。</li>
+    <li>环境：编译用 JDK 21（Gradle 工具链）；编译产物面向 Java 11，运行用 Java 11 或更高。</li>
     <li>构建与测试：<code>./gradlew build</code>；仅单元测试：<code>./gradlew test</code>；集成测试：<code>./gradlew itest</code>。</li>
     <li>控制台示例：<code>./gradlew jarAll</code> 后运行 <code>run-scripts/jdlms-console-client</code> / <code>jdlms-console-server</code>。</li>
     <li>作为依赖引入、客户端与服务端代码示例：见 <a href="user-guide/jdlms-doc.html">用户指南</a> 与仓库 <a href="https://github.com/ViewWay/jdlms#-快速开始">README</a>。</li>
   </ul>
 
   <h2 id="license">📄 许可证 · License</h2>
-  <p>本项目是 OpenMUC jDLMS（Copyright 2012-17 Fraunhofer ISE）的分支。上游来源代码为 <strong>GPL-3.0-or-later</strong>（<a href="LICENSE.txt">全文</a>），分支自研代码（版权 2026 ViewWay）为 <strong>Apache-2.0</strong>；只要仓库仍含上游衍生代码，整体以 GPL-3.0-or-later 分发，闭源商用前请阅读 GPL 条款。逐文件来源见仓库中的 <code>license/copyright</code>，清洁室重写计划见 <code>docs/CLEAN_ROOM_PLAN.md</code>。
+  <p>本项目整体为<strong>专有软件 · All Rights Reserved</strong>（版权 2026 ViewWay），完整条款见 <a href="LICENSE.txt">LICENSE.txt</a>。未经 ViewWay 事先书面授权，任何人不得使用、复制、修改本项目，或制作、分发衍生版本。逐文件来源见仓库中的 <code>license/copyright</code> 与 <code>license/provenance/</code>。
   Third-party dependencies (jASN1, jRxTx, Bouncy Castle) keep their own licenses — see the <code>license/</code> directory of the repository.</p>
 </main>
 
 <footer>
-  © 2012-17 Fraunhofer ISE · 2026 ViewWay · <a href="LICENSE.txt">GPL-3.0-or-later</a> (whole work) / Apache-2.0 (fork-authored) ·
+  © 2026 ViewWay · <a href="LICENSE.txt">Proprietary · All Rights Reserved</a> ·
   <a href="https://jdlms.is-a.dev">jdlms.is-a.dev</a>
 </footer>
 </body>

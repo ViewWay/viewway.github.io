@@ -7,404 +7,291 @@
 <meta name="generator" content="Asciidoctor 2.0.18">
 <title>jDLMS User Guide</title>
 <style>
-/*
- * AsciiDoc 'volnitsky' theme for xhtml11 and html5 backends.
- * Based on css from http://volnitsky.com, which was in turn based on default
- * theme from AsciiDoc
- *
- * FIXME: The styling is still a bit rough in places.
- *
- */
+/* The stylesheet of the jDLMS user guide: typography for the HTML the build renders from the
+   documents of this directory. The build embeds this file into the rendered HTML. */
 
-/* Default font. */
+html {
+  font-size: 100%;
+}
+
 body {
-  font-family: Helvetica, sans-serif;
-  max-width:62.5em;
-  margin: auto;
-}
-
-/* Title font. */
-
-h1, h2, h3, h4, h5, h6 {
-    clear: both;
-    font-family: Helvetica, serif;
-    line-height: 1.3;
-}
-
-a {
-    border-bottom: 1px dotted #999999;
-    color: #378f03 !important;
-    text-decoration: none !important;
-}
-a:hover {
-    border-bottom: 1px solid #378f03;
-    color: #378f03 !important;
-    text-decoration: none !important;
-}
-
-em {
-  font-style: italic;
-  color: #4E4E4E;
-}
-
-strong {
-  font-weight: bold;
-  color: #000000;
-}
-
-
-div.sectionbody {
-/*  margin-left: 0;*/
-}
-
-hr {
-  border: 1px solid #575757;
-}
-
-
-pre {
-  padding: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: #24303a;
   margin: 0;
-}
-
-#author {
-  color: #575757;
-  font-weight: bold;
-  font-size: 1.1em;
-}
-
-#footer {
-  font-size: small;
-  padding-top: 0.5em;
-  margin-top: 4.0em;
-}
-
-#footer-text {
-  float: left;
-  padding-bottom: 0.5em;
-}
-
-#footer-badges {
-  float: right;
-  padding-bottom: 0.5em;
-}
-
-#preamble {
-  margin-top: 1.5em;
-  margin-bottom: 1.5em;
-}
-
-div.tableblock, div.imageblock, div.exampleblock, div.verseblock,
-div.quoteblock, div.literalblock, div.listingblock, div.sidebarblock,
-div.admonitionblock {
-  margin-top: 1.5em;
-  margin-bottom: 1.5em;
-}
-
-div.admonitionblock {
-  margin-top: 2.5em;
-  margin-bottom: 2.5em;
-}
-
-div.content { /* Block element content. */
   padding: 0;
+  background: #ffffff;
 }
 
-/* Block element titles. */
-div.title, caption.title {
-  color: #575757;
-  font-weight: bold;
-  text-align: left;
-  margin-top: 1.0em;
-  margin-bottom: 0.5em;
-}
-div.title + * {
-  margin-top: 0;
-}
-
-td div.title:first-child {
-  margin-top: 0.0em;
-}
-div.content div.title:first-child {
-  margin-top: 0.0em;
-}
-div.content + div.title {
-  margin-top: 0.0em;
-}
-
-div.sidebarblock > div.content {
-  background: #ffffee;
-  border: 1px solid silver;
-  padding: 0.5em;
-}
-
-div.listingblock > div.content {
-  border: 1px solid silver;
-  background: #f4f4f4;
-  padding: 0.5em;
-}
-
-div.quoteblock {
-  padding-left: 2.0em;
-  margin-right: 10%;
-}
-div.quoteblock > div.attribution {
-  padding-top: 0.5em;
-  text-align: right;
-}
-
-div.verseblock {
-  padding-left: 2.0em;
-  margin-right: 10%;
-}
-div.verseblock > pre.content {
-  font-family: inherit;
-}
-div.verseblock > div.attribution {
-  padding-top: 0.75em;
-  text-align: left;
-}
-/* DEPRECATED: Pre version 8.2.7 verse style literal block. */
-div.verseblock + div.attribution {
-  text-align: left;
-}
-
-div.admonitionblock .icon {
-  vertical-align: top;
-  font-size: 1.1em;
-  font-weight: bold;
-  text-decoration: underline;
-  color: #575757;
-  padding-right: 0.5em;
-}
-div.admonitionblock td.content {
-  padding-left: 0.5em;
-  border-left: 2px solid silver;
-}
-
-div.exampleblock > div.content {
-  border-left: 2px solid silver;
-  padding: 0.5em;
-}
-
-div.imageblock div.content { padding-left: 0; }
-span.image img { border-style: none; }
-a.image:visited { color: white; }
-
-dl {
-  margin-top: 0.8em;
-  margin-bottom: 0.8em;
-}
-dt {
-  margin-top: 0.5em;
-  margin-bottom: 0;
-  font-style: normal;
-  color: #575757;
-}
-dd > *:first-child {
-  margin-top: 0.1em;
-}
-
-ul, ol {
-    list-style-position: outside;
-}
-ol.arabic {
-  list-style-type: decimal;
-}
-ol.loweralpha {
-  list-style-type: lower-alpha;
-}
-ol.upperalpha {
-  list-style-type: upper-alpha;
-}
-ol.lowerroman {
-  list-style-type: lower-roman;
-}
-ol.upperroman {
-  list-style-type: upper-roman;
-}
-
-div.compact ul, div.compact ol,
-div.compact p, div.compact p,
-div.compact div, div.compact div {
-  margin-top: 0.1em;
-  margin-bottom: 0.1em;
-}
-
-div.tableblock > table {
-  border: 3px solid #575757;
-}
-thead {
-  font-weight: bold;
-  color: #575757;
-}
-tfoot {
-  font-weight: bold;
-}
-td > div.verse {
-  white-space: pre;
-}
-p.table {
-  margin-top: 0;
-}
-/* Because the table frame attribute is overriden by CSS in most browsers. */
-div.tableblock > table[frame="void"] {
-  border-style: none;
-}
-div.tableblock > table[frame="hsides"] {
-  border-left-style: none;
-  border-right-style: none;
-}
-div.tableblock > table[frame="vsides"] {
-  border-top-style: none;
-  border-bottom-style: none;
-}
-
-
-div.hdlist {
-  margin-top: 0.8em;
-  margin-bottom: 0.8em;
-}
-div.hdlist tr {
-  padding-bottom: 15px;
-}
-dt.hdlist1.strong, td.hdlist1.strong {
-  font-weight: bold;
-}
-td.hdlist1 {
-  vertical-align: top;
-  font-style: normal;
-  padding-right: 0.8em;
-  color: #575757;
-}
-td.hdlist2 {
-  vertical-align: top;
-}
-div.hdlist.compact tr {
-  margin: 0;
-  padding-bottom: 0;
-}
-
-.comment {
-  background: yellow;
-}
-
-@media print {
-  #footer-badges { display: none; }
+/* table of contents on the left */
+#toc {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20rem;
+  height: 100%;
+  overflow-y: auto;
+  background: #f4f7fa;
+  border-right: 1px solid #d7dfe7;
+  padding: 1.2em 1em;
+  box-sizing: border-box;
 }
 
 #toctitle {
-  color: #575757;
-  font-size: 1.2em;
+  font-size: 1.05em;
   font-weight: bold;
-  margin-top: 1.0em;
-  margin-bottom: 0.1em;
+  color: #1e3a5f;
+  margin: 0 0 0.6em 0;
 }
 
-div.toclevel1, div.toclevel2, div.toclevel3, div.toclevel4 { margin-top: 0; margin-bottom: 0; }
-div.toclevel1 { margin-top: 0.3em; margin-left: 0; font-size: 1.0em; }
-div.toclevel2 { margin-top: 0.25em; margin-left: 2em; font-size: 0.9em; }
-div.toclevel3 { margin-left: 4em; font-size: 0.8em; }
-div.toclevel4 { margin-left: 6em; font-size: 0.8em; }
-
-
-
-.monospaced, tt, div.listingblock > div.content {
-  font-family:  Consolas, "Andale Mono", "Courier New", monospace;
-  color: #004400;
-  background: #f4f4f4;
-  max-width: 80em;
-  line-height: 1.2em;
+#toc ul {
+  margin: 0;
+  padding-left: 1em;
+  list-style: none;
 }
 
-.paragraph p  {
-  line-height: 1.5em;
-  margin-top: 1em;
+#toc ul ul {
+  font-size: 0.95em;
 }
 
-/*.paragraph p, li, dd, .content { max-width: 85em; }
-.admonitionblock               { max-width: 35em; }*/
-
-div.sectionbody div.ulist > ul > li {
-  list-style-type: square;
-  color: #aaa;
+#toc a {
+  color: #2e5077;
+  text-decoration: none;
 }
-  div.sectionbody div.ulist >  ul > li > * {
-    color: black;
-    /*font-size: 50%;*/
-  }
 
-
-div.sectionbody div.ulist > ul > li div.ulist > ul > li {
-  color: #ccd ;
+#toc a:hover {
+  text-decoration: underline;
 }
-  div.sectionbody div.ulist > ul > li div.ulist > ul > li > * {
-    color: black ;
-  }
 
-/*
- * html5 specific
- *
- * */
-
-table.tableblock {
-  margin-top: 1.0em;
-  margin-bottom: 1.5em;
+#header,
+#content,
+#footer {
+  margin-left: 20rem;
+  padding: 0 2.5em 0 2em;
+  max-width: 46rem;
 }
-thead, p.tableblock.header {
+
+h1, h2, h3, h4, h5, h6 {
   font-weight: bold;
-  color: #575757;
+  color: #1e3a5f;
+  line-height: 1.25;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
 }
-p.tableblock {
+
+h1 {
+  font-size: 1.9em;
+  border-bottom: 2px solid #1e3a5f;
+  padding-bottom: 0.2em;
   margin-top: 0;
 }
-table.tableblock {
-  border-width: 3px;
-  border-spacing: 0px;
-  border-style: solid;
-  border-color: #575757;
+
+h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid #c8d4de;
+  padding-bottom: 0.15em;
+}
+
+h3 {
+  font-size: 1.22em;
+}
+
+h4 {
+  font-size: 1.08em;
+}
+
+h5, h6 {
+  font-size: 1em;
+}
+
+p {
+  margin: 0.6em 0;
+}
+
+a {
+  color: #1c6ea4;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong {
+  color: #17252e;
+}
+
+/* lists */
+ul, ol {
+  padding-left: 1.6em;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+/* tables */
+table {
   border-collapse: collapse;
-}
-th.tableblock, td.tableblock {
-  border-width: 1px;
-  padding: 4px;
-  border-style: solid;
-  border-color: #575757;
+  margin: 1em 0;
+  font-size: 0.92em;
+  width: 100%;
 }
 
-table.tableblock.frame-topbot {
-  border-left-style: hidden;
-  border-right-style: hidden;
-}
-table.tableblock.frame-sides {
-  border-top-style: hidden;
-  border-bottom-style: hidden;
-}
-table.tableblock.frame-none {
-  border-style: hidden;
-}
-
-th.tableblock.halign-left, td.tableblock.halign-left {
+table th, table td {
+  border: 1px solid #c8d4de;
+  padding: 0.35em 0.6em;
   text-align: left;
-}
-th.tableblock.halign-center, td.tableblock.halign-center {
-  text-align: center;
-}
-th.tableblock.halign-right, td.tableblock.halign-right {
-  text-align: right;
-}
-
-th.tableblock.valign-top, td.tableblock.valign-top {
   vertical-align: top;
 }
-th.tableblock.valign-middle, td.tableblock.valign-middle {
-  vertical-align: middle;
-}
-th.tableblock.valign-bottom, td.tableblock.valign-bottom {
-  vertical-align: bottom;
+
+table th {
+  background: #eef4fa;
+  color: #1e3a5f;
+  font-weight: bold;
 }
 
+table tr:nth-child(even) td {
+  background: #f7fafc;
+}
 
+table.tableblock caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.9em;
+  color: #2e5077;
+  padding-bottom: 0.3em;
+}
+
+/* code and listings */
+pre {
+  background: #f4f6f8;
+  border: 1px solid #d7dfe7;
+  border-radius: 3px;
+  padding: 0.7em 0.9em;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+
+code, pre, .listingblock pre {
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+code {
+  background: #f4f6f8;
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* CodeRay highlighting */
+.CodeRay {
+  background: #f4f6f8;
+}
+
+span.comment {
+  color: #5b7183;
+  font-style: italic;
+}
+
+span.string, span.content {
+  color: #8a2d1f;
+}
+
+span.keyword {
+  color: #1e5a92;
+  font-weight: bold;
+}
+
+span.integer, span.float {
+  color: #6a3fa0;
+}
+
+span.annotation, span.function {
+  color: #17663f;
+}
+
+/* images and figures */
+img {
+  max-width: 100%;
+  border: 1px solid #d7dfe7;
+  background: #ffffff;
+}
+
+.imageblock {
+  margin: 1.2em 0;
+}
+
+.imageblock .content {
+  text-align: center;
+}
+
+.imageblock .title {
+  text-align: center;
+  font-size: 0.9em;
+  color: #2e5077;
+  margin-top: 0.4em;
+}
+
+/* admonitions, verse, quotes */
+.admonitionblock td.content {
+  padding-left: 0.8em;
+  font-size: 0.92em;
+}
+
+.admonitionblock td.icon {
+  font-weight: bold;
+  color: #1e3a5f;
+  vertical-align: top;
+}
+
+.quoteblock {
+  border-left: 3px solid #c8d4de;
+  margin: 1em 0;
+  padding: 0.2em 0 0.2em 1em;
+  color: #3d4c58;
+}
+
+/* example blocks that wrap listings */
+.exampleblock > .content {
+  border: 1px solid #d7dfe7;
+  border-left: 4px solid #1e3a5f;
+  padding: 0.4em 0.9em;
+  background: #fbfcfd;
+}
+
+/* sidebar */
+.sidebarblock {
+  background: #f4f7fa;
+  border: 1px solid #d7dfe7;
+  padding: 0.6em 1em;
+  margin: 1em 0;
+}
+
+/* footer */
+#footer {
+  font-size: 0.85em;
+  color: #5b7183;
+  padding-bottom: 2em;
+}
+
+#footer-text {
+  margin-top: 1.5em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #c8d4de;
+  margin: 1.5em 0;
+}
 
 </style>
 <style>
@@ -501,713 +388,1759 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div id="header">
 <h1>jDLMS User Guide</h1>
 <div class="details">
-<span id="revnumber">version 1.7.0</span>
+<span id="revnumber">version 2.0.0,</span>
+<span id="revdate">2026-12-06</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_intro">1. Intro</a>
+<li><a href="#intro">Intro</a>
 <ul class="sectlevel2">
-<li><a href="#_distribution">1.1. Distribution</a></li>
+<li><a href="#distribution">Distribution</a></li>
+<li><a href="#dependencies">Dependencies</a></li>
+<li><a href="#command-line-application">Command Line Application</a></li>
 </ul>
 </li>
-<li><a href="#_using_jdlms">2. Using jDLMS</a>
+<li><a href="#using-jdlms">Using jDLMS</a>
 <ul class="sectlevel2">
-<li><a href="#_unsolicited_data_client">2.1. Unsolicited Data (Client)</a></li>
-<li><a href="#_server_push">2.2. Server Push</a></li>
-<li><a href="#_server_transports">2.3. Server Transports</a></li>
-<li><a href="#_per_client_access_rights">2.4. Per-Client Access Rights</a></li>
-<li><a href="#_large_data_transfers">2.5. Large Data Transfers</a></li>
+<li><a href="#unsolicited-data-client">Unsolicited Data (Client)</a></li>
+<li><a href="#server-push">Server Push</a></li>
+<li><a href="#server-transports">Server Transports</a>
+<ul class="sectlevel3">
+<li><a href="#a-logical-device-shared-by-servers">A Logical Device Shared by Servers</a></li>
 </ul>
 </li>
-<li><a href="#_modifying_and_compiling_jdlms">3. Modifying and Compiling jDLMS</a>
-<ul class="sectlevel2">
-<li><a href="#_a_xdr_compiler">3.1. A-XDR Compiler</a></li>
+<li><a href="#per-client-access-rights">Per-Client Access Rights</a></li>
+<li><a href="#large-data-transfers">Large Data Transfers</a></li>
 </ul>
 </li>
-<li><a href="#_dlmscosem_concepts">4. DLMS/COSEM Concepts</a>
+<li><a href="#modifying-and-compiling-jdlms">Modifying and Compiling jDLMS</a></li>
+<li><a href="#dlmscosem-concepts">DLMS/COSEM Concepts</a>
 <ul class="sectlevel2">
-<li><a href="#_physical_and_logical_devices">4.1. Physical and Logical Devices</a></li>
-<li><a href="#_server_address">4.2. Server Address</a></li>
-<li><a href="#_client_id">4.3. Client ID</a></li>
-<li><a href="#_addressing_attributes_and_methods">4.4. Addressing Attributes and Methods</a></li>
-<li><a href="#_dlms_services">4.5. DLMS Services</a></li>
-<li><a href="#_security">4.6. Security</a></li>
+<li><a href="#physical-and-logical-devices">Physical and Logical Devices</a></li>
+<li><a href="#server-address">Server Address</a></li>
+<li><a href="#client-id">Client ID</a></li>
+<li><a href="#addressing-attributes-and-methods">Addressing Attributes and Methods</a>
+<ul class="sectlevel3">
+<li><a href="#logical-name-referencing">Logical Name Referencing</a></li>
+<li><a href="#short-name-referencing">Short Name Referencing</a></li>
 </ul>
 </li>
-<li><a href="#_terminology">5. Terminology</a></li>
-<li><a href="#_authors">6. Authors</a></li>
+<li><a href="#dlms-services">DLMS Services</a>
+<ul class="sectlevel3">
+<li><a href="#selective-access">Selective Access</a></li>
+</ul>
+</li>
+<li><a href="#security">Security</a>
+<ul class="sectlevel3">
+<li><a href="#frame-counter-store">Frame Counter Store</a></li>
+<li><a href="#authentication-mechanism">Authentication Mechanism</a></li>
+<li><a href="#encryption-mechanism">Encryption Mechanism</a></li>
+<li><a href="#keys">Keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#terminology">Terminology</a></li>
+<li><a href="#authors">Authors</a></li>
 </ul>
 </div>
 </div>
 <div id="content">
-<div class="sect1">
-<h2 id="_intro">1. Intro</h2>
+<div id="preamble">
 <div class="sectionbody">
-<div class="paragraph">
-<p>jDLMS is a Java implementation of the DLMS/COSEM protocol. It can be
-used to develop individual DLMS/COSEM client/master and server/slave
-applications.</p>
-</div>
-<div class="paragraph">
-<p>The jDLMS library supports client communication over HDLC/serial,
-HDLC/TCP, HDLC/UDP, Wrapper/TCP and Wrapper/UDP. Server applications
-can be exposed over Wrapper/TCP, Wrapper/UDP and HDLC/serial.</p>
-</div>
-<div class="sect2">
-<h3 id="_distribution">1.1. Distribution</h3>
-<div class="paragraph">
-<p>After extracting the distribution tar file the jDLMS library can be
-found in the directory <em>build/libs-all</em>. For license information
-check the <em>license</em> directory in the distribution.</p>
-</div>
-<div class="sect3">
-<h4 id="_dependencies">1.1.1. Dependencies</h4>
-<div class="paragraph">
-<p>Besides the jDLMS library the folder <em>build/libs-all/</em> contains the
-following external libraries:</p>
-</div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">jASN1</dt>
-<dd>
-<p>A library for ASN.1 BER encoding/decoding, LGPLv2.1 or later,
-<a href="https://www.openmuc.org/asn1/" class="bare">https://www.openmuc.org/asn1/</a></p>
-</dd>
-<dt class="hdlist1">jRxTx</dt>
-<dd>
-<p>This library for serial communication is only needed by
-jDLMS if communication over HDLC/serial is used. jRxTx is a fork of
-RxTx and is hosted at <a href="https://github.com/openmuc/jrxtx" class="bare">https://github.com/openmuc/jrxtx</a>. The library
-is licensed under the LGPL(v2.1 or later) + linking exception.</p>
-<div class="paragraph">
-<p>jRxTx consists of a Java part located in the <em>dependencies</em> folder
-of the distribution and a native part that is equivalent to that of
-RxTx. Note that you have to install the native part of RxTx as
-explained in our
-<a href="https://www.openmuc.org/faq/how-do-i-get-serial-communication-to-work-with-rxtx/">FAQ</a>.</p>
-</div>
-</dd>
-<dt class="hdlist1">Bouncy Castle (bcprov)</dt>
-<dd>
-<p>A library needed for security algorithms. It is only needed if
-jDLMS is used with encryption or high level authentication enabled.</p>
-</dd>
-</dl>
-</div>
-<div class="paragraph">
-<p>The <em>dependencies</em> folder in the distribution contains more detailed
-license and copyright information about these dependencies.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_command_line_application">1.1.2. Command Line Application</h4>
-<div class="paragraph">
-<p>A command line application is part of the library that can be used to
-connect, read, write and scan DLMS devices. You can execute it using
-the <em>jdlms-console-client</em> script found in the folder <em>run-scripts</em>.
-Executing the script without any parameters will print help
-information to the screen.</p>
-</div>
-<div class="paragraph">
-<p>Instead of running the application from the terminal you can create
-Eclipse project files as explained in our
-<a href="https://www.openmuc.org/faq/gradle_getting_started/">FAQs</a> and run
-it from within Eclipse.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_using_jdlms">2. Using jDLMS</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>See the jDLMS <a href="https://www.openmuc.org/projects/jdlms/javadoc/">Javadoc</a> for
-documentation of the API. You may want to take a look at the source code of the
-ConsoleClient or the ConsoleServer which is part of the distribution.</p>
-</div>
-<div class="paragraph">
-<p>The following is a brief sample client that connects to a server and
-reads (using the GET service) the list of COSEM objects available in the
-logical device.</p>
-</div>
-<div class="listingblock">
-<div class="title">Sample connection from sample source folder.</div>
+<div class="imageblock text-center">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="java"><span class="predefined-type">InetAddress</span> inetAddress = <span class="predefined-type">InetAddress</span>.getByName(<span class="string"><span class="delimiter">&quot;</span><span class="content">127.0.0.1</span><span class="delimiter">&quot;</span></span>);
-SecuritySuite securitySuite = SecuritySuite.builder()
-        .setPassword(<span class="string"><span class="delimiter">&quot;</span><span class="content">Password</span><span class="delimiter">&quot;</span></span>.getBytes(StandardCharsets.US_ASCII))
-        .setAuthenticationMechanism(AuthenticationMechanism.LOW)
-        .setEncryptionMechanism(EncryptionMechanism.NONE)
-        .build();
-
-TcpConnectionBuilder connectionBuilder = <span class="keyword">new</span> TcpConnectionBuilder(inetAddress).setPort(<span class="integer">6789</span>)
-        .setSecuritySuite(securitySuite)
-        .setRawMessageListener(<span class="keyword">new</span> RawMessageListener() {
-
-            <span class="annotation">@Override</span>
-            <span class="directive">public</span> <span class="type">void</span> messageCaptured(RawMessageData rawMessageData) {
-                <span class="comment">// TODO: log data</span>
-                <span class="comment">// logger.debug(.. rawMessageData.getMessageSource() ..</span>
-            }
-        });
-
-<span class="keyword">try</span> (DlmsConnection dlmsConnection = connectionBuilder.build()) {
-
-    GetResult result = dlmsConnection
-            .get(<span class="keyword">new</span> AttributeAddress(AssociationLnAttribute.OBJECT_LIST, <span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.40.0.0.255</span><span class="delimiter">&quot;</span></span>));
-
-    <span class="keyword">if</span> (result.getResultCode() == AccessResultCode.SUCCESS) {
-        DataObject resultData = result.getResultData();
-        <span class="predefined-type">System</span>.out.println(resultData.toString());
-    }
-} <span class="comment">// closes the connection automatically at the end of this block</span></code></pre>
+<img src="./images/banner.svg" alt="jDLMS banner">
 </div>
 </div>
-<div class="sect2">
-<h3 id="_unsolicited_data_client">2.1. Unsolicited Data (Client)</h3>
 <div class="paragraph">
-<p>A server may push information to an established client without the
-client asking for it. Register an <code>EventNotificationListener</code> on the
-connection (<code>DlmsConnection#setEventNotificationListener</code>) to receive
-event notifications (attribute oriented) and unsolicited
-data-notification messages (value oriented) as they arrive, in plain
-text as well as GLO encrypted form.</p>
+<p>jDLMS is a Java library that speaks the DLMS/COSEM protocol of the IEC 62056 series: it drives
+DLMS/COSEM servers (meters, gateways, data collectors) as a client, and it serves DLMS/COSEM
+clients as a server. The library targets Java 11 and is compiled with JDK 21.</p>
 </div>
-</div>
-<div class="sect2">
-<h3 id="_server_push">2.2. Server Push</h3>
 <div class="paragraph">
-<p>A jDLMS server can actively send event notifications and
-data-notification messages to all clients associated with a logical
-device (<code>DlmsServer#sendEventNotification</code>,
-<code>DlmsServer#sendDataNotification</code>). Notifications that exceed the
-negotiated PDU size are automatically split into general-block-transfer
-blocks and reassembled by the client.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_server_transports">2.3. Server Transports</h3>
-<div class="paragraph">
-<p>Besides the classic Wrapper/TCP server (<code>DlmsServer.tcpServerBuilder</code>)
-a server can be exposed over Wrapper/UDP (<code>DlmsServer.udpServerBuilder</code>)
-and HDLC/serial (<code>DlmsServer.serialServerBuilder</code>). Each UDP client
-gets an independent association context.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_per_client_access_rights">2.4. Per-Client Access Rights</h3>
-<div class="paragraph">
-<p>On the server side each logical device can grant different access to
-individual client IDs: <code>LogicalDevice#addAccessRight</code> configures
-attribute or method level access for a specific client, and
-<code>LogicalDevice#applyDefaultAccessPolicy</code> applies the defaults mandated
-by the standard (public client 16: read only; management client 1:
-read/write). Per-client rights can only tighten, never widen, the
-rights declared on the COSEM objects.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_large_data_transfers">2.5. Large Data Transfers</h3>
-<div class="paragraph">
-<p>Requests and responses larger than the negotiated PDU size (GET, SET
-and ACTION with large parameters, SN read/write of large objects) are
-automatically split into data blocks on the sending side and
-reassembled on the receiving side, using the block transfer modes of
-the referencing method in use (general block transfer for logical name
-referencing, data-block-access for short name referencing). This is
-transparent to the application.</p>
-</div>
+<p>This guide shows how to use the library. It starts from complete, runnable example programs, and
+then explains the details: the transports, the access rights of a server, the referencing
+methods, the services, the selective access and the security features. Every example of this
+guide is a program of its own under <code>examples/</code>; the listings in this document are tagged ranges
+of those programs.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_modifying_and_compiling_jdlms">3. Modifying and Compiling jDLMS</h2>
+<h2 id="intro">Intro</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>We use the Gradle build automation tool. The distribution contains a
-fully functional gradle build file (<em>build.gradle</em>). Thus if you
-changed code and want to rebuild a library you can do it easily with
-Gradle. Also if you want to import our software into Eclipse you can
-easily create Eclipse project files using Gradle. Just follow the
-instructions on our
-<a href="https://www.openmuc.org/faq/gradle_getting_started/">FAQ site</a>.</p>
-</div>
 <div class="sect2">
-<h3 id="_a_xdr_compiler">3.1. A-XDR Compiler</h3>
+<h3 id="distribution">Distribution</h3>
 <div class="paragraph">
-<p>The jDLMS distribution contains a subproject named <em>A-XDR Compiler</em>. It
-is an application developed to automatically compile the DLMS/COSEM
-ASN.1 data structures and generate classes that can be used to
-encode/decode A-XDR messages. The generated classes are part of
-jDLMS. You will <em>not</em> need this application if you simply want to use
-the jDLMS library.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_dlmscosem_concepts">4. DLMS/COSEM Concepts</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>DLMS/COSEM is an application layer protocol specifically designed for
-communication with smart meters. The DLMS/COSEM standard is adopted by
-the IEC TC13 WG 14 into the IEC 62056 standard series.</p>
-</div>
-<div class="paragraph">
-<p>DLMS/COSEM supports multiple lower layer protocols. Communication over
-TCP, UDP, RS-232, RS-485 and multiple power line protocols such as G3
-is supported. Many meters offer an optical interface at the front of
-the meter. One can communicate over this interface using optical
-probes that convert the signal to RS-232 and back again.</p>
-</div>
-<div class="paragraph">
-<p>In DLMS/COSEM the meter is called the <em>server</em> (when used over IP) or
-<em>slave</em> (when accessed over HDLC/serial). The entity accessing the
-meter is called the client or master respectively. In this manual we
-will always use the terms client and server.</p>
-</div>
-<div class="paragraph">
-<p>In most cases DLMS/COSEM communication uses either <em>HDLC</em> or a special
-<em>Wrapper Layer</em> to add addressing information to the DLMS application
-layer PDUs.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<a class="image" href="images/jdlms-transport.png"><img src="images/jdlms-transport.png" alt="jdlms transport" width="80%"></a>
-</div>
-<div class="title">Figure 1. DLMS/COSEM communication layers</div>
-</div>
-<div class="sect2">
-<h3 id="_physical_and_logical_devices">4.1. Physical and Logical Devices</h3>
-<div class="paragraph">
-<p>In DLMS/COSEM, a physical smart meter device can host several so
-called logical devices. Each logical device has an address in the
-range [0, 16383]. As an example, a meter could consist of one
-logical device for electricity metering at address 18 and another one
-for a connected gas meter at address 67. No matter what type of smart
-meter it is, a DLMS/COSEM device must contain a special logical device
-called the <em>management logical device</em> at address 1. The content of
-this device may vary, but it must at least have a list of all
-logical devices inside the physical smart meter. You are always
-connecting to a single logical device with DLMS/COSEM.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<a class="image" href="images/physical-device.png"><img src="images/physical-device.png" alt="physical device" width="80%"></a>
-</div>
-<div class="title">Figure 2. COSEM physical device</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_server_address">4.2. Server Address</h3>
-<div class="paragraph">
-<p>The server address consists of the physical address and the address of
-the logical device. Over TCP/IP the physical address is equal to the
-IP address and port. Over serial the physical address (also referred
-to as the lower HDLC address) ranges from 0 to 16383. It can
-either be left empty (over RS-232) or not (RS-485).</p>
-</div>
-<div class="paragraph">
-<p>The logical device address is sometimes called <em>server wPort</em> or
-<em>server SAP</em>.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_client_id">4.3. Client ID</h3>
-<div class="paragraph">
-<p>The client ID (also called <em>client SAP</em> or <em>client wPort</em>) defines the
-access level with which the client connects to the logical device.
-The client ID 16 is a special client ID, which refers to the <em>public
-client</em> for which no authentication or encryption is required.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_addressing_attributes_and_methods">4.4. Addressing Attributes and Methods</h3>
-<div class="paragraph">
-<p>DLMS/COSEM groups the data of a logical device into objects. These objects are
-always instances of <em>interface classes</em> (IC) that are defined in IEC
-62056-6-2.</p>
-</div>
-<div class="paragraph">
-<p>Each COSEM object can contain several attributes and
-methods. These are identified using attribute ID and method ID
-respectively.</p>
-</div>
-<div class="paragraph">
-<p>Attributes and methods can be addressed in two ways: using <em>logical
-name referencing</em> and <em>short name referencing</em>. The referencing method
-needs is negotiated during connection build up. Logical name
-referencing is recommend and is more commonly used.</p>
-</div>
-<div class="sect3">
-<h4 id="_logical_name_referencing">4.4.1. Logical Name Referencing</h4>
-<div class="paragraph">
-<p>A logical name is actually an OBIS code. It sometimes also called
-<em>instance ID</em>. It is a 6 byte number that uniquely identifies an
-object in a logical device. For example, the clock of a smart meter is
-always reachable under the address <em>[0, 0, 1, 0, 0, 255]</em>.</p>
-</div>
-<div class="paragraph">
-<p>The meaning of an OBIS code is defined in IEC 62056-6-1. A list of all
-possible logical names is published by the DLMS UA in an MS
-<a href="http://www.dlms.com/documentation/listofstandardobiscodesandmaintenanceproces/index.html">Excel
-sheet</a>.  OBIS codes are in the format of <em>A-B:C.D.E*F</em> where each
-letter is one byte. Only bytes C and D are mandatory. The six bytes
-have the following meaning:</p>
-</div>
-<table class="tableblock frame-none grid-all stretch">
-<colgroup>
-<col style="width: 14.2857%;">
-<col style="width: 85.7143%;">
-</colgroup>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Medium: Defines the medium (e.g. electricity, gas) of the object. An object related to no medium (e.g. clock) is handled as abstract data.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>B</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Channel: The channel number allows to differentiate between different inputs (e.g. when a data concentrator is connected to several meters).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>C</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the abstract of physical data items, related to the information source (e.g. reactive import energy).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>D</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Defines types, or the result of the processing of physical quantities identified with the value groups <strong>A</strong> and <strong>C</strong>, according to various specific algorithms (e.g. time integral).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>E</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The value group E defines further processing or classification of quantities identified by value groups <strong>A</strong> to <strong>D</strong> (e.g. tariff number).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>F</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the storage of the data, identified by <strong>A</strong> to <strong>E</strong> (e.g. different billing periods). May be set to 0xFF (255) where this is irrelevant.</p></td>
-</tr>
-</tbody>
-</table>
-<div class="paragraph">
-<p>Both attribute and method addresses consist of:</p>
+<p>The build of the repository is Gradle; run its tasks with <code>./gradlew</code> from the repository root.
+The artifacts of a build are:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Class ID</p>
+<p>the library jar of the <code>main</code> source set, written to <code>build/libs/</code>;</p>
 </li>
 <li>
-<p>Logical Name (i.e. Obis code or instance ID)</p>
+<p>the jar with its runtime dependencies, assembled by <code>./gradlew jarAll</code> into <code>build/libs-all/</code>.
+This directory is what the run scripts of the distribution use;</p>
 </li>
 <li>
-<p>Attribute ID / Method ID</p>
+<p>the API documentation, assembled by <code>./gradlew javadoc</code> into <code>build/docs/javadoc</code> and by
+<code>./gradlew javadocAll</code> into <code>build/docs/javadoc-all</code>;</p>
+</li>
+<li>
+<p>this guide, rendered by <code>./gradlew asciidoctor</code> and <code>./gradlew asciidoctorPdf</code> into
+<code>build/docs/asciidoc/&lt;name&gt;.html</code> and <code>build/docs/asciidocPdf/&lt;name&gt;.pdf</code>.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The class ID of an object can be found in the
-<a href="http://www.dlms.com/documentation/listofstandardobiscodesandmaintenanceproces/index.html">Excel
-sheet</a> mentioned earlier, while the exact attribute ID depends on the
-class ID and can be extracted the best way by consulting the document
-IEC 62056-6-2 or the Blue Book from the DLMS UA. Usually the first
-attribute (attribute ID 1) of an COSEM interface class (IC) is the
-logical name of the object. Further attributes refer to actual data
-(see section 4.5 of IEC 62056-6-2).</p>
+<p>The distribution carries three run scripts (in the <code>run-scripts/</code> directory, a shell and a
+Windows variant of each) that start the command line applications of the library from
+<code>build/libs-all/</code>: <code>jdlms-console-client</code>, <code>jdlms-console-server</code> and <code>jdlms-virtual-meter</code>.
+The next section introduces them.</p>
 </div>
-<div class="sect4">
-<h5 id="_example_addresses">Example Addresses</h5>
-<table class="tableblock frame-none grid-all stretch">
+</div>
+<div class="sect2">
+<h3 id="dependencies">Dependencies</h3>
+<div class="paragraph">
+<p>The library targets Java 11: the build compiles the sources with the toolchain of JDK 21 and
+emits classes for Java 11, so the library runs on a Java 11 runtime or newer.</p>
+</div>
+<div class="paragraph">
+<p>The runtime dependencies are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>org.openmuc:jasn1:1.8.2</code> — the BER base types the A-XDR coding classes build on,</p>
+</li>
+<li>
+<p><code>org.openmuc:jrxtx:1.0.0</code> — the serial ports of the HDLC and IEC 62056-21 transports,</p>
+</li>
+<li>
+<p><code>org.bouncycastle:bcprov-jdk18on:1.84</code> and <code>org.bouncycastle:bcpkix-jdk18on:1.84</code> — the
+ciphering and the certificates.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The A-XDR coding classes under <code>src/main/java-gen</code> are committed sources of the main source set:
+there is no ASN.1 compiler step in the build and nothing is generated before compilation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="command-line-application">Command Line Application</h3>
+<div class="paragraph">
+<p>The distribution carries three console applications, started by the run scripts after
+<code>./gradlew jarAll</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>jDLMS console client</strong>. A client that connects to one server and offers read, write and scan
+commands on its command line. The first argument selects a parameter group, <code>tcp</code> or <code>serial</code>;
+the rest of the arguments configure the connection:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 20%;">
-<col style="width: 20%;">
-<col style="width: 20%;">
+<col style="width: 40%;">
 <col style="width: 40%;">
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Class ID</th>
-<th class="tableblock halign-left valign-top">Logical Name</th>
-<th class="tableblock halign-left valign-top">Attribute ID</th>
+<th class="tableblock halign-left valign-top">Option</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-h &lt;host&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The address of the device to access</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mandatory in the <code>tcp</code> group</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-p &lt;port&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The TCP or UDP port of the server</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4059</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-ld &lt;logical device address&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The server SAP, also called the server wPort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 (the management logical device)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-cid &lt;client ID&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The client SAP, also called the client wPort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16 (the public client)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-sn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use short name referencing instead of logical name referencing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">logical name referencing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-auth &lt;mechanism&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 none, 1 low level (LLS), 5 HLS5-GMAC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-enc &lt;mechanism&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1 none, 0 AES-GCM-128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-ekey, -akey, -pass</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The encryption key, the authentication key, the LLS password (hexadecimal)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-cl &lt;length&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The challenge length for HLS authentication, 8 to 64 octets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-rt &lt;ms&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The response timeout</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20000</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-mid, -did</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The manufacturer ID and the device ID of the client system title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"MMM", 1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-hil &lt;octets&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The HDLC maximum information length</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2030</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-hdlc, -udp, -tls</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speak HDLC instead of the wrapper, use UDP instead of TCP, secure the transport with TLS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wrapper over TCP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-ks, -ksp, -ts, -tsp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The key store with the client key pair and the trust store of TLS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-sp &lt;port&gt; (serial group)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the serial port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mandatory in the <code>serial</code> group</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-pd &lt;address&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The physical device address for HDLC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-bd &lt;rate&gt;, -d &lt;ms&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The baud rate and the baud rate change delay</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9600, 0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-eh, -iec &lt;address&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable the IEC 62056-21 handshake and its address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">disabled</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After a successful association the client prints a menu and reads an action key per line: <code>r</code>
+reads, <code>w</code> writes, <code>s</code> scans the objects of the associated logical device, <code>l</code> scans the logical
+devices of the server, <code>h</code> reprints the menu and <code>q</code> quits. <code>r</code> and <code>w</code> ask for a reference in
+the form <code>&lt;Interface_Class_ID&gt;/&lt;OBIS_Code&gt;/&lt;Object_Attribute_ID&gt;</code>, for example
+<code>1/0.0.42.0.0.255/2</code> for the logical device name. <code>w</code> asks for the value in the form
+<code>&lt;Data_Type&gt;:&lt;Data&gt;</code>, with <code>b</code> boolean, <code>f</code> float 32, <code>d</code> float 64, <code>l</code> long, <code>i</code> short integer,
+<code>s</code> int 16 and <code>o</code> an octet string in hexadecimal form.</p>
+</div>
+<div class="paragraph">
+<p><strong>jDLMS console server</strong>. A demo server that serves one logical device with a demo object of
+interface class 99 at <code>0.0.0.2.1.255</code>: attribute 2 returns the octet string <code>HELLO WORLD</code>,
+method 1 prints a line with the connection id of its caller, and method 2 always answers with
+the result code <code>OTHER_REASON</code>. <code>-p &lt;port&gt;</code> sets the listening port (default 4059). The server
+prints a line per connection change (<code>OPEN</code> and <code>CLOSED</code> with the address of the client) and
+stops when a key is pressed on its console. With the default parameters the logical device is
+device 1, named <code>ISE_LD_1</code>, with the manufacturer ID <code>ISE</code> and the device ID 123456.</p>
+</div>
+<div class="paragraph">
+<p><strong>jDLMS virtual meter</strong>. Starts the virtual meter server of the library as a demo device to talk
+to; stop it with Ctrl+C.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="using-jdlms">Using jDLMS</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The client side of the library is the <code>DlmsConnection</code>. A <code>TcpConnectionBuilder</code> creates it: the
+<code>build()</code> call opens the transport, establishes the application association (the AARQ/AARE
+exchange) and returns the connected client. The example below connects over TCP with the wrapper
+profile, reads the value of a demo object, writes a new one, invokes its reset method, and
+releases the association. Start the <code>SampleServer</code> of <a href="#per-client-access-rights">the server
+chapter</a> first, then run this program.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+                                .setPort(<span class="integer">4061</span>)
+                                .setClientId(<span class="integer">16</span>)
+                                .setLogicalDeviceId(<span class="integer">1</span>)
+                                .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        AttributeAddress address = <span class="keyword">new</span> AttributeAddress(DEMO_CLASS_ID, DEMO_OBIS_CODE, <span class="integer">2</span>);
+                        GetResult result = connection.get(address);
+                        <span class="keyword">if</span> (result.requestSuccessful()) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">value: </span><span class="delimiter">&quot;</span></span> + result.getResultData());
+                        }
+                        <span class="keyword">else</span> {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">read failed: </span><span class="delimiter">&quot;</span></span> + result.getResultCode());
+                        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The builder carries every setting of the association. The defaults are the addresses of the
+public client: the client id 16, the logical device id 1, the port 4059, the wrapper session
+layer over TCP, a response timeout of 5000 ms, three retries per request, and a challenge length
+of 64 octets (the builder accepts 1 to 64). <code>setClientId</code>, <code>setLogicalDeviceId</code>,
+<code>setPhysicalDeviceAddress</code> and <code>setSystemTitle(String, long)</code> name the client; the system title
+is eight octets built from the three leading characters of the manufacturer string and the
+device number.</p>
+</div>
+<div class="paragraph">
+<p>A read returns a <code>GetResult</code>: <code>getResultData()</code> carries the value as a <code>DataObject</code>, and
+<code>requestSuccessful()</code> tells whether the server answered with data at all — a server refuses an
+access with a result code instead of an error message, and <code>getResultCode()</code> carries it.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        DataObject newValue = DataObject.newVisibleStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">hello</span><span class="delimiter">&quot;</span></span>.getBytes());
+                        AccessResultCode resultCode = connection.set(<span class="keyword">new</span> SetParameter(address, newValue));
+                        <span class="keyword">if</span> (resultCode != AccessResultCode.SUCCESS) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">write failed: </span><span class="delimiter">&quot;</span></span> + resultCode);
+                        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A write takes a <code>SetParameter</code> — the address of the attribute and the value — and answers with
+an <code>AccessResultCode</code>: <code>SUCCESS</code>, or the reason of the refusal such as <code>READ_WRITE_DENIED</code>,
+<code>OBJECT_UNDEFINED</code> or <code>TYPE_UNMATCHED</code>. The data types of a <code>DataObject</code> mirror the data
+profiling of DLMS/COSEM: <code>newVisibleStringData</code>, <code>newOctetStringData</code>, <code>newUInteger32Data</code>,
+<code>newBoolData</code>, <code>newDateTimeData</code>, <code>newStructureData</code>, <code>newArrayData</code> and the rest of the factory
+methods of the class.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        MethodParameter method = <span class="keyword">new</span> MethodParameter(DEMO_CLASS_ID, DEMO_OBIS_CODE, <span class="integer">1</span>,
+                                        DataObject.newNullData());
+                        MethodResult methodResult = connection.action(method);
+                        <span class="keyword">if</span> (methodResult.getResultCode() != MethodResultCode.SUCCESS) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">action failed: </span><span class="delimiter">&quot;</span></span> + methodResult.getResultCode());
+                        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An invocation takes a <code>MethodParameter</code> — the address of the method and its optional input
+parameter — and answers with a <code>MethodResult</code>: <code>getResultCode()</code> is a <code>MethodResultCode</code>, and
+<code>getResultData()</code> carries the return value of the method when it has one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        connection.disconnect();
+                        connection.close();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>disconnect()</code> releases the application association (the COSEM-RELEASE exchange), and <code>close()</code>
+closes the transport underneath. Both can be called several times. Throwing the connection into
+a try-with-resources block closes it without releasing the association first.</p>
+</div>
+<div class="paragraph">
+<p>Transport failures, protocol failures and rejected associations surface as exceptions, not as
+result codes. They are an <code>IOException</code> family rooted in <code>JDlmsException</code>, which carries an
+<code>ExceptionId</code> (such as <code>CONNECTION_ESTABLISH_ERROR</code>, <code>ILLEGAL_RESPONSE</code> or <code>RESPONSE_TIMEOUT</code>)
+and the assumed fault (<code>USER</code> or <code>SYSTEM</code>). A <code>FatalJDlmsException</code> ends the connection — a
+rejected association or a failed authentication arrives as one — while a
+<code>NonFatalJDlmsException</code> and its <code>ResponseTimeoutException</code> leave the connection usable: the
+request failed, the next one may succeed.</p>
+</div>
+<div class="sect2">
+<h3 id="unsolicited-data-client">Unsolicited Data (Client)</h3>
+<div class="paragraph">
+<p>A server can push data to an associated client without a request: an event notification (the
+attributes that changed on an LN referenced server), a data notification (the body of a push) or
+— from a short name referenced server — an information report. A client receives all three
+through one listener interface:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                EventNotificationListener listener = <span class="keyword">new</span> EventNotificationListener() {
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onEventNotification(<span class="type">long</span> time, AttributeAddress address, DataObject data) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">event notification of </span><span class="delimiter">&quot;</span></span> + address.getInstanceId()
+                                                + <span class="string"><span class="delimiter">&quot;</span><span class="content">, attribute </span><span class="delimiter">&quot;</span></span> + address.getId() + <span class="string"><span class="delimiter">&quot;</span><span class="content">: </span><span class="delimiter">&quot;</span></span> + data);
+                        }
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onDataNotification(<span class="type">long</span> time, <span class="type">long</span> invokeIdAndPriority, DataObject data) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">data notification </span><span class="delimiter">&quot;</span></span> + invokeIdAndPriority + <span class="string"><span class="delimiter">&quot;</span><span class="content">: </span><span class="delimiter">&quot;</span></span> + data);
+                        }
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onInformationReport(<span class="type">long</span> time, <span class="type">int</span> variableName, DataObject data) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">information report of variable 0x</span><span class="delimiter">&quot;</span></span>
+                                                + <span class="predefined-type">Integer</span>.toHexString(variableName) + <span class="string"><span class="delimiter">&quot;</span><span class="content">: </span><span class="delimiter">&quot;</span></span> + data);
+                        }
+
+                };</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+                                .setPort(<span class="integer">4061</span>)
+                                .build();
+                connection.setEventNotificationListener(listener);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>setEventNotificationListener</code> can be called again to replace the listener; <code>null</code> removes it.
+The callbacks of the listener run in order of arrival on a dedicated single thread named
+<code>jDLMS notification dispatcher-…</code> — not on the thread that reads the connection. Keep the
+callbacks short, and hand the work to another thread when it takes longer than a message: a
+callback that blocks delays the notifications queued behind it. An exception a callback throws is
+logged as a warning and does not stop the dispatch, and nothing is dispatched after the
+connection was closed.</p>
+</div>
+<div class="paragraph">
+<p>The <code>time</code> argument of every callback carries the COSEM time of the push in milliseconds since
+the epoch, and 0 when the push carried no time. <code>onDataNotification</code> receives the long invoke id
+and priority the server chose for the notification. Bit 30 of that value says whether the push is
+a confirmed one; bit 31 is the priority and confirms nothing. When a listener is registered, the
+library answers a confirmed notification at once with the data notification confirmation —
+<code>10 | invoke id | 00</code>, no time — before the callback runs; a callback that blocks or throws
+neither delays nor cancels the confirmation, and a throw is logged as a warning by the library.
+Without a listener nothing is answered. On a ciphered association the confirmation is protected
+like the other APDUs
+of the client: general-glo-ciphering with the global key, or general-ded-ciphering with the
+dedicated key while that key is in force. A notification the server repeats is a second delivery:
+the callback runs again, and the client confirms again. <code>onInformationReport</code> receives the
+variable name — the short name — of the reported attribute.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">waiting one minute for notifications ...</span><span class="delimiter">&quot;</span></span>);
+                        <span class="predefined-type">Thread</span>.sleep(<span class="predefined-type">TimeUnit</span>.MINUTES.toMillis(<span class="integer">1</span>));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="server-push">Server Push</h3>
+<div class="paragraph">
+<p>The server pushes with two methods of the <code>DlmsServer</code>. Both send to every association that the
+named logical device has established, and neither blocks: a client that stops reading its socket
+does not hold the others back, and clients that cannot be reached are left out while the
+remaining ones still receive the push. When no association of the device exists, the push is
+dropped silently.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        AttributeAddress reading = <span class="keyword">new</span> AttributeAddress(<span class="integer">99</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.1.0.0.255</span><span class="delimiter">&quot;</span></span>, <span class="integer">2</span>);
+                        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">server listening on port 4062; press return to stop</span><span class="delimiter">&quot;</span></span>);
+                        <span class="keyword">while</span> (<span class="predefined-type">System</span>.in.available() == <span class="integer">0</span>) {
+                                server.sendEventNotification(<span class="integer">1</span>, reading, DataObject.newOctetStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">12345</span><span class="delimiter">&quot;</span></span>.getBytes()));
+                                server.sendDataNotification(<span class="integer">1</span>, <span class="integer">1</span>, DataObject.newOctetStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">12:00</span><span class="delimiter">&quot;</span></span>.getBytes()));
+                                <span class="predefined-type">Thread</span>.sleep(<span class="integer">30</span>_000);
+                        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>sendEventNotification</code> pushes an event notification — the descriptor of the attribute and the
+value it carried (Green Book Ed.10, 9.3.11). A server that serves short name referencing pushes
+the same call as an information report with the variable name of the attribute (9.3.17).</p>
+</div>
+<div class="paragraph">
+<p><code>sendDataNotification</code> pushes a data notification (9.3.10) with the long invoke id and priority
+of the application; the variant with a <code>Calendar</code> carries the time as a COSEM clock, encoded
+without a deviation from UTC. Bit 30 of the long invoke id and priority makes the push a
+confirmed one — the application sets the bit in the invoke id it passes to
+<code>sendDataNotification</code> (bit 31 is the priority and confirms nothing). A confirmed push expects
+the client to answer it with the data notification confirmation. Until the confirmation arrives,
+the server repeats the push after 3 s and after 6 s — three sends in all — and reports to the
+<code>DataNotificationCnfListener</code> registered with <code>setDataNotificationCnfListener</code> on the server
+builder: <code>confirmed=true</code> together with the number of sends when the confirmation arrives, and
+once <code>confirmed=false</code> with 3, nine seconds after the first send, when it never arrives. Every
+tracked push reports exactly once. A push whose association ends before the confirmation, or
+whose server is closed, is dropped without a report; closing the server does not wait for a
+listener. The server repeats with or without a registered listener — only the reports are missing
+then.</p>
+</div>
+<div class="paragraph">
+<p>The callback of the <code>DataNotificationCnfListener</code> runs on the thread that processes the requests
+of that association. While it blocks, the association serves no further request of that client —
+the requests run into their response timeout — and the client keeps its slot. A listener of the
+server has to return quickly; the report of a push that was never confirmed arrives on the timer
+thread of the server instead.</p>
+</div>
+<div class="paragraph">
+<p>The example below pushes one confirmed notification to an associated client: the server carries
+the <code>DataNotificationCnfListener</code>, the client the <code>EventNotificationListener</code> that makes the
+client answer the confirmation.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                DataNotificationCnfListener cnfListener = <span class="keyword">new</span> DataNotificationCnfListener() {
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onDataNotificationCnf(<span class="type">long</span> invokeIdAndPriority, <span class="type">boolean</span> confirmed, <span class="type">int</span> attempts) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">push </span><span class="delimiter">&quot;</span></span> + invokeIdAndPriority + <span class="string"><span class="delimiter">&quot;</span><span class="content">: confirmed=</span><span class="delimiter">&quot;</span></span> + confirmed
+                                                + <span class="string"><span class="delimiter">&quot;</span><span class="content">, sent </span><span class="delimiter">&quot;</span></span> + attempts + <span class="string"><span class="delimiter">&quot;</span><span class="content"> time(s)</span><span class="delimiter">&quot;</span></span>);
+                        }
+
+                };
+
+                DlmsServer server = DlmsServer.tcpServerBuilder(<span class="integer">4065</span>)
+                                .registerLogicalDevice(logicalDevice)
+                                .setDataNotificationCnfListener(cnfListener)
+                                .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+                                .setPort(<span class="integer">4065</span>)
+                                .build();
+                connection.setEventNotificationListener(<span class="keyword">new</span> EventNotificationListener() {
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onEventNotification(<span class="type">long</span> time, AttributeAddress address, DataObject data) {
+                                <span class="comment">// not expected in this example</span>
+                        }
+
+                        <span class="annotation">@Override</span>
+                        <span class="directive">public</span> <span class="type">void</span> onDataNotification(<span class="type">long</span> time, <span class="type">long</span> invokeIdAndPriority, DataObject data) {
+                                <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">data notification </span><span class="delimiter">&quot;</span></span> + invokeIdAndPriority + <span class="string"><span class="delimiter">&quot;</span><span class="content">: </span><span class="delimiter">&quot;</span></span> + data);
+                        }
+
+                });</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                <span class="comment">// bit 30 of the long invoke id and priority asks for a confirmation;</span>
+                <span class="comment">// bit 31 is the priority and confirms nothing.</span>
+                <span class="type">long</span> invokeIdAndPriority = <span class="hex">0x40000000</span>L | <span class="integer">1</span>;
+                server.sendDataNotification(<span class="integer">1</span>, invokeIdAndPriority, DataObject.newOctetStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">12:00</span><span class="delimiter">&quot;</span></span>.getBytes()));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A push rides on the association of the client it reaches, so it is protected the way the
+association is protected: on an association whose security policy is authenticated and
+encrypted, the server encrypts the data notification with the global key of the association as a
+general-glo-ciphering APDU that carries the system title of the server, and the event
+notification as a glo-ciphering APDU; the frame counter of the pushes is the same sequence the
+responses of the association use. A push whose protected APDU is longer than the maximum receive
+PDU size the client proposed is streamed with the general block transfer: the server cuts it into
+blocks of at most 65519 octets of block data, numbers them from 1, marks the last one, and sends
+the blocks back to back without waiting for an acknowledgement of the client. On a ciphered
+association the complete notification is protected first — one ciphered APDU, one frame counter,
+one authentication tag — and the blocks carry the octets of that one ciphered APDU; protection
+comes before the blocking (Green Book Ed.10, 9.4.6.13.1). The client reassembles the blocks and
+hands the whole value to its listener; the client needs no setting for this. After the client
+releases the association, it receives no more pushes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="server-transports">Server Transports</h3>
+<div class="paragraph">
+<p>A server listens on one transport, chosen by the static builder factory of <code>DlmsServer</code>. All
+builders share the settings of the <code>ServerBuilder</code> base class:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>registerLogicalDevice(&#8230;&#8203;)</code> — the logical devices the transport serves;</p>
+</li>
+<li>
+<p><code>setMaxClients(int)</code> — the cap on the concurrent clients. A server built without the call, or
+with <code>setMaxClients(0)</code>, takes any number of clients. With a cap, a client beyond the cap is
+refused, and a refused connection takes no slot; a slot frees as soon as the client&#8217;s socket
+closes, so the next waiting client can associate without waiting for a timeout;</p>
+</li>
+<li>
+<p><code>setInactivityTimeout(int)</code> — the server closes an association that stays silent this many
+milliseconds;</p>
+</li>
+<li>
+<p><code>setResponseTimeout(int)</code> and <code>setMaxReceivePduSize(int)</code> — the maximum APDU the server
+receives (default 65535 octets);</p>
+</li>
+<li>
+<p><code>setRefernceingMethod(ReferencingMethod)</code> — <code>LOGICAL</code> (default) or <code>SHORT</code> referencing for the
+whole server;</p>
+</li>
+<li>
+<p><code>setConnectionListener(ServerConnectionListener)</code> — a callback per connection change: the
+<code>ServerConnectionInfo</code> carries the address of the client, the logical device address, the
+client id and the status (<code>OPEN</code> or <code>CLOSED</code>); refused connections are announced too;</p>
+</li>
+<li>
+<p><code>setDataNotificationCnfListener</code> and <code>setFrameCounterStore</code> — see the security chapter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The four transports:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DlmsServer.tcpServerBuilder()</code> — TCP with the wrapper session layer, listening on the default
+port 4059 of the DLMS/COSEM servers; <code>tcpServerBuilder(int)</code> or <code>setTcpPort</code> choose the port,
+<code>setSslContext</code> secures the listener with TLS. <code>setSessionLayerFactory</code> replaces the wrapper
+with the HDLC session layer for a server that speaks HDLC inside TCP:
+<code>ServerSessionLayerFactories.newHdlcSessionLayerFactory()</code>.</p>
+</li>
+<li>
+<p><code>DlmsServer.udpServerBuilder()</code> — UDP with the wrapper, the port chosen the same way.</p>
+</li>
+<li>
+<p><code>DlmsServer.coapServerBuilder()</code> — CoAP over UDP, listening on the default CoAP port 5683;
+<code>setCoapPort</code> chooses the port.</p>
+</li>
+<li>
+<p><code>DlmsServer.serialServerBuilder(String)</code> — the named serial port with the HDLC data link of
+IEC 62056-46; <code>setBaudRate</code> sets the baud rate (default 9600).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>build()</code> binds the transport and starts listening — the returned server accepts associations
+immediately. A second <code>build()</code> on the same builder fails because the port is taken; <code>close()</code>
+(and <code>shutdown()</code>) stop the listener and release the connections and can be called repeatedly.</p>
+</div>
+<div class="sect3">
+<h4 id="a-logical-device-shared-by-servers">A Logical Device Shared by Servers</h4>
+<div class="paragraph">
+<p>One logical device may serve several servers: build it once with its objects, and give the same
+instance to every server builder — one server may answer with the logical name referencing while
+a second one answers with the short name referencing.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">LogicalDevice logicalDevice = <span class="keyword">new</span> LogicalDevice(<span class="integer">1</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">DEMOLD</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">VWF</span><span class="delimiter">&quot;</span></span>, <span class="integer">4711</span>);
+
+DlmsServer tcpServer = DlmsServer.tcpServerBuilder(<span class="integer">4061</span>)
+        .registerLogicalDevice(logicalDevice)
+        .build();
+DlmsServer snServer = DlmsServer.tcpServerBuilder(<span class="integer">4064</span>)
+        .setRefernceingMethod(ReferencingMethod.SHORT)
+        .registerLogicalDevice(logicalDevice)
+        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Every <code>build()</code> adds the objects a server needs to the device itself — the association object of
+its referencing method, the SAP assignment, the security setup and the logical device name
+object — and releases the ones an earlier build added, instances an application registered
+itself included. An application does not add objects of these classes to a shared device: the
+build replaces them with its own. Each server keeps serving the device with the objects of its
+own build, whatever is built afterwards.</p>
+</div>
+<div class="paragraph">
+<p>The security setup object that counts is the one the device lists after the last build. Import
+the certificates, and set the trust anchors, on <code>logicalDevice.getSecuritySetup()</code> after the last
+server was built. Whatever is provisioned between two builds is lost with the release of the next
+one, and every server then refuses the association with <code>REJECTED_PERMANENT</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="per-client-access-rights">Per-Client Access Rights</h3>
+<div class="paragraph">
+<p>A server holds one or more <code>LogicalDevice`s, and every logical device holds its COSEM objects.
+The `LogicalDevice</code> constructor takes the logical device id (from 1; 1 is the management logical
+device), the logical device name (at most 16 characters), the three letter manufacturer ID and
+the device number; the last two build the system title of the device.</p>
+</div>
+<div class="paragraph">
+<p>An object of the application is a subclass of <code>CosemInterfaceObject</code>. The class declares its
+interface class with <code>@CosemClass(id, version)</code>, and its members with <code>@CosemAttribute</code> and
+<code>@CosemMethod</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">        <span class="comment">/**
+         * A demo object of an interface class of its own: an attribute that holds a value and a
+         * method that resets it.
+         */</span>
+        <span class="annotation">@CosemClass</span>(id = <span class="integer">99</span>, version = <span class="integer">0</span>)
+        <span class="directive">public</span> <span class="directive">static</span> <span class="type">class</span> <span class="class">DemoObject</span> <span class="directive">extends</span> CosemInterfaceObject {
+
+                <span class="annotation">@CosemAttribute</span>(id = <span class="integer">2</span>, type = DataObject.Type.OCTET_STRING,
+                                accessMode = AttributeAccessMode.READ_AND_WRITE)
+                <span class="directive">private</span> DataObject value;
+
+                <span class="directive">public</span> DemoObject(<span class="predefined-type">String</span> obisCode) {
+                        <span class="local-variable">super</span>(obisCode);
+                        <span class="local-variable">this</span>.value = DataObject.newOctetStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">demo</span><span class="delimiter">&quot;</span></span>.getBytes());
+                }
+
+                <span class="annotation">@CosemMethod</span>(id = <span class="integer">1</span>)
+                <span class="directive">public</span> <span class="type">void</span> reset() {
+                        <span class="local-variable">this</span>.value = DataObject.newOctetStringData(<span class="string"><span class="delimiter">&quot;</span><span class="content">demo</span><span class="delimiter">&quot;</span></span>.getBytes());
+                }
+
+        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The rules the server checks when it assembles the devices (at <code>build()</code>, not at registration):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An <code>@CosemAttribute</code> annotates a field of type <code>DataObject</code>. <code>id</code> is the attribute number on
+the wire, <code>type</code> declares the data type of a write (a write of another type is answered with
+<code>TYPE_UNMATCHED</code>; the <code>DONT_CARE</code> default accepts everything), and <code>accessMode</code> is enforced on
+the wire (a <code>READ_ONLY</code> attribute refuses writes with <code>READ_WRITE_DENIED</code>).</p>
+</li>
+<li>
+<p>A getter and a setter are optional. Without them the attribute reads and writes the field
+directly. With them they must be public: a getter takes no parameters or a single <code>Long</code> that
+is bound to the connection id of the client, a setter takes the <code>DataObject</code> and optionally
+that <code>Long</code>. An attribute that declares <code>selector</code> values (the selective access chapter)
+instead requires a getter and a setter that carry the <code>SelectiveAccessDescription</code> and work as
+a pair.</p>
+</li>
+<li>
+<p>An <code>@CosemMethod</code> annotates a public method: with no parameters, a single <code>DataObject</code> (the
+input parameter), or both a <code>DataObject</code> and the connection id <code>Long</code>. <code>consumes</code> declares the
+expected input type — a call with another type is answered with <code>TYPE_UNMATCHED</code>. A method may
+declare a return value of type <code>DataObject</code>, which is carried back to the client.</p>
+</li>
+<li>
+<p>Only the members that the registered class itself declares are scanned; annotated members of
+superclasses are ignored.</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        LogicalDevice logicalDevice = <span class="keyword">new</span> LogicalDevice(<span class="integer">1</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">DEMOLD</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">VWF</span><span class="delimiter">&quot;</span></span>, <span class="integer">4711</span>);
+                        logicalDevice.registerCosemObject(<span class="keyword">new</span> DemoObject(<span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.1.0.0.255</span><span class="delimiter">&quot;</span></span>));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The server is built by one of the transport builders and listens as soon as it is built:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        <span class="comment">// without setMaxClients — or with setMaxClients(0) — the server takes any number</span>
+                        <span class="comment">// of clients; with the cap of 4 a fifth concurrent client is refused.</span>
+                        DlmsServer server = DlmsServer.tcpServerBuilder(<span class="integer">4061</span>)
+                                        .registerLogicalDevice(logicalDevice)
+                                        .setMaxClients(<span class="integer">4</span>)
+                                        .setInactivityTimeout(<span class="integer">0</span>)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The server always exposes the four reserved objects of a logical device on top of the registered
+ones: the association object (<code>0.0.40.0.0.255</code>, the association view), the SAP assignment
+(<code>0.0.41.0.0.255</code>), the logical device name (<code>0.0.42.0.0.255</code>) and the security setup
+(<code>0.0.43.0.0.255</code>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Restrictions</strong>. A logical device can bind a <code>SecuritySuite</code> to a client id with
+<code>addRestriction(int clientId, SecuritySuite suite)</code>. A device that carries at least one
+restriction only admits clients that have one: a client whose id has no restriction is refused
+with <code>REJECTED_PERMANENT</code>, so a server that restricts one client registers a suite for every
+client it serves. A client that is given an empty suite — a suite built without an authentication
+mechanism or keys, like the one of the public client 16 in the example below — associates without
+protection. The master key of the device must be set before the server is built as long as a
+device carries a restriction. Registering a suite for a client the first time returns <code>false</code>;
+registering one again replaces the suite of that client and returns <code>true</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        <span class="type">byte</span><span class="type">[]</span> authenticationKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">0</span>, <span class="integer">1</span>, <span class="integer">2</span>, <span class="integer">3</span>, <span class="integer">4</span>, <span class="integer">5</span>, <span class="integer">6</span>, <span class="integer">7</span>, <span class="integer">8</span>, <span class="integer">9</span>, <span class="integer">10</span>, <span class="integer">11</span>, <span class="integer">12</span>, <span class="integer">13</span>, <span class="integer">14</span>, <span class="integer">15</span> };
+                        <span class="type">byte</span><span class="type">[]</span> encryptionKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">15</span>, <span class="integer">14</span>, <span class="integer">13</span>, <span class="integer">12</span>, <span class="integer">11</span>, <span class="integer">10</span>, <span class="integer">9</span>, <span class="integer">8</span>, <span class="integer">7</span>, <span class="integer">6</span>, <span class="integer">5</span>, <span class="integer">4</span>, <span class="integer">3</span>, <span class="integer">2</span>, <span class="integer">1</span>, <span class="integer">0</span> };
+                        <span class="type">byte</span><span class="type">[]</span> masterKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">1</span>, <span class="integer">1</span>, <span class="integer">2</span>, <span class="integer">2</span>, <span class="integer">3</span>, <span class="integer">3</span>, <span class="integer">4</span>, <span class="integer">4</span>, <span class="integer">5</span>, <span class="integer">5</span>, <span class="integer">6</span>, <span class="integer">6</span>, <span class="integer">7</span>, <span class="integer">7</span>, <span class="integer">8</span>, <span class="integer">8</span> };</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        SecuritySuite managementSuite = SecuritySuite.builder()
+                                        .setAuthenticationMechanism(AuthenticationMechanism.HLS5_GMAC)
+                                        .setEncryptionMechanism(SecuritySuite.EncryptionMechanism.AES_GMC_128)
+                                        .setSecurityPolicy(SecuritySuite.SecurityPolicy.AUTHENTICATED_AND_ENCRYPTED)
+                                        .setAuthenticationKey(authenticationKey)
+                                        .setGlobalUnicastEncryptionKey(encryptionKey)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        LogicalDevice logicalDevice = <span class="keyword">new</span> LogicalDevice(<span class="integer">1</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">DEMOLD</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">VWF</span><span class="delimiter">&quot;</span></span>, <span class="integer">4711</span>);
+                        logicalDevice.registerCosemObject(<span class="keyword">new</span> ReadingObject(<span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.1.0.0.255</span><span class="delimiter">&quot;</span></span>));
+                        logicalDevice.setMasterKey(masterKey);</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        logicalDevice.addRestriction(<span class="integer">16</span>, SecuritySuite.builder().build());
+                        logicalDevice.addRestriction(<span class="integer">17</span>, managementSuite);</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        logicalDevice.addAccessRight(<span class="integer">16</span>, <span class="integer">99</span>, <span class="integer">2</span>, AttributeAccessMode.READ_ONLY);
+                        logicalDevice.addMethodAccessRight(<span class="integer">16</span>, <span class="integer">99</span>, <span class="integer">1</span>, MethodAccessMode.NO_ACCESS);
+                        logicalDevice.addMethodAccessRight(<span class="integer">17</span>, <span class="integer">99</span>, <span class="integer">1</span>, MethodAccessMode.ACCESS);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Access rights</strong>. <code>addAccessRight</code> and <code>addMethodAccessRight</code> preconfigure what a client may do
+with an attribute or a method, at three levels of detail: per (client, class, attribute), per
+(client, class) or per client. When a client asks for an attribute, the server resolves the
+right with the closest match: the exact right wins over the class right, which wins over the
+client right, which wins over the access mode the annotations declare. The resolve methods
+(<code>resolveAttributeAccessMode</code>, <code>resolveMethodAccessMode</code>) answer the same question and let an
+application inspect the outcome. <code>applyDefaultAccessPolicy()</code> gives every attribute of the
+public client (id 16) the <code>READ_ONLY</code> mode and every method <code>NO_ACCESS</code> unless an explicit right
+overrides it; the access modes the annotations declare keep governing the other clients.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interceptors</strong>. An object can carry a <code>DlmsInterceptor</code>, given to its constructor. The
+interceptor is called after the access checks of an attribute or a method have passed, on the
+request thread of the server. <code>proceed()</code> runs the underlying access and returns its result;
+returning a different <code>DataObject</code> answers that value instead; <code>setParameters</code> rewrites the input
+of the invocation. <code>getCosemResourceDescriptor()</code> names the addressed attribute or method,
+<code>getTarget()</code> the object, <code>getXDlmsServiceType()</code> the service (<code>GET</code>, <code>SET</code> or <code>ACTION</code>) and
+<code>getSecurityPolicy()</code> the policy of the association. An interceptor refuses an access by throwing
+an <code>IllegalAttributeAccessException</code> or an <code>IllegalMethodAccessException</code> with the result code
+the client shall receive.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="large-data-transfers">Large Data Transfers</h3>
+<div class="paragraph">
+<p>The size of an APDU is bounded by the maximum PDU size the peers negotiate at the association:
+the server announces what it receives (<code>setMaxReceivePduSize</code>), the client announces what it
+receives through its builder, and the association carries both limits. Data that does not fit
+into one APDU travels in blocks, and which service does the blocking depends on the negotiated
+conformance:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <strong>GET</strong> whose answer is too large is answered blockwise: the client receives the first data
+block, stores it, and asks for the next with the number of the last correctly received block.
+The block numbers start at 1 and the invoke id stays the same until the last block (marked as
+such) closes the transfer. If the server numbers a block that the client did not expect, the
+client aborts the transfer and answers the read with the error result of the aborted transfer.</p>
+</li>
+<li>
+<p>A <strong>SET</strong> or an <strong>ACTION</strong> whose request is too large is streamed by the client: it sends the
+first block and continues with the following block numbers until the last block, all under the
+same invoke id and priority, and the server acknowledges each block with its number. The
+result of the last block is the result of the whole service.</p>
+</li>
+<li>
+<p>Block transfer per service is a negotiated feature. The client blocks a request only when the
+association negotiated the matching conformance bit (<code>BLOCK_TRANSFER_WITH_GET_OR_READ</code>,
+<code>BLOCK_TRANSFER_WITH_SET_OR_WRITE</code> or <code>BLOCK_TRANSFER_WITH_ACTION</code>) <strong>and</strong> the request is
+larger than the negotiated size; an oversized request on an association that did not negotiate
+the bit fails with an <code>IOException</code> that says so.</p>
+</li>
+<li>
+<p>The <strong>general block transfer</strong> moves any APDU in blocks. It is a separate negotiated feature,
+proposed only when the client builder is given <code>setGeneralBlockTransfer(true)</code>; the receiver
+acknowledges every block, and the block that carries the acknowledgment control bit closes the
+transfer. The pushes of a server do not take part in this negotiation: a data notification
+whose protected APDU is longer than the maximum PDU of the client always travels in general
+block transfer, whether or not the feature was negotiated, and its blocks go back to back
+without acknowledgements (the server push section has the details).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The size of a chunk is decided by the negotiated maximum receive PDU size of the receiver; on an
+HDLC transport the frame length (2030 octets by default, <code>setHdlcMaxInformationLength</code>) bounds
+what a single frame may carry underneath the APDUs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="modifying-and-compiling-jdlms">Modifying and Compiling jDLMS</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The repository is one Gradle project. The usual tasks:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Task</th>
+<th class="tableblock halign-left valign-top">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew build</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compiles the library, runs the checks, the unit tests and the integration tests, renders this documentation and assembles the artifacts and <code>jarAll</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew test</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs the unit tests of <code>src/test/java</code> and <code>src/test/java-server</code> (JUnit 5).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew itest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs the integration tests of <code>src/itest/java</code>, the end-to-end tests over real transports.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew jarAll</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Copies the runtime jar and its dependencies to <code>build/libs-all/</code>, for the run scripts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew javadoc</code>, <code>./gradlew javadocAll</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders the API documentation into <code>build/docs/javadoc</code> and <code>build/docs/javadoc-all</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew asciidoctor</code>, <code>./gradlew asciidoctorPdf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders every <code>.adoc</code> of <code>src/docs/asciidoc</code> to HTML and PDF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew check</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Everything at once: the tests, the sample compilation and the license provenance check.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The source sets of the project:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>src/main/java</code> — the client and the shared sources of the library;</p>
+</li>
+<li>
+<p><code>src/main/java-gen</code> — the committed sources of the A-XDR/ASN.1 message coding. They are part
+of the main source set and compiled like every other source: the project has no compiler
+subproject and no generation task to run;</p>
+</li>
+<li>
+<p><code>src/main/java-server</code> — the server side;</p>
+</li>
+<li>
+<p><code>src/test/java</code> and <code>src/test/java-server</code> — the unit tests;</p>
+</li>
+<li>
+<p><code>src/itest/java</code> — the integration tests;</p>
+</li>
+<li>
+<p><code>src/sample/java</code> — the runnable samples, compiled as part of <code>check</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The license tasks check the provenance of every source file against the lists under
+<code>license/provenance/</code>: every file carries the proprietary header of
+<code>license/LICENSE_HEADER_PROPRIETARY.txt</code> and is registered in one of the lists, and a file with
+a wrong header or without a registration fails the build. The whole project is proprietary; see
+<code>LICENSE.txt</code> in the repository root.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dlmscosem-concepts">DLMS/COSEM Concepts</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>DLMS/COSEM structures the conversation of a metering system into layers. The application layer
+of a partner consists of the association control service element (ACSE), which establishes and
+releases the application association, the xDLMS service element, which transports the data of
+the COSEM objects, and the control function, which drives both and encodes the APDUs. Below the
+application layer sits a supporting protocol stack — the communication profile. The profiles the
+library implements are the TCP-UDP/IP transfer profile with the wrapper layer of IEC 62056-47
+(plain or over TLS, over TCP or UDP), the three-layer connection-oriented HDLC profile of
+IEC 62056-46 on a serial port, and CoAP over UDP. One application association (AA) joins one
+client with one logical device of one server; both ends keep their state per association.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="./images/jdlms-transport.svg" alt="The communication layers of DLMS/COSEM">
+</div>
+</div>
+<div class="paragraph">
+<p>The services of the application layer address the attributes and methods of <strong>COSEM objects</strong>. A
+COSEM object is an instance of an interface class — the class defines its attributes, its
+methods and their numbers — and an object instance is named by its logical name, an OBIS code.
+The objects live in the logical devices of a server. The xDLMS services address them by logical
+name referencing (LN) or by short name referencing (SN); the profiles and the referencing method
+together choose the application context name that the association negotiates.</p>
+</div>
+<div class="sect2">
+<h3 id="physical-and-logical-devices">Physical and Logical Devices</h3>
+<div class="paragraph">
+<p>A COSEM <strong>physical device</strong> is the addressable entity of the communication profile — a meter, a
+data concentrator. A physical device hosts one or more <strong>logical devices</strong>, and every logical
+device is addressed by its own server SAP. Every physical device that follows the standard
+carries the <strong>management logical device</strong> on SAP 1; on the client side the SAP 1 (the management
+client) and the SAP 16 (the public client) are reserved by the standard, and the client SAPs 2
+to 15 and from 17 up are open for assignment.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="./images/physical-device.svg" alt="A COSEM physical device">
+</div>
+</div>
+<div class="paragraph">
+<p>A logical device carries its own name (the logical device name, at most 16 octets) and exposes
+it as a data object at <code>0.0.42.0.0.255</code>. The <strong>SAP assignment</strong> object at <code>0.0.41.0.0.255</code> lists
+the logical devices of the physical device; the <strong>association</strong> object at <code>0.0.40.0.0.255</code> gives
+the association view — the objects the association serves, with the access rights of each
+attribute and method; the <strong>security setup</strong> object at <code>0.0.43.0.0.255</code> exposes the security
+policy of the association. A jDLMS server synthesizes these four objects for every logical
+device it serves, on top of the objects the application registers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="server-address">Server Address</h3>
+<div class="paragraph">
+<p>The server address of an association has two halves, and the communication profile decides how
+they travel. On the <strong>wrapper</strong> profile they are two 16-bit wrapper ports: the client wPort (the
+client id) and the server wPort (the logical device id); the TCP and UDP port of the transport
+itself is chosen by the builder (4059 by default). On the <strong>HDLC</strong> profile they are the two HDLC
+addresses of the frame: the upper address names the logical device (the server SAP, one or two
+octets) and the lower address names the physical device; the client carries its own upper
+address. The standard reserves the address 0x00 (no station), the server SAPs 2 to 15 and the
+all-station address for broadcast; the management logical device sits at 0x01, and from 0x10 up
+the server SAPs are open for assignment.</p>
+</div>
+<div class="paragraph">
+<p>On a serial server the parameters of the port itself are part of the address: the port name and
+the baud rate, which the serial builder carries.</p>
+</div>
+<div class="paragraph">
+<p>The client builder names its half of the pair with <code>setClientId</code> and <code>setLogicalDeviceId</code> (and
+<code>setPhysicalDeviceAddress</code> for the HDLC lower address); a server takes the server SAP of every
+logical device from the logical device itself.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="client-id">Client ID</h3>
+<div class="paragraph">
+<p>The client id (the client SAP) identifies the client within the server. The public client 16 and
+the management client 1 are the values the standard reserves; jDLMS carries them as
+<code>LogicalDevice.PUBLIC_CLIENT_ID</code> and <code>LogicalDevice.MANAGEMENT_CLIENT_ID</code>. The client id decides
+which per-client restriction suite and which access rights a server applies (see the access
+rights chapter), so it is the identity a server configuration is written against. On the wrapper
+profile the client id travels as the client wPort of every message.</p>
+</div>
+<div class="paragraph">
+<p>The user management of the standard is optional and lives in the association object: the
+<code>user_list</code> and <code>current_user</code> attributes of the Association LN object (interface class 15)
+report which user is associated. jDLMS serves the association object in the version the
+interface class defines; the users of a head-end system are distinguished by their client ids
+and the rights configured for them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="addressing-attributes-and-methods">Addressing Attributes and Methods</h3>
+<div class="paragraph">
+<p>Every COSEM object belongs to an <strong>interface class</strong> identified by a <code>class_id</code>, and the version
+of the class definition pins the exact shape of the class (<code>version</code>). An <strong>instance</strong> of the
+class is named by its <strong>logical name</strong>, the OBIS code — six value groups printed as
+<code>A.B.C.D.E.F</code>. The attributes of the class are numbered from 1, and attribute 1 is always the
+logical name itself, carried as an octet string; the methods are numbered from 1 as well. Which
+attributes and methods exist, which types they carry and which access rights they declare is
+defined by the interface class; the library lists the interface classes it knows in the
+<code>InterfaceClass</code> enumeration, and the attribute and method numbers of every class in the
+enumerations of the <code>org.openmuc.jdlms.interfaceclass</code> packages. From such an enumeration the
+client can build an address without writing numbers:
+<code>new AttributeAddress(DataAttribute.VALUE, obisCode)</code> takes the class id and the attribute
+number from the <code>DataAttribute.VALUE</code> constant.</p>
+</div>
+<div class="paragraph">
+<p>The association view of the server (attribute 2 of the association object) reports every served
+object with its class id, version, logical name and the access rights of every attribute and
+method — the numbers a client may address on that association.</p>
+</div>
+<div class="sect3">
+<h4 id="logical-name-referencing">Logical Name Referencing</h4>
+<div class="paragraph">
+<p>Logical name referencing addresses an attribute with a three part descriptor: the class id
+(16 bit), the instance id (the six octets of the OBIS code) and the attribute id (8 bit). A
+method descriptor carries the method id in the place of the attribute id. The GET, SET and
+ACTION services carry these descriptors, in three forms: one descriptor per request, a list of
+descriptors in one request, and the blockwise forms of the large transfer chapter.</p>
+</div>
+<div class="paragraph">
+<p>The API mirrors the descriptor: an <code>AttributeAddress</code> (class id, logical name, attribute id) for
+GET and SET, a <code>MethodParameter</code> (class id, logical name, method id) with an optional input
+<code>DataObject</code> for ACTION. Both accept the OBIS code as an <code>ObisCode</code> or as its dotted decimal
+string. <code>get</code>, <code>set</code> and <code>action</code> have list variants that carry several descriptors in one
+request and answer with one result per descriptor, in order; the boolean variant of each chooses
+the high priority class of the request.</p>
+</div>
+<div class="paragraph">
+<p>An address can carry an access selection — the selective access chapter. The referencing method
+is fixed per association: a connection that shall speak short name referencing is built with
+<code>setRefernceingMethod(ReferencingMethod.SHORT)</code>.</p>
+</div>
+<div class="sect4">
+<h5 id="example-addresses">Example Addresses</h5>
+<div class="paragraph">
+<p>The table lists example addresses of the objects that turn up in most projects: the reserved
+objects every server carries, and the classic electricity objects of the Blue Book OBIS code
+list.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface class</th>
+<th class="tableblock halign-left valign-top">Logical name</th>
+<th class="tableblock halign-left valign-top">Attribute</th>
 <th class="tableblock halign-left valign-top">Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SAP_ASSIGNMENT(17)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.41.0.0.255</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SAP_assignment_list(2)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Contains the list of all logical devices and their SAP addresses within
-the physical device.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 (Data)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.42.0.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logical device name of the server</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ASSOCIATION_LN(15)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15 (Association LN)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.0.40.0.0.255</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">object_list(2)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Contains the list of visible COSEM objects.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Association view: the objects the association serves</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12 (Association SN)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.40.0.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Association view: the objects and their base names</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17 (SAP assignment)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.41.0.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The logical devices of the physical device</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8 (Clock)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.1.0.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The current time of the device</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64 (Security setup)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.0.43.0.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The security policy of the association</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.1.8.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total positive active energy of the billing period</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.1.8.1.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positive active energy of the billing period</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">tariff 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.15.8.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positive active average power (demand) of the billing period</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.32.7.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instantaneous voltage of the first phase</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.21.7.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instantaneous current of the first phase</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 (Register)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.13.7.0.255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_short_name_referencing">4.4.2. Short Name Referencing</h4>
+<h4 id="short-name-referencing">Short Name Referencing</h4>
 <div class="paragraph">
-<p>The second way to address an attribute or method is by means of the so called <em>short
-address</em>. Short addresses are used for small devices and should only be
-used if the connected smart meter cannot communicate using logical
-names.</p>
+<p>Short name referencing addresses an attribute with a single 16-bit variable name. Every object
+instance owns a <strong>base name</strong>, and the names of its members follow from the base name in fixed
+steps of eight: attribute <strong>k</strong> lives at the name <code>base + 8 × (k − 1)</code> — attribute 1, the logical
+name, at the base name itself — and the methods follow the attribute area after three spare
+names: method <strong>k</strong> lives at <code>base + 8 × (n + 3) + 8 × (k − 1)</code>, with <strong>n</strong> the number of attributes
+of the object including the logical name. The names between the attribute area and the method
+area are unmapped. The reserved objects at the top of the name space carry their own assigned
+base names; the association object of a short name referenced server answers at <code>0xFA00</code> and the
+SAP assignment at <code>0xFC00</code>.</p>
 </div>
 <div class="paragraph">
-<p>When short name referencing is used the meter still holds a unique
-logical name (i.e. Obis code) for each of its objects. In addition
-each object has 2 byte short name that maps to the logical name. Thus
-a client can address each attribute or method using 2 bytes only.</p>
+<p>Under SN referencing the GET and SET services travel as the READ and WRITE services of the
+variable access, and an ACTION travels as a parameterized read: a read request that names the
+method with selector 0 and carries its input parameter. A response of a method that returns
+nothing arrives as an empty success. The unconfirmed write of the standard is its own service on
+the SN side, and the SN client proposes its conformance bit.</p>
 </div>
 <div class="paragraph">
-<p>The address space of short addresses is not standardized like the logical
-names, meaning that the same address can lead to different objects on
-different devices.</p>
+<p>A client keeps a <strong>mapping</strong> from the logical names to the short names of the server:
+<code>setSnObjectMapping(Map&lt;ObisCode, SnObjectInfo&gt;)</code> hands one over before connecting, with an
+<code>SnObjectInfo(baseName, classId, version)</code> per object (the five argument form also carries the
+first method id and offset of the class). A client built without a mapping looks the entries up
+at the server when it first needs them, and <code>SnObjectInfo.retrieveLnSnMappingFrom(connection)</code>
+returns the mapping of a connected server in one piece. Either way the connection answers every
+read by the logical name with the mapped short name. The example connects to an SN referenced
+server, picks up the mapping and reads the logical device name by its logical name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+                                        .setPort(<span class="integer">4064</span>)
+                                        .setReferencingMethod(ReferencingMethod.SHORT)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                                <span class="predefined-type">Map</span>&lt;ObisCode, SnObjectInfo&gt; mapping = SnObjectInfo.retrieveLnSnMappingFrom(connection);
+                                <span class="keyword">for</span> (<span class="predefined-type">Map</span>.Entry&lt;ObisCode, SnObjectInfo&gt; entry : mapping.entrySet()) {
+                                        <span class="predefined-type">System</span>.out.println(entry.getKey() + <span class="string"><span class="delimiter">&quot;</span><span class="content"> has the base name </span><span class="delimiter">&quot;</span></span> + entry.getValue().getBaseName());
+                                }</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                                GetResult result = connection.get(<span class="keyword">new</span> AttributeAddress(<span class="integer">1</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.42.0.0.255</span><span class="delimiter">&quot;</span></span>, <span class="integer">2</span>));
+                                <span class="keyword">if</span> (result.requestSuccessful()) {
+                                        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">logical device name: </span><span class="delimiter">&quot;</span></span> + result.getResultData());
+                                }
+                                <span class="keyword">else</span> {
+                                        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">read failed: </span><span class="delimiter">&quot;</span></span> + result.getResultCode());
+                                }</code></pre>
+</div>
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_dlms_services">4.5. DLMS Services</h3>
+<h3 id="dlms-services">DLMS Services</h3>
 <div class="paragraph">
-<p>After the connection to a logical device has been established, a
-client can send service requests to the server. In order to access an
-attribute, you may invoke the GET or SET service on one or more
-attributes in a single request. Similarly the ACTION service may be invoked on methods.</p>
+<p>The xDLMS services of an association:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Service</th>
+<th class="tableblock halign-left valign-top">Referencing</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read one attribute, a list of them, or a blockwise answer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write one attribute or a list; blockwise for large values.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ACTION</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Invoke a method with its input parameter and take its return value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">READ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read one or several variable names; the parameterized form invokes a method.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WRITE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write one or several variable names; the unconfirmed write sends without confirmation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Information report</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Server push with the variable name of the reported attribute.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Event notification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Server push with the descriptor of the reported attribute.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Data notification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">both</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Server push with a body and a long invoke id and priority.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Every confirmed service answers with a result. A read answers with the data or a data access
+result; a write answers with a data access result per parameter; an invocation answers with an
+action result and the optional return value. The result codes are the enumerations
+<code>AccessResultCode</code> and <code>MethodResultCode</code>, and their code values are the ones of the standard:
+<code>SUCCESS</code>, <code>HARDWARE_FAULT</code>, <code>TEMPORARY_FAILURE</code>, <code>READ_WRITE_DENIED</code>, <code>OBJECT_UNDEFINED</code>,
+<code>OBJECT_CLASS_INCONSISTENT</code>, <code>OBJECT_UNAVAILABLE</code>, <code>TYPE_UNMATCHED</code>,
+<code>SCOPE_OF_ACCESS_VIOLATED</code>, and the block transfer codes for the aborted long transfers.</p>
+</div>
+<div class="paragraph">
+<p>Which services an association may use is negotiated as the <strong>conformance</strong> block of the initiate
+exchange, one bit per optional service — the <code>ConformanceSetting</code> enumeration. The client
+proposes the services it plans to use (GET, SET, ACTION, the block transfers, selective access,
+the notifications for LN referencing; READ, WRITE, multiple references, parameterized access and
+the reports for SN referencing), and the association runs with the set the server negotiated.
+A server serves the services its devices are built for: the default conformance of a logical
+device covers the services above, and <code>setConformance</code> narrows it.</p>
 </div>
 <div class="sect3">
-<h4 id="_selective_access">4.5.1. Selective Access</h4>
+<h4 id="selective-access">Selective Access</h4>
 <div class="paragraph">
-<p>The GET and SET services allow the client to access just a part of a specific attribute.
-The part is defined by some specific selective access parameters.
-These selective access parameters are defined as part of the attribute specification.</p>
+<p>A GET or a SET can select <strong>part</strong> of an attribute: the attribute descriptor then carries an
+<strong>access selection</strong> — an access selector (an unsigned 8-bit number) and an access parameter (a
+<code>DataObject</code>). The interface class of the attribute defines which selectors it supports and what
+their parameters are. The classic example is the buffer of a profile generic object (class 7):
+selector 1 takes a range descriptor — a structure of the capture object that restricts the
+range, the oldest or smallest entry and the newest or largest one — and selector 2 takes an
+entry descriptor, which addresses the buffer by entry and column ranges. The object list of the
+association object has its own selectors 1 to 4: selector 1 returns the reduced records of class
+id, version and logical name, selector 2 filters the list by a list of classes, and selectors 3
+and 4 return the full records of a list of objects or of a single object.</p>
+</div>
+<div class="paragraph">
+<p>The API carries a selection in the address: <code>new SelectiveAccessDescription(accessSelector,
+accessParameter)</code> becomes the fourth argument of an <code>AttributeAddress</code>, and <code>getAccessSelector</code>
+and <code>getAccessParameter</code> answer its halves on the server side. The library moves the selector
+and its parameter and leaves their meaning to the interface class; a server object that does not
+carry a selective access accessor answers a request that carries one with
+<code>SCOPE_OF_ACCESS_VIOLATED</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_security">4.6. Security</h3>
+<h3 id="security">Security</h3>
 <div class="paragraph">
-<p>The DLMS/COSEM standard differentiates between two security
-mechanisms: 1) the <em>authentication mechanism</em> (i.e. security level)
-and 2) the <em>encryption mechanism</em> (i.e. security suite). The two
-mechanisms often use the same keys but they can be chosen independently
-of each other and can be used in any combination.</p>
+<p>The security of an association is a suite: an authentication mechanism, an encryption mechanism,
+a security policy and the key material. The client carries the suite in its builder, and a
+server binds a suite to every client id it serves (the restrictions of the access rights
+chapter). Both sides must agree on the mechanisms and the keys.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>security policy</strong> says how a message of the association is protected: <code>NOTHING</code>,
+<code>AUTHENTICATED</code>, <code>ENCRYPTED</code> or <code>AUTHENTICATED_AND_ENCRYPTED</code> — the authenticated and encrypted
+bits of the security control field on the wire. The <strong>encryption mechanism</strong> is <code>AES_GMC_128</code>
+(suite 0) or <code>AES_GMC_256</code> (suite 2); GMAC, the authentication-only form of GCM, protects the
+messages of an authenticated-only association. Under protection every xDLMS APDU travels in a
+ciphered form — service-specific ciphering with the global keys of the association (glo- and
+ded-formed APDUs), general-glo or general-ded ciphering when the peers exchange their system
+titles in the header of the message, general-ciphering, or a signature. The only APDU that
+stays in the clear on a ciphered association is the exception response.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>system title</strong> names every protected message: eight octets, three for the manufacturer and
+five for the device number. The client sets its title with
+<code>setSystemTitle(manufacturer, deviceId)</code>; a server derives the title of a logical device from
+its manufacturer ID and device number. The peers exchange the titles during the association.</p>
+</div>
+<div class="paragraph">
+<p>The ciphered messages carry a <strong>frame counter</strong> per system title. The counters grow strictly and
+never repeat — a receiver rejects a counter smaller than the last one it accepted. A suite whose
+authentication mechanism is HLS5-GMAC shares the invocation counter of the handshake with the
+frame counter sequence when <code>setHlsGmacSharesInvocationCounter(true)</code> is set.</p>
 </div>
 <div class="sect3">
-<h4 id="_authentication_mechanism">4.6.1. Authentication Mechanism</h4>
+<h4 id="frame-counter-store">Frame Counter Store</h4>
 <div class="paragraph">
-<p>The authentication mechanism is the mechanism by which client and
-server authenticate each other during connection build up. The
-following authentication mechanisms (also called security levels)
-exist:</p>
+<p>The library takes the counter of every protected APDU from a <code>FrameCounterStore</code>. The interface
+carries one method, <code>next(byte[] systemTitle)</code>, which hands out the next counter of the named
+system title. Which store a connection uses is set with <code>setFrameCounterStore</code> on the client
+builder and on the server builder, before they build:</p>
 </div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">Lowest Level Security (0)</dt>
-<dd>
-<p>No authentication is used.</p>
-</dd>
-<dt class="hdlist1">Low Level Security (1, LLS)</dt>
-<dd>
-<p>Only the client is authenticated using a
-plain text password.</p>
-</dd>
-<dt class="hdlist1">High Level Security (&gt;1, HLS)</dt>
-<dd>
-<p>In this case both client and server
-are authenticated. First both client and server exchange <em>challenge
-strings</em> (e.g. a random strings). Then both use cryptographic
-algorithms on these <em>challenge strings</em> and send the result back. The
-cryptographic algorith used for authentication depends on the HLS
-level:</p>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">HLS 2</dt>
-<dd>
-<p>A manufacturer specific algorithm is used that is not
-standardized.</p>
-</dd>
-<dt class="hdlist1">HLS 3</dt>
-<dd>
-<p>MD5 is used.</p>
-</dd>
-<dt class="hdlist1">HLS 4</dt>
-<dd>
-<p>SHA-1 is used</p>
-</dd>
-<dt class="hdlist1">HLS 5</dt>
-<dd>
-<p>Galois Message Authentication Code (GMAC) is used. The
-algorithm takes both the global encryption key (16 bytes) as well
-as the authentication key (16 bytes) as inputs.</p>
-</dd>
-<dt class="hdlist1">HLS 6</dt>
-<dd>
-<p>using SHA-256</p>
-</dd>
-<dt class="hdlist1">HLS 7</dt>
-<dd>
-<p>using ECDSA</p>
-</dd>
-</dl>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                <span class="comment">// hand the store to the builders, before they build:</span>
+                <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>).setFrameCounterStore(store);
+                DlmsServer.tcpServerBuilder(<span class="integer">4066</span>).setFrameCounterStore(store);</code></pre>
 </div>
-</dd>
-</dl>
 </div>
 <div class="paragraph">
-<p>The jDLMS library supports lowest level, low level as well as the high
-level security mechanisms 3 (MD5), 4 (SHA-1), 5 (GMAC), 6 (SHA-256,
-six parameter form) and 7 (ECDSA, security suites 1 and 2). Mechanism
-7 requires an EC key pair on the security suite (see
-<code>SecuritySuite.SecuritySuiteBuilder#setEcPrivateKey</code> and
-<code>#setEcPeerPublicKey</code>).</p>
+<p>The default store of every builder is the in-process store of the library, which the interface
+also offers through its static factory <code>FrameCounterStore.inProcess()</code>. The store is shared by
+every connection of the process: the counters never repeat between the connections of one
+process. It lives in the process only. A restarted application starts its sequences anew, and a
+receiver that remembers the counters of the previous run refuses the smaller ones until the
+counters grow past them. An application that keeps protecting its messages across a restart
+therefore implements the interface itself — one method — keeps the counters outside the process,
+and hands the instance to its builders as above:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">        <span class="directive">private</span> <span class="directive">final</span> <span class="predefined-type">Map</span>&lt;<span class="predefined-type">String</span>, <span class="predefined-type">Long</span>&gt; counters = <span class="keyword">new</span> <span class="predefined-type">HashMap</span>&lt;&gt;();
+
+        <span class="annotation">@Override</span>
+        <span class="directive">public</span> <span class="directive">synchronized</span> <span class="type">long</span> next(<span class="type">byte</span><span class="type">[]</span> systemTitle) <span class="directive">throws</span> <span class="exception">IOException</span> {
+                <span class="predefined-type">String</span> title = toHex(systemTitle);
+                <span class="type">long</span> next = counters.getOrDefault(title, <span class="integer">0L</span>) + <span class="integer">1</span>;
+                counters.put(title, next);
+                <span class="comment">// a real store persists the new counter here, before it is used on the wire</span>
+                <span class="keyword">return</span> next;
+        }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The example pair below associates with the HLS5-GMAC mechanism and protects every message with
+AES-GCM-128. The server binds the suite to the client id 17 and sets the master key of the
+device; the client carries the same keys.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        <span class="type">byte</span><span class="type">[]</span> authenticationKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">0</span>, <span class="integer">1</span>, <span class="integer">2</span>, <span class="integer">3</span>, <span class="integer">4</span>, <span class="integer">5</span>, <span class="integer">6</span>, <span class="integer">7</span>, <span class="integer">8</span>, <span class="integer">9</span>, <span class="integer">10</span>, <span class="integer">11</span>, <span class="integer">12</span>, <span class="integer">13</span>, <span class="integer">14</span>, <span class="integer">15</span> };
+                        <span class="type">byte</span><span class="type">[]</span> encryptionKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">15</span>, <span class="integer">14</span>, <span class="integer">13</span>, <span class="integer">12</span>, <span class="integer">11</span>, <span class="integer">10</span>, <span class="integer">9</span>, <span class="integer">8</span>, <span class="integer">7</span>, <span class="integer">6</span>, <span class="integer">5</span>, <span class="integer">4</span>, <span class="integer">3</span>, <span class="integer">2</span>, <span class="integer">1</span>, <span class="integer">0</span> };
+                        <span class="type">byte</span><span class="type">[]</span> masterKey = <span class="keyword">new</span> <span class="type">byte</span><span class="type">[]</span> { <span class="integer">1</span>, <span class="integer">1</span>, <span class="integer">2</span>, <span class="integer">2</span>, <span class="integer">3</span>, <span class="integer">3</span>, <span class="integer">4</span>, <span class="integer">4</span>, <span class="integer">5</span>, <span class="integer">5</span>, <span class="integer">6</span>, <span class="integer">6</span>, <span class="integer">7</span>, <span class="integer">7</span>, <span class="integer">8</span>, <span class="integer">8</span> };</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        SecuritySuite clientSuite = SecuritySuite.builder()
+                                        .setAuthenticationMechanism(AuthenticationMechanism.HLS5_GMAC)
+                                        .setEncryptionMechanism(SecuritySuite.EncryptionMechanism.AES_GMC_128)
+                                        .setSecurityPolicy(SecuritySuite.SecurityPolicy.AUTHENTICATED_AND_ENCRYPTED)
+                                        .setAuthenticationKey(authenticationKey)
+                                        .setGlobalUnicastEncryptionKey(encryptionKey)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        logicalDevice.setMasterKey(masterKey);
+                        logicalDevice.addRestriction(<span class="integer">17</span>, clientSuite);</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        SecuritySuite suite = SecuritySuite.builder()
+                                        .setAuthenticationMechanism(AuthenticationMechanism.HLS5_GMAC)
+                                        .setEncryptionMechanism(SecuritySuite.EncryptionMechanism.AES_GMC_128)
+                                        .setSecurityPolicy(SecuritySuite.SecurityPolicy.AUTHENTICATED_AND_ENCRYPTED)
+                                        .setAuthenticationKey(AUTHENTICATION_KEY)
+                                        .setGlobalUnicastEncryptionKey(ENCRYPTION_KEY)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">                        DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="string"><span class="delimiter">&quot;</span><span class="content">localhost</span><span class="delimiter">&quot;</span></span>)
+                                        .setPort(<span class="integer">4063</span>)
+                                        .setClientId(<span class="integer">17</span>)
+                                        .setSystemTitle(<span class="string"><span class="delimiter">&quot;</span><span class="content">CLI</span><span class="delimiter">&quot;</span></span>, <span class="integer">1</span>)
+                                        .setSecuritySuite(suite)
+                                        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The keys of the examples are obviously fake values. Generate real keys for a deployment, share
+them only between the peers that need them, and keep them out of the source.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_encryption_mechanism">4.6.2. Encryption Mechanism</h4>
+<h4 id="authentication-mechanism">Authentication Mechanism</h4>
 <div class="paragraph">
-<p>The encryption mechanism is used to encrypt messages and/or add
-authentication tags to individual messages. Until recently only one
-encryption mechanism (also called security suite) existed. It
-has the the ID 0. By now new security mechanisms have been defined.</p>
+<p>The lowest level of authentication sends no mechanism name at all (<code>ABSENT</code>) or the name of the
+no-security mechanism 0 (<code>NONE</code>): the association is established without any secret. The <strong>low
+level security</strong> (LLS, mechanism 1, <code>LOW</code>) carries a password in the establishment request; the
+server compares it with the password of the suite of that client and refuses the association on
+a mismatch.</p>
 </div>
 <div class="paragraph">
-<p>jDLMS supports encryption based on AES-GCM-128 (security suites 0 and
-1) and AES-GCM-256 (security suite 2, see
-<code>SecuritySuite.EncryptionMechanism</code>). Both use the global unicast
-encryption key and, if available, the authentication key.</p>
+<p>The <strong>high level security</strong> (HLS) mechanisms authenticate both ends with a challenge exchange of
+four steps. The client sends a random challenge (8 to 64 octets) with the establishment
+request; the server answers with its own challenge; the client invokes the
+reply-to-HLS-authentication method of the association object with the challenge function applied
+to the server challenge; and the server, after verifying it, answers with the challenge function
+applied to the client challenge, which the client verifies. The function is the mechanism: MD5
+for HLS2, SHA-1 for HLS3, SHA-256 for HLS4, GMAC with the authentication key for HLS5, and an
+ECDSA signature for HLS7. The library names them <code>HLS2_MD5</code>, <code>HLS3_SHA1</code>, <code>HLS4_SHA256</code>,
+<code>HLS5_GMAC</code> and <code>HLS7_ECDSA</code>; note that the mechanism identifiers on the wire are the ones of
+the standard (3, 4, 6, 5 and 7 — the identifiers of the historical names HLS2 and HLS4 are 3 and
+6). A failed handshake or a wrong LLS password ends the association with an
+<code>AUTHENTICATION_ERROR</code> fatal exception on the client side.</p>
 </div>
 <div class="paragraph">
-<p>Optionally a client may send a so called dedicated key (i.e. a session
-key) to the server during connection build up (see
-<code>SecuritySuite.SecuritySuiteBuilder#setDedicatedKey</code>). The dedicated
-key is then used instead of the global encryption key for the remaining
-communication of this connection. The dedicated key is a temporary key
-that is usually generated ad-hoc at connection time.</p>
+<p>HLS7 carries the digital signature keys of the peers as certificates. A client presents its
+certificate in the establishment request and the server answers with its own; the certificates
+travel as DER encoded X.509 certificates. A server verifies the certificate of the client
+against its trust anchors — profile, binding to the system title, chain — and a client does the
+same with the certificate of the server; a server can also pin the public key of its peer
+instead of a chain. The suite carries the material: <code>setOwnCertificate</code>, <code>setPeerCertificate</code>
+with the trust anchors, <code>setEcPeerPublicKey</code>, and <code>setTrustAnchors</code>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_keys">4.6.3. Keys</h4>
+<h4 id="encryption-mechanism">Encryption Mechanism</h4>
 <div class="paragraph">
-<p>Several different keys exist which are used by the different security
-mechanisms.</p>
+<p>The encryption mechanisms are the AES-GCM suites of the standard: suite 0 with 128-bit keys
+(16 octets) and suite 2 with 256-bit keys (32 octets). A key of the wrong length is rejected
+when the suite is built. GMAC is the same construction with an empty payload: it authenticates a
+message without encrypting it, and it is the protection an <code>AUTHENTICATED</code> policy applies.</p>
 </div>
-<div class="dlist">
-<dl>
-<dt class="hdlist1">Password/Secret</dt>
-<dd>
-<p>Used by LLS. The client sends the password to the
-server for authentication.</p>
-</dd>
-<dt class="hdlist1">Authentication key</dt>
-<dd>
-<p>Used by authentication mechanisms such as HLS 5
-as well as optionally by encryption mechanisms such as
-mechanism 0.</p>
-</dd>
-<dt class="hdlist1">Global unicast encryption key</dt>
-<dd>
-<p>Used by authentication mechanisms such
-as HLS 5 as well as by encryption mechanisms such as mechanism 0.</p>
-</dd>
-<dt class="hdlist1">Dedicated encryption key</dt>
-<dd>
-<p>A temporary session key that can optionally
-be used instead of the global encryption key by encryption mechanisms.</p>
-</dd>
-<dt class="hdlist1">Master key</dt>
-<dd>
-<p>The master key is used for wrapping global keys. When
-changing the global encryption or authentication keys one has to wrap
-the new key before transmitting it.</p>
-</dd>
-</dl>
+<div class="paragraph">
+<p>The <strong>dedicated key</strong> is a key that protects one association only: the client carries it in the
+initiate request of the establishment (<code>setDedicatedKey</code> on the suite), and the messages of that
+association are ciphered with it (the ded- forms) while every other association of the same
+device uses the global keys. A carried key replaces the configured one and must match the key
+length of the encryption mechanism.</p>
+</div>
+<div class="paragraph">
+<p>Keys can also be <strong>negotiated</strong> with ECDH: both peers generate an ephemeral key pair, exchange the
+public keys (optionally signed with ECDSA), and derive the shared key with the concatenation key
+agreement of the standard, keyed by both system titles. The client side of the exchange is one
+call: <code>SecurityUtils.agreeSessionKey(connection, keyId, clientTitle, serverTitle, signingKey)</code>
+sends the key agreement to the security setup object of the server and applies the derived key
+to the connection. <code>SecurityUtils.generateEphemeralKeyPair()</code> and
+<code>SecurityUtils.deriveKeyAgreementKey(&#8230;&#8203;)</code> carry the steps of a server side.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="keys">Keys</h4>
+<div class="paragraph">
+<p>The key material of a suite, and what it protects:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">API</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GUEK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setGlobalUnicastEncryptionKey</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The global unicast encryption key: encrypts the unicast messages of the associations.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GBEK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setGlobalBroadcastEncryptionKey</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The global broadcast encryption key: protects broadcast messages; the suite flags broadcast transmissions with <code>setBroadcastTransmission</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setAuthenticationKey</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The authentication key: the input of the GMAC function of HLS5 and of the authenticated-only protection.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setPassword</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The LLS secret of mechanism 1.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Master key (KEK)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LogicalDevice.setMasterKey</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The key encryption key of a server: wraps the keys that the security setup transfers; a device with restrictions requires it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dedicated key</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setDedicatedKey</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Protects a single association.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EC keys and certificates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setEcPrivateKey</code>, <code>setEcPeerPublicKey</code>, <code>setOwnCertificate</code>, <code>setPeerCertificate</code>, <code>setTrustAnchors</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The material of HLS7 and of the key agreement.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The security setup object of a server (class 64, <code>0.0.43.0.0.255</code>) carries the methods that
+change the keys of a served device: <code>security_activate</code> raises the active policy (a weaker
+policy is refused), <code>key_transfer</code> delivers new keys wrapped with the key encryption key,
+<code>key_agreement</code> negotiates a key with ECDH, <code>generate_key_pair</code> and
+<code>generate_certificate_request</code> produce key pairs and certification requests, and the import,
+export and remove methods manage the certificates of the device. On a logical device shared by
+several servers (see the server transports chapter), import the certificates — and set the trust
+anchors — on the security setup the device lists after the last build: on
+<code>logicalDevice.getSecuritySetup()</code> after the last server was built. Whatever is provisioned
+between two builds is lost with the release of the next one, and every server then refuses the
+association with <code>REJECTED_PERMANENT</code>. On the client side,
+<code>SecurityUtils.keyChangeMethodParamFor(&#8230;&#8203;)</code> and <code>SecurityUtils.securityActivateMethodParamFor</code>
+build the method parameters of these calls, and
+<code>changeClientGlobalEncryptionKey</code> / <code>changeClientGlobalAuthenticationKey</code> on the connection
+apply a new key to a running association.</p>
 </div>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_terminology">5. Terminology</h2>
+<h2 id="terminology">Terminology</h2>
 <div class="sectionbody">
-<div class="dlist">
-<dl>
-<dt class="hdlist1">Client ID</dt>
-<dd>
-<p>Synonyms: client wPort, client SAP</p>
-</dd>
-<dt class="hdlist1">COSEM</dt>
-<dd>
-<p>Companion Specification for Energy Metering</p>
-</dd>
-<dt class="hdlist1">DLMS</dt>
-<dd>
-<p>Device Language Message Specification</p>
-</dd>
-<dt class="hdlist1">HDLC</dt>
-<dd>
-<p>High-Level Data Link Control</p>
-</dd>
-<dt class="hdlist1">HLS</dt>
-<dd>
-<p>High Level Security</p>
-</dd>
-<dt class="hdlist1">Logical Device Address</dt>
-<dd>
-<p>Synonyms: server wPort, server SAP</p>
-</dd>
-<dt class="hdlist1">OBIS</dt>
-<dd>
-<p>Object Identification System</p>
-</dd>
-<dt class="hdlist1">SAP</dt>
-<dd>
-<p>Service Access Point</p>
-</dd>
-</dl>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Term</th>
+<th class="tableblock halign-left valign-top">Meaning in this library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Application association (AA)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The conversation between one client and one logical device; the state a <code>DlmsConnection</code> or a server connection holds.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ACSE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The association control of the application layer; the COSEM-OPEN and COSEM-RELEASE exchanges of <code>build()</code>, <code>disconnect()</code> and <code>close()</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">xDLMS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The services on the COSEM objects: GET, SET, ACTION, READ, WRITE and the notifications.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">COSEM object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An instance of an interface class; a subclass of <code>CosemInterfaceObject</code> on the server.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Interface class</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The type of a COSEM object: its <code>class_id</code> and <code>version</code>, its attributes and methods; <code>@CosemClass</code> on the server, <code>InterfaceClass</code> on the client.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Attribute, method</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The data fields and the invocations of an object, numbered from 1; <code>@CosemAttribute</code> and <code>@CosemMethod</code>, addressed with <code>AttributeAddress</code> and <code>MethodParameter</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logical name (OBIS code)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of an object instance, six value groups; <code>ObisCode</code>, printed in the dotted decimal form the library accepts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Short name, base name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The 16-bit variable name of SN referencing; <code>SnObjectInfo</code> carries the mapping of an object.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Association view</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object list of the association object (<code>0.0.40.0.0.255</code>), with the access rights of every attribute and method.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service access point: the client id and the logical device id; the wrapper ports of the wrapper profile.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logical device name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a logical device, at most 16 octets; served at <code>0.0.42.0.0.255</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eight octets naming a partner: three letters of the manufacturer plus the device number.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conformance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The negotiated set of optional services; <code>ConformanceSetting</code>, <code>negotiatedFeatures()</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Selective access</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The access selector and parameter inside an attribute address; <code>SelectiveAccessDescription</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security suite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentication mechanism, encryption mechanism, policy and keys; <code>SecuritySuite</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security policy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How messages are protected: <code>NOTHING</code>, <code>AUTHENTICATED</code>, <code>ENCRYPTED</code>, <code>AUTHENTICATED_AND_ENCRYPTED</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LLS, HLS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low level security (a password) and high level security (the challenge mechanisms 2 to 7).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Frame counter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The counter that names every protected message per system title; the library takes it from a <code>FrameCounterStore</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Invoke id and priority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The identifier and priority class of a request; the long invoke id and priority of a data notification, whose bit 30 makes the push a confirmed one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Data notification, event notification, information report</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The three unsolicited services a server pushes; the callbacks of <code>EventNotificationListener</code>.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_authors">6. Authors</h2>
+<h2 id="authors">Authors</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Developers:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Stefan Feuerhahn</p>
-</li>
-<li>
-<p>Dirk Zimmermann</p>
-</li>
-<li>
-<p>Albrecht Schall</p>
-</li>
-</ul>
+<p>jDLMS is the ViewWay fork of a DLMS/COSEM library for Java. The project lives at
+<a href="https://github.com/ViewWay/jdlms" class="bare">https://github.com/ViewWay/jdlms</a>; issues and pull requests are welcome there. The library is
+proprietary software; see the <code>LICENSE.txt</code> file in the repository root for the conditions.</p>
 </div>
 <div class="paragraph">
-<p>Former developers:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Karsten M&uuml;ller-Bier</p>
-</li>
-</ul>
+<p>This guide and the library it describes are proprietary software of ViewWay; see the
+<a href="https://github.com/ViewWay/jdlms/blob/master/LICENSE.txt">LICENSE.txt</a> file in the repository
+root of the project.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.7.0<br>
-Last updated 2026-11-13 00:29:54 +0800
+Version 2.0.0<br>
+Last updated 2026-12-09 14:44:24 +0500
 </div>
 </div>
 </body>
