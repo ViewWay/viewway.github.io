@@ -412,6 +412,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </li>
 <li><a href="#per-client-access-rights">Per-Client Access Rights</a></li>
 <li><a href="#large-data-transfers">Large Data Transfers</a></li>
+<li><a href="#threads-and-shutdown">Threads and Shutting Down</a></li>
 </ul>
 </li>
 <li><a href="#modifying-and-compiling-jdlms">Modifying and Compiling jDLMS</a></li>
@@ -976,12 +977,16 @@ refused, and a refused connection takes no slot; a slot frees as soon as the cli
 closes, so the next waiting client can associate without waiting for a timeout;</p>
 </li>
 <li>
-<p><code>setInactivityTimeout(int)</code> — the server closes an association that stays silent this many
-milliseconds;</p>
+<p><code>setInactivityTimeout(int)</code> — how long a connection may carry no octet from its client before the
+server releases it; the default is 0, no limit;</p>
 </li>
 <li>
-<p><code>setResponseTimeout(int)</code> and <code>setMaxReceivePduSize(int)</code> — the maximum APDU the server
-receives (default 65535 octets);</p>
+<p><code>setResponseTimeout(int)</code> — two waits of the server, both without a limit by default (0): the wait
+for the rest of a message a client has started, and the wait for a single write to a client to get
+through. A write that outlasts the timeout ends the association;</p>
+</li>
+<li>
+<p><code>setMaxReceivePduSize(int)</code> — the maximum APDU the server receives (default 65535 octets);</p>
 </li>
 <li>
 <p><code>setRefernceingMethod(ReferencingMethod)</code> — <code>LOGICAL</code> (default) or <code>SHORT</code> referencing for the
@@ -1025,7 +1030,9 @@ IEC 62056-46; <code>setBaudRate</code> sets the baud rate (default 9600).</p>
 <div class="paragraph">
 <p><code>build()</code> binds the transport and starts listening — the returned server accepts associations
 immediately. A second <code>build()</code> on the same builder fails because the port is taken; <code>close()</code>
-(and <code>shutdown()</code>) stop the listener and release the connections and can be called repeatedly.</p>
+(and <code>shutdown()</code>) stop the listener and release the connections and can be called repeatedly.
+Which of the server&#8217;s threads keep the JVM running is in <a href="#threads-and-shutdown">the section on
+threads</a>.</p>
 </div>
 <div class="sect3">
 <h4 id="a-logical-device-shared-by-servers">A Logical Device Shared by Servers</h4>
@@ -1279,6 +1286,57 @@ HDLC transport the frame length (2030 octets by default, <code>setHdlcMaxInforma
 what a single frame may carry underneath the APDUs.</p>
 </div>
 </div>
+<div class="sect2">
+<h3 id="threads-and-shutdown">Threads and Shutting Down</h3>
+<div class="paragraph">
+<p>The library starts and ends its own threads; an application starts none. What an application has to
+know is which of them keep the JVM running and what the closing calls wait for.</p>
+</div>
+<div class="paragraph">
+<p>On the client side, only the HDLC transport has a thread that is not a daemon: a connection over a
+serial port or over HDLC inside TCP has a reader that keeps the JVM running until <code>close()</code> ends it
+(and waits up to one second for it). The wrapper over TCP, UDP and CoAP run on daemon threads: a
+connection that is never closed does not keep the JVM running, and its association stays open on
+the server until the socket goes with the process or the server&#8217;s inactivity timeout ends it.</p>
+</div>
+<div class="paragraph">
+<p>On the server side:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The threads of the listener, of the connections and of their writes are daemons on all four
+transports. A listening server therefore does not keep the JVM running: an application whose
+<code>main</code> returns after <code>build()</code> ends at once. The application waits on its own, as the console
+server does on the console and the virtual meter on its shutdown signal.</p>
+</li>
+<li>
+<p>Threads that are not daemons appear in two states. A server with <code>setResponseTimeout</code> set has a
+scheduler thread from its first write to a client on — the write watchdog and the repetition of
+confirmed pushes run on it — and from then on the JVM stays until <code>DlmsServer.close()</code>. A UDP or
+CoAP server runs its associations on threads that are not daemons: the JVM stays while an
+association is in progress and for a minute after the last one ended.</p>
+</li>
+<li>
+<p><code>DlmsServer.close()</code> stops the listener, closes every connection and shuts the scheduler down. On
+TCP, UDP and CoAP it first waits for the thread that holds the port (a few seconds at most), so
+that the port can be bound again when it returns. It does not wait for an association to finish.</p>
+</li>
+<li>
+<p>An association ends on its own thread, and that end waits until everything queued for the client
+has been written, the release answer above all. The wait is bounded by the response timeout, a
+write that outlasts it ends the association; with the default of 0 a client that has stopped
+reading holds that thread until the transport reports the failure.</p>
+</li>
+<li>
+<p>A client that goes away without releasing its association is noticed at once on TCP, its socket
+closes. On UDP and CoAP nothing reports it: the association and its thread stay until the
+inactivity timeout ends it, and by default there is none. A server on UDP or CoAP that serves
+clients which may disappear sets <code>setInactivityTimeout</code>.</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1321,7 +1379,7 @@ what a single frame may carry underneath the APDUs.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew asciidoctor</code>, <code>./gradlew asciidoctorPdf</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Renders every <code>.adoc</code> of <code>src/docs/asciidoc</code> to HTML and PDF.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders every <code>.adoc</code> of <code>docs/user-guide</code> to HTML and PDF.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>./gradlew check</code></p></td>
@@ -2140,7 +2198,7 @@ root of the project.</p>
 <div id="footer">
 <div id="footer-text">
 Version 2.0.0<br>
-Last updated 2026-12-09 20:18:14 +0500
+Last updated 2026-12-10 11:30:15 +0500
 </div>
 </div>
 </body>

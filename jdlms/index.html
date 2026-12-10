@@ -51,33 +51,33 @@
     </a>
     <a class="card" href="javadoc/index.html">
       <strong>API 文档 · Javadoc</strong>
-      <span>公共 API 参考快照（不含 internal 包；编译产物面向 Java 11）</span>
+      <span>公共 API 参考（不含 internal 包；编译产物面向 Java 11）</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/README.md#-中文文档">
       <strong>中文 Wiki</strong>
-      <span>架构 wiki 快照（74 篇）：协议分层、传输层、安全机制、服务端开发、部署</span>
+      <span>架构 wiki 快照（74 篇，2026-11）：协议分层、传输层、安全机制、服务端开发、部署 · 源仓库为私有，需访问权限</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/wiki/README.md#-english-docs">
       <strong>English Wiki</strong>
-      <span>Architecture wiki snapshot (55 pages): core concepts, transports, security, server and client API</span>
+      <span>Architecture wiki snapshot (55 pages, 2026-11): core concepts, transports, security, server and client API · the source repository is private, access required</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/PROTOCOL_COMPLIANCE.md">
       <strong>协议符合性 · Protocol compliance</strong>
-      <span>绿皮书 Ed.10/Ed.12、蓝皮书 Ed.16 条款级追溯</span>
+      <span>绿皮书 Ed.10/Ed.12、蓝皮书 Ed.16 条款级追溯 · 源仓库为私有，需访问权限</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms/blob/master/docs/README.md">
       <strong>文档索引 · Documentation index</strong>
-      <span>每份文档管什么、改了什么要同步改哪里</span>
+      <span>每份文档管什么、改了什么要同步改哪里 · 源仓库为私有，需访问权限</span>
     </a>
     <a class="card" href="https://github.com/ViewWay/jdlms">
       <strong>GitHub 仓库 · Repository</strong>
-      <span>源码、构建脚本、Issue 与 Pull Request</span>
+      <span>源码、构建脚本、Issue 与 Pull Request · 私有仓库，需访问权限</span>
     </a>
   </div>
 
   <h2 id="quickstart">🚀 快速开始 · Quick start</h2>
   <ul class="quick">
-    <li>环境：编译用 JDK 21（Gradle 工具链）；编译产物面向 Java 11，运行用 Java 11 或更高。</li>
+    <li>环境：编译用 JDK 21（Gradle 工具链）；编译产物面向 Java 11（每个编译任务按 Java 11 的 API 检查，CI 在 JDK 11 上运行集成测试与控制台程序），运行用 Java 11 或更高。</li>
     <li>构建与测试：<code>./gradlew build</code>；仅单元测试：<code>./gradlew test</code>；集成测试：<code>./gradlew itest</code>。</li>
     <li>控制台示例：<code>./gradlew jarAll</code> 后运行 <code>run-scripts/jdlms-console-client</code> / <code>jdlms-console-server</code>。</li>
     <li>作为依赖引入、客户端与服务端代码示例：见 <a href="user-guide/jdlms-doc.html">用户指南</a> 与仓库 <a href="https://github.com/ViewWay/jdlms#-快速开始">README</a>。</li>
