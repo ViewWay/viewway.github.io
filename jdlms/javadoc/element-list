@@ -9,13 +9,14 @@ io.github.viewway.jdlms.schc
 io.github.viewway.jdlms.schc.config
 io.github.viewway.jdlms.schc.fr
 io.github.viewway.jdlms.schc.headers
+io.github.viewway.jdlms.server
+io.github.viewway.jdlms.server.sessionlayer
+io.github.viewway.jdlms.server.settings
+io.github.viewway.jdlms.server.transportlayer
 io.github.viewway.jdlms.sessionlayer.client
 io.github.viewway.jdlms.sessionlayer.hdlc
-io.github.viewway.jdlms.sessionlayer.server
 io.github.viewway.jdlms.settings.client
-io.github.viewway.jdlms.settings.server
 io.github.viewway.jdlms.transportlayer
 io.github.viewway.jdlms.transportlayer.client
 io.github.viewway.jdlms.transportlayer.coap
 io.github.viewway.jdlms.transportlayer.schc
-io.github.viewway.jdlms.transportlayer.server

@@ -388,7 +388,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div id="header">
 <h1>jDLMS User Guide</h1>
 <div class="details">
-<span id="revnumber">version 2.0.0,</span>
+<span id="revnumber">version 2.1.0,</span>
 <span id="revdate">2026-12-06</span>
 </div>
 <div id="toc" class="toc2">
@@ -1305,17 +1305,12 @@ the server until the socket goes with the process or the server&#8217;s inactivi
 <div class="ulist">
 <ul>
 <li>
-<p>The threads of the listener, of the connections and of their writes are daemons on all four
-transports. A listening server therefore does not keep the JVM running: an application whose
-<code>main</code> returns after <code>build()</code> ends at once. The application waits on its own, as the console
-server does on the console and the virtual meter on its shutdown signal.</p>
-</li>
-<li>
-<p>Threads that are not daemons appear in two states. A server with <code>setResponseTimeout</code> set has a
-scheduler thread from its first write to a client on — the write watchdog and the repetition of
-confirmed pushes run on it — and from then on the JVM stays until <code>DlmsServer.close()</code>. A UDP or
-CoAP server runs its associations on threads that are not daemons: the JVM stays while an
-association is in progress and for a minute after the last one ended.</p>
+<p>Every thread of the server is a daemon, whatever the transport and the state: the listener, the
+connections, their writes, the associations of UDP and CoAP, and the scheduler of the directory
+that a server with <code>setResponseTimeout</code> set creates at its first write. A running server never
+keeps the JVM alive: an application whose <code>main</code> returns after <code>build()</code> ends at once. The
+application waits on its own, as the console server does on the console and the virtual meter on
+its shutdown signal.</p>
 </li>
 <li>
 <p><code>DlmsServer.close()</code> stops the listener, closes every connection and shuts the scheduler down. On
@@ -2197,8 +2192,8 @@ root of the project.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 2.0.0<br>
-Last updated 2026-12-10 11:30:15 +0500
+Version 2.1.0<br>
+Last updated 2026-12-10 15:28:01 +0500
 </div>
 </div>
 </body>
