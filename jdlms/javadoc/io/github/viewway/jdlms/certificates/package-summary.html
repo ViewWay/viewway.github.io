@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">所有类和接口</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">类</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">枚举类</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">所有类和接口</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">接口</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">类</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">枚举类</button></div>
 <div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">类</div>
@@ -99,6 +99,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Certificate chain validation against a set of trust anchors, Green Book Ed.12, 9.2.6.6.</div>
 </div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Decides by the certificate revocation lists (CRLs) of the issuers, RFC 5280 section 5.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Builds a <a href="CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>CrlRevocationChecker</code></a>: the lists given directly are used as they are, the
+ files of the directory are parsed at build time.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab3"><a href="DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab3">
 <div class="block">The certificate roles of the general DLMS/COSEM PKI, Green Book Ed.12, 9.2.6.3.3 (Figure 100).</div>
@@ -106,6 +115,25 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="DlmsCertProfile.html" title="io.github.viewway.jdlms.certificates中的类">DlmsCertProfile</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Profile checks for the public key certificates of the general DLMS/COSEM PKI, Green Book Ed.12, 9.2.6.4.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Asks an OCSP responder (RFC 6960) whether the issuer of a certificate revoked it.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Builds an <a href="OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>OcspRevocationChecker</code></a>: the responders, the trusted responders and the
+ limits are checked here, so a wrong configuration fails the build and not the first check.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Says whether the issuer of a certificate has revoked it.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="block">What a revocation checker does when it cannot find out whether a certificate was revoked: the
+ two failure modes RFC 5280 gives the processing of revocation information (fail closed or fail
+ open on missing information; a certificate known to be revoked is refused either way).</div>
 </div>
 </div>
 </div>

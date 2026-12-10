@@ -469,6 +469,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Specific methods of interface class CREDIT (class_id 112, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.6.3.</div>
 </div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Decides by the certificate revocation lists (CRLs) of the issuers, RFC 5280 section 5.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Builds a <a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>CrlRevocationChecker</code></a>: the lists given directly are used as they are, the
+ files of the directory are parsed at build time.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/DataAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">DataAttribute</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class DATA (class_id 1, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.3.1.</div>
@@ -1221,6 +1230,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">The medium a value group A names.</div>
 </div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Asks an OCSP responder (RFC 6960) whether the issuer of a certificate revoked it.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Builds an <a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>OcspRevocationChecker</code></a>: the responders, the trusted responders and the
+ limits are checked here, so a wrong configuration fails the build and not the first check.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类">OneTimeKeySessionManager</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Runs meter sessions in which every connection works with its own unique key generation, destroyed with the
@@ -1434,6 +1452,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Whether a request that failed because its connection failed is run once more on a fresh
  connection.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Says whether the issuer of a certificate has revoked it.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">What a revocation checker does when it cannot find out whether a certificate was revoked: the
+ two failure modes RFC 5280 gives the processing of revocation information (fail closed or fail
+ open on missing information; a certificate known to be revoked is refused either way).</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/RplDiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">RplDiagnosticAttribute</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">

@@ -2307,6 +2307,109 @@ same with the certificate of the server; a server can also pin the public key of
 instead of a chain. The suite carries the material: <code>setOwnCertificate</code>, <code>setPeerCertificate</code>
 with the trust anchors, <code>setEcPeerPublicKey</code>, and <code>setTrustAnchors</code>.</p>
 </div>
+<div class="sect4">
+<h5 id="certificate-revocation">Certificate Revocation</h5>
+<div class="paragraph">
+<p>A chain that is valid today says nothing about whether the issuer has withdrawn the certificate
+since. A revocation checker on the suite closes that gap: <code>setRevocationChecker</code> on the suite
+builder takes one, and the chain validation calls it for every certificate below the trust anchor
+— on the server for the certificate a client presents, on the client for the certificate the
+server answers with. On a server the checker is set on the security setup object, as the trust
+anchors are (<code>setRevocationChecker</code> next to <code>setTrustAnchors</code>). A suite without a checker behaves
+as before: no revocation is looked at.</p>
+</div>
+<div class="paragraph">
+<p><code>CrlRevocationChecker</code> decides by the certificate revocation lists of the issuers (RFC 5280,
+section 5), given to it directly or as a directory:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">CrlRevocationChecker revocation = CrlRevocationChecker.builder()
+        .directory(Paths.get(<span class="string"><span class="delimiter">&quot;</span><span class="content">/etc/jdlms/crl</span><span class="delimiter">&quot;</span></span>))
+        .policy(RevocationPolicy.HARD_FAIL)
+        .build();
+
+SecuritySuite suite = SecuritySuite.builder()
+        ...
+        .setTrustAnchors(anchors)
+        .setRevocationChecker(revocation)
+        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A list applies to the certificates of the issuer it names, and only when its signature verifies
+with that issuer&#8217;s key, it is current (<code>thisUpdate</code> to <code>nextUpdate</code>) and it lists the certificate
+with a reason other than <code>removeFromCRL</code>. A certificate on hold (<code>certificateHold</code>) is revoked as
+far as the checker is concerned. A list without <code>nextUpdate</code> is current for 24 hours after
+<code>thisUpdate</code> by default (<code>maxAgeWithoutNextUpdate</code>). After the files in the directory were
+replaced, <code>reload()</code> reads them again.</p>
+</div>
+<div class="paragraph">
+<p>The policy decides what happens when nothing is known — no list of the issuer, none whose
+signature verifies, none that is current:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>HARD_FAIL</code>, the default: the certificate is not accepted until its revocation state is known.
+Under it every CA of the chain needs a list; a chain whose intermediate CA has none is refused
+even when the end entity&#8217;s list is in place.</p>
+</li>
+<li>
+<p><code>SOFT_FAIL</code>: an unknown certificate is accepted; a certificate that a valid list names is still
+refused. This suits a meter that gets its lists only when a technician comes, at the price of
+trusting every certificate the lists do not cover.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The association then ends as a chain that fails its profile does: the client gets the
+<code>FatalJDlmsException</code> that names the certificate (subject and serial number), the date and the
+reason of the revocation; the server answers the request with a refusal.</p>
+</div>
+<div class="paragraph">
+<p><code>OcspRevocationChecker</code> asks an OCSP responder instead (RFC 6960). It needs the network at the
+time of the handshake, so it suits a head-end that can reach the responder of its CA:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">OcspRevocationChecker ocsp = OcspRevocationChecker.builder()
+        .responder(<span class="predefined-type">URI</span>.create(<span class="string"><span class="delimiter">&quot;</span><span class="content">http://ocsp.example.org</span><span class="delimiter">&quot;</span></span>))
+        .timeout(<span class="predefined-type">Duration</span>.ofSeconds(<span class="integer">5</span>))
+        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without a configured responder the checker takes the OCSP address from the certificate&#8217;s
+Authority Information Access when <code>useAia(true)</code> is set. The answer is used only when it is signed
+by the issuer of the certificate, by a responder given with <code>trustedResponders</code>, or by a responder
+holding a certificate the issuer made for OCSP signing (<code>id-kp-OCSPSigning</code>); when it carries the
+nonce of the request; and when it is current (<code>thisUpdate</code> to <code>nextUpdate</code>). <code>good</code> accepts the
+certificate, <code>revoked</code> refuses it with the time and the reason, <code>unknown</code>, an unsigned error
+answer, a timeout or an unreachable responder leave the state undetermined — and the policy
+decides, as with the lists. Answers are reused for up to <code>cacheTtl</code> (one hour by default, never
+past <code>nextUpdate</code>).</p>
+</div>
+<div class="paragraph">
+<p>Both together — the responder first, the lists when it says nothing — read well:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">RevocationChecker revocation = RevocationChecker.withFallback(ocsp, crl);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A certificate the first checker knows to be revoked is revoked; when the first checker cannot
+determine the state, the second decides. Give the first checker <code>HARD_FAIL</code> for this, or its
+"unknown is accepted" would end the matter before the lists are read.</p>
+</div>
+<div class="paragraph">
+<p>Two things the checkers do not do: they do not fetch lists from the distribution points named in
+a certificate (a program that wants them downloads them and hands them to the checker or its
+directory), and they do not look up whether the certificate of an OCSP responder was itself
+revoked.</p>
+</div>
+</div>
 </div>
 <div class="sect3">
 <h4 id="encryption-mechanism">Encryption Mechanism</h4>
@@ -2528,7 +2631,7 @@ root of the project.</p>
 <div id="footer">
 <div id="footer-text">
 Version 2.1.0<br>
-Last updated 2026-12-11 01:16:40 +0500
+Last updated 2026-12-11 02:21:35 +0500
 </div>
 </div>
 </body>

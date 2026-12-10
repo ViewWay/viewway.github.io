@@ -1939,6 +1939,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Builds the immutable content.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Parses what was given and builds the checker: the directory is read here, so a list that
+ cannot be read fails the build and not the first check.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Builds the checker with what was given.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/CoapConnectionBuilder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/CoapConnectionBuilder.html" title="io.github.viewway.jdlms中的类">CoapConnectionBuilder</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/ConnectionBuilder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConnectionBuilder.html" title="io.github.viewway.jdlms中的类">ConnectionBuilder</a></dt>
@@ -2012,6 +2021,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Builds the connection of the referencing method the settings carry over the session layer
  that is established already: the logical name connection or the short name connection
  establishes the association with the server and returns.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html#builder()" class="member-name-link">builder()</a> - 类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></dt>
+<dd>
+<div class="block">Creates a builder for a checker.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html#builder()" class="member-name-link">builder()</a> - 类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></dt>
+<dd>
+<div class="block">Creates a builder for a checker.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html#builder()" class="member-name-link">builder()</a> - 类中的静态方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类">OneTimeKeySessionManager</a></dt>
 <dd>
@@ -2098,6 +2115,16 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcDispatcher.html#cachedConnectionCount()" class="member-name-link">cachedConnectionCount()</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcDispatcher.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcDispatcher</a></dt>
 <dd>
 <div class="block">Returns the number of the connections this dispatcher keeps in its cache.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html#cachedResponses()" class="member-name-link">cachedResponses()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></dt>
+<dd>
+<div class="block">The number of answers cached at the moment of the call, including answers that their
+ nextUpdate or the time to live already expired.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#cacheTtl(java.time.Duration)" class="member-name-link">cacheTtl(Duration)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets how long a cached answer is reused: at most this long and at most until the
+ nextUpdate of its response, while an answer of revoked stays cached for this whole time.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/ActivityCalendarAttribute.html#CALENDAR_NAME_ACTIVE" class="member-name-link">CALENDAR_NAME_ACTIVE</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/ActivityCalendarAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ActivityCalendarAttribute</a></dt>
 <dd>
@@ -2294,6 +2321,18 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/ChargeMethod.html" class="type-name-link" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">ChargeMethod</a> - <a href="io/github/viewway/jdlms/interfaceclass/method/package-summary.html">io.github.viewway.jdlms.interfaceclass.method</a>中的枚举类</dt>
 <dd>
 <div class="block">Specific methods of interface class CHARGE (class_id 113, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.6.4.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html#check(java.security.cert.X509Certificate,java.security.cert.X509Certificate)" class="member-name-link">check(X509Certificate, X509Certificate)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></dt>
+<dd>
+<div class="block">Checks the revocation state of the certificate with its issuer, over the lists in use.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html#check(java.security.cert.X509Certificate,java.security.cert.X509Certificate)" class="member-name-link">check(X509Certificate, X509Certificate)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></dt>
+<dd>
+<div class="block">Checks the revocation state of the certificate with its issuer, over the OCSP responders.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationChecker.html#check(java.security.cert.X509Certificate,java.security.cert.X509Certificate)" class="member-name-link">check(X509Certificate, X509Certificate)</a> - 接口中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></dt>
+<dd>
+<div class="block">Checks the revocation state of the certificate with its issuer.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/SecuritySuite.html#checkDedicatedKey(io.github.viewway.jdlms.SecuritySuite.EncryptionMechanism,byte%5B%5D)" class="member-name-link">checkDedicatedKey(SecuritySuite.EncryptionMechanism, byte[])</a> - 类中的静态方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></dt>
 <dd>
@@ -2779,6 +2818,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute 7: clearance_threshold.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html#clearCache()" class="member-name-link">clearCache()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></dt>
+<dd>
+<div class="block">Forgets the cached answers, so that the next check asks the responders again.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcMessageQueue.html#clearTil(int)" class="member-name-link">clearTil(int)</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcMessageQueue.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcMessageQueue</a></dt>
 <dd>
 <div class="block">Removes the acknowledged frames from the head of the queue: the frames whose send sequence number
@@ -2853,6 +2896,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Splits a clock status byte into the status bits it sets; the reserved bits 4 to 6 are
  ignored.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html#close()" class="member-name-link">close()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a></dt>
+<dd>
+<div class="block">Stops the checks of the checker: every check afterwards stays undetermined, so a closed
+ checker fails closed under <a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html#HARD_FAIL"><code>RevocationPolicy.HARD_FAIL</code></a>.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#close()" class="member-name-link">close()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
@@ -3380,6 +3428,10 @@ loadScripts(document, 'script');</script>
 <div class="block">The SNRM/UA exchange of the establishment (Green Book Ed.10, clause 8.4.5.3.1): sends the SNRM
  command with the parameters the settings propose and waits for the UA response.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#connectTimeout(java.time.Duration)" class="member-name-link">connectTimeout(Duration)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets how long the HTTP client waits for a connection to the responder.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/server/CosemMethod.html#consumes()" class="member-name-link">consumes()</a> - 批注接口 中的元素 io.github.viewway.jdlms.server.<a href="io/github/viewway/jdlms/server/CosemMethod.html" title="io.github.viewway.jdlms.server 中的批注接口">CosemMethod</a></dt>
 <dd>
 <div class="block">Returns the data type of the in parameter the method expects.</div>
@@ -3667,6 +3719,24 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/CreditMethod.html" class="type-name-link" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">CreditMethod</a> - <a href="io/github/viewway/jdlms/interfaceclass/method/package-summary.html">io.github.viewway.jdlms.interfaceclass.method</a>中的枚举类</dt>
 <dd>
 <div class="block">Specific methods of interface class CREDIT (class_id 112, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.6.3.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#crl(java.security.cert.X509CRL)" class="member-name-link">crl(X509CRL)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Adds one certificate revocation list.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" class="type-name-link" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的类</dt>
+<dd>
+<div class="block">Decides by the certificate revocation lists (CRLs) of the issuers, RFC 5280 section 5.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" class="type-name-link" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的类</dt>
+<dd>
+<div class="block">Builds a <a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>CrlRevocationChecker</code></a>: the lists given directly are used as they are, the
+ files of the directory are parsed at build time.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#crls(java.util.Collection)" class="member-name-link">crls(Collection&lt;? extends CRL&gt;)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Adds several certificate revocation lists; lists of another form than X.509 are ignored,
+ as are <code>null</code> elements.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/GsmDiagnosticAttribute.html#CS_ATTACHMENT" class="member-name-link">CS_ATTACHMENT</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/GsmDiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">GsmDiagnosticAttribute</a></dt>
 <dd>
@@ -4131,6 +4201,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Direction indicator of a SCHC compression rule or field (RFC 8724): which direction of the
  communication the rule or field value applies to.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#directory(java.nio.file.Path)" class="member-name-link">directory(Path)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets the directory the builder reads every <code>*.crl</code>, <code>*.pem</code> and <code>*.der</code>
+ file from at build time; <a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html#reload()"><code>CrlRevocationChecker.reload()</code></a> reads it again.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/transportlayer/client/Iec21Layer.DataFlowControl.html#DISABLED" class="member-name-link">DISABLED</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.transportlayer.client.<a href="io/github/viewway/jdlms/transportlayer/client/Iec21Layer.DataFlowControl.html" title="io.github.viewway.jdlms.transportlayer.client 中的枚举类">Iec21Layer.DataFlowControl</a></dt>
 <dd>
@@ -6897,6 +6972,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value the method returned.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/SecuritySuite.html#getRevocationChecker()" class="member-name-link">getRevocationChecker()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></dt>
+<dd>
+<div class="block">Returns the revocation checker the peer certificate chains are checked with.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/schc/SchcContext.html#getRuleById(int)" class="member-name-link">getRuleById(int)</a> - 类中的方法 io.github.viewway.jdlms.schc.<a href="io/github/viewway/jdlms/schc/SchcContext.html" title="io.github.viewway.jdlms.schc中的类">SchcContext</a></dt>
 <dd>
 <div class="block">Looks up a rule by its identifier.</div>
@@ -7225,6 +7304,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html#HARD_FAIL" class="member-name-link">HARD_FAIL</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></dt>
+<dd>
+<div class="block">The certificate is not accepted until its revocation state is known: a missing, unusable or
+ expired certificate revocation list counts against the certificate (fail closed).</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/AccessResultCode.html#HARDWARE_FAULT" class="member-name-link">HARDWARE_FAULT</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a></dt>
 <dd>
 <div class="block">The server has a hardware fault (Data-Access-Result hardware-fault, 1).</div>
@@ -9029,6 +9113,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Convenience variant of <a href="io/github/viewway/jdlms/certificates/CertChainValidator.html#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date)"><code>CertChainValidator.validate(java.security.cert.X509Certificate, java.util.List&lt;java.security.cert.X509Certificate&gt;, java.util.Set&lt;java.security.cert.X509Certificate&gt;, java.util.Date)</code></a> with a single verdict.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CertChainValidator.html#isValid(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">isValid(X509Certificate, List&lt;X509Certificate&gt;, Set&lt;X509Certificate&gt;, Date, RevocationChecker)</a> - 类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CertChainValidator.html" title="io.github.viewway.jdlms.certificates中的类">CertChainValidator</a></dt>
+<dd>
+<div class="block">Convenience variant of <a href="io/github/viewway/jdlms/certificates/CertChainValidator.html#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)"><code>CertChainValidator.validate(X509Certificate, List, Set, Date, RevocationChecker)</code></a>
+ with a single verdict.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcMessageQueue.html#iterator()" class="member-name-link">iterator()</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcMessageQueue.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcMessageQueue</a></dt>
 <dd>
 <div class="block">Returns an iterator over the octets of the buffered frames, in send order.</div>
@@ -10480,6 +10569,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="io/github/viewway/jdlms/schc/fr/SchcFrProfile.Builder.html#maxAckRequests(int)" class="member-name-link">maxAckRequests(int)</a> - 类中的方法 io.github.viewway.jdlms.schc.fr.<a href="io/github/viewway/jdlms/schc/fr/SchcFrProfile.Builder.html" title="io.github.viewway.jdlms.schc.fr中的类">SchcFrProfile.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#maxAgeWithoutNextUpdate(java.time.Duration)" class="member-name-link">maxAgeWithoutNextUpdate(Duration)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets how old a list that carries no nextUpdate may be: its thisUpdate must not lie
+ further back than the given age.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#maxConnections(int)" class="member-name-link">maxConnections(int)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
 <dd>
 <div class="block">Sets the quota of connections to the meter: at most this many associations exist at any
@@ -10511,6 +10605,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets how many requests may wait for a connection at once; a request that finds the queue
  full fails at once with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>, which is the back-pressure of the pool
  against an endless queue.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#maxResponseBytes(int)" class="member-name-link">maxResponseBytes(int)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets how many bytes of the answer the checker reads at most; a longer body is dropped
+ unread.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/CosemDate.Month.html#MAY" class="member-name-link">MAY</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.datatypes.<a href="io/github/viewway/jdlms/datatypes/CosemDate.Month.html" title="io.github.viewway.jdlms.datatypes 中的枚举类">CosemDate.Month</a></dt>
 <dd>
@@ -10989,7 +11088,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/SecuritySuite.html#newSecuritySuiteFrom(io.github.viewway.jdlms.SecuritySuite)" class="member-name-link">newSecuritySuiteFrom(SecuritySuite)</a> - 类中的静态方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></dt>
 <dd>
 <div class="block">Creates a deep copy of the suite: an instance of the same class with copies of all key
- arrays, the same policy, mechanisms, EC keys, certificates, trust anchors and flags.</div>
+ arrays, the same policy, mechanisms, EC keys, certificates, trust anchors, revocation checker
+ and flags.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/server/ServerBuilder.html#newServer(io.github.viewway.jdlms.server.transportlayer.ServerTransportLayer,io.github.viewway.jdlms.server.internal.DataDirectoryImpl)" class="member-name-link">newServer(ServerTransportLayer, DataDirectoryImpl)</a> - 类中的方法 io.github.viewway.jdlms.server.<a href="io/github/viewway/jdlms/server/ServerBuilder.html" title="io.github.viewway.jdlms.server中的类">ServerBuilder</a></dt>
 <dd>
@@ -11116,6 +11216,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908IdentificationAttribute.html#NODE_ID" class="member-name-link">NODE_ID</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908IdentificationAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">IsoIec14908IdentificationAttribute</a></dt>
 <dd>
 <div class="block">Attribute 2: node_ID.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#nonce(boolean)" class="member-name-link">nonce(boolean)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets whether every request carries a random nonce.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationChecker.html#none()" class="member-name-link">none()</a> - 接口中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></dt>
+<dd>
+<div class="block">A checker that never refuses anything: the default of a suite, so that no revocation check
+ runs unless one was configured.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/AuthenticationMechanism.html#NONE" class="member-name-link">NONE</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/AuthenticationMechanism.html" title="io.github.viewway.jdlms 中的枚举类">AuthenticationMechanism</a></dt>
 <dd>
@@ -11271,6 +11380,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/MethodResultCode.html#OBJECT_UNDEFINED" class="member-name-link">OBJECT_UNDEFINED</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/MethodResultCode.html" title="io.github.viewway.jdlms 中的枚举类">MethodResultCode</a></dt>
 <dd>
 <div class="block">The referenced object is not defined on the server (object-undefined, 4).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" class="type-name-link" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的类</dt>
+<dd>
+<div class="block">Asks an OCSP responder (RFC 6960) whether the issuer of a certificate revoked it.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" class="type-name-link" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的类</dt>
+<dd>
+<div class="block">Builds an <a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类"><code>OcspRevocationChecker</code></a>: the responders, the trusted responders and the
+ limits are checked here, so a wrong configuration fails the build and not the first check.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/CompactArray.TypeDesc.Type.html#OCTET_STRING" class="member-name-link">OCTET_STRING</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.datatypes.<a href="io/github/viewway/jdlms/datatypes/CompactArray.TypeDesc.Type.html" title="io.github.viewway.jdlms.datatypes 中的枚举类">CompactArray.TypeDesc.Type</a></dt>
 <dd>
@@ -11728,6 +11846,16 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908DiagnosticAttribute.html#PLC_SIGNAL_QUALITY_STATUS" class="member-name-link">PLC_SIGNAL_QUALITY_STATUS</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908DiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">IsoIec14908DiagnosticAttribute</a></dt>
 <dd>
 <div class="block">Attribute 2: plc_signal_quality_status.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html#policy(io.github.viewway.jdlms.certificates.RevocationPolicy)" class="member-name-link">policy(RevocationPolicy)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets what the checker decides when the revocation state of a certificate stays
+ undetermined.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#policy(io.github.viewway.jdlms.certificates.RevocationPolicy)" class="member-name-link">policy(RevocationPolicy)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets what the checker decides when the revocation state of a certificate stays
+ undetermined.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/pool/PooledConnection.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的类">PooledConnection</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的类</dt>
 <dd>
@@ -12379,6 +12507,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reliability modes of the SCHC fragmentation/reassembly layer.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html#reload()" class="member-name-link">reload()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></dt>
+<dd>
+<div class="block">Reads the directory given to the builder again, so that a long-running program picks up the
+ lists after they were replaced.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/DisconnectControlMethod.html#REMOTE_DISCONNECT" class="member-name-link">REMOTE_DISCONNECT</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.method.<a href="io/github/viewway/jdlms/interfaceclass/method/DisconnectControlMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">DisconnectControlMethod</a></dt>
 <dd>
 <div class="block">Method 1 of interface class DISCONNECT_CONTROL.</div>
@@ -12646,6 +12779,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Resolves the access the association of a client is granted on one method, with the same
  precedence the attribute rights resolve with.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#responder(java.net.URI)" class="member-name-link">responder(URI)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets the responder the checker asks.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/IecLocalPortSetupAttribute.html#RESPONSE_TIME" class="member-name-link">RESPONSE_TIME</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/IecLocalPortSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">IecLocalPortSetupAttribute</a></dt>
 <dd>
 <div class="block">Attribute 5 of interface class IEC_LOCAL_PORT_SETUP.</div>
@@ -12719,6 +12856,16 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets whether the reads of the convenience methods are repeated once on a fresh connection
  after their first attempt failed with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationChecker.html" class="type-name-link" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的接口</dt>
+<dd>
+<div class="block">Says whether the issuer of a certificate has revoked it.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" class="type-name-link" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a> - <a href="io/github/viewway/jdlms/certificates/package-summary.html">io.github.viewway.jdlms.certificates</a>中的枚举类</dt>
+<dd>
+<div class="block">What a revocation checker does when it cannot find out whether a certificate was revoked: the
+ two failure modes RFC 5280 gives the processing of revocation information (fail closed or fail
+ open on missing information; a certificate known to be revoked is refused either way).</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html#ROOT_CA" class="member-name-link">ROOT_CA</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></dt>
 <dd>
@@ -14053,6 +14200,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets how long the wait for the octets of a message the client has started may last.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/SecuritySuite.SecuritySuiteBuilder.html#setRevocationChecker(io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">setRevocationChecker(RevocationChecker)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SecuritySuite.SecuritySuiteBuilder.html" title="io.github.viewway.jdlms中的类">SecuritySuite.SecuritySuiteBuilder</a></dt>
+<dd>
+<div class="block">Sets the revocation checker the peer certificate chains are checked with; <code>null</code>
+ selects <a href="io/github/viewway/jdlms/certificates/RevocationChecker.html#none()"><code>RevocationChecker.none()</code></a>, the default of a suite.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/SecuritySuite.SecuritySuiteBuilder.html#setSecurityPolicy(io.github.viewway.jdlms.SecuritySuite.SecurityPolicy)" class="member-name-link">setSecurityPolicy(SecuritySuite.SecurityPolicy)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SecuritySuite.SecuritySuiteBuilder.html" title="io.github.viewway.jdlms中的类">SecuritySuite.SecuritySuiteBuilder</a></dt>
 <dd>
 <div class="block">Sets the security policy, the protection the APDUs announce.</div>
@@ -14217,6 +14369,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attributes of interface class SINGLE_ACTION_SCHEDULE (class_id 22, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.5.7.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html#size()" class="member-name-link">size()</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CrlRevocationChecker.html" title="io.github.viewway.jdlms.certificates中的类">CrlRevocationChecker</a></dt>
+<dd>
+<div class="block">Returns the number of lists in use, the ones the builder was given and the ones read from
+ the directory at the last build or reload.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/schc/SchcHeaderFields.html#size()" class="member-name-link">size()</a> - 类中的方法 io.github.viewway.jdlms.schc.<a href="io/github/viewway/jdlms/schc/SchcHeaderFields.html" title="io.github.viewway.jdlms.schc中的类">SchcHeaderFields</a></dt>
 <dd>
 <div class="block">Returns the number of fields.</div>
@@ -14259,6 +14416,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/SnObjectInfo.html#%3Cinit%3E(int,int,int,int,int)" class="member-name-link">SnObjectInfo(int, int, int, int, int)</a> - 类的构造器 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SnObjectInfo.html" title="io.github.viewway.jdlms中的类">SnObjectInfo</a></dt>
 <dd>
 <div class="block">Creates the short name of an object with the first method of its method part.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html#SOFT_FAIL" class="member-name-link">SOFT_FAIL</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></dt>
+<dd>
+<div class="block">The certificate is accepted when no information about it is available; a certificate known
+ to be revoked is still refused (fail open on missing information only).</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/ProfileGenericAttribute.html#SORT_METHOD" class="member-name-link">SORT_METHOD</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/ProfileGenericAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ProfileGenericAttribute</a></dt>
 <dd>
@@ -14737,6 +14899,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute 3 of interface class CLOCK.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#timeout(java.time.Duration)" class="member-name-link">timeout(Duration)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets how long the whole request may take, from sending the request to the body of the
+ answer.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html#TLS" class="member-name-link">TLS</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></dt>
 <dd>
 <div class="block">End entity TLS certificate, used to authenticate a TLS channel (Table 36, column C(TLS)).</div>
@@ -15030,6 +15197,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute 9: trust_center_address.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#trustedResponders(java.util.Set)" class="member-name-link">trustedResponders(Set&lt;X509Certificate&gt;)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets the responders the checker trusts by configuration (RFC 6960, 4.2.2.2): an answer
+ signed with the key of one of them is used without any further check of the signer.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/MplDiagnosticAttribute.html#TUNIT" class="member-name-link">TUNIT</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/MplDiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">MplDiagnosticAttribute</a></dt>
 <dd>
 <div class="block">Attribute 4: tunit.</div>
@@ -15305,6 +15477,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute 12: use_insecure_join.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html#useAia(boolean)" class="member-name-link">useAia(boolean)</a> - 类中的方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/OcspRevocationChecker.Builder.html" title="io.github.viewway.jdlms.certificates中的类">OcspRevocationChecker.Builder</a></dt>
+<dd>
+<div class="block">Sets whether the checker takes the OCSP addresses of the authority information access of
+ the certificate when no responder was configured: several are tried in their order.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/TcpConnectionBuilder.html#useHdlc()" class="member-name-link">useHdlc()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/TcpConnectionBuilder.html" title="io.github.viewway.jdlms中的类">TcpConnectionBuilder</a></dt>
 <dd>
 <div class="block">Runs the HDLC data link layer of IEC 62056-46 over the transport.</div>
@@ -15360,6 +15537,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Validates the chain of the given certificate against the trust anchors.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/certificates/CertChainValidator.html#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">validate(X509Certificate, List&lt;X509Certificate&gt;, Set&lt;X509Certificate&gt;, Date, RevocationChecker)</a> - 类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/CertChainValidator.html" title="io.github.viewway.jdlms.certificates中的类">CertChainValidator</a></dt>
+<dd>
+<div class="block">Validates the chain of the given certificate against the trust anchors and checks the
+ revocation state of every certificate of the chain below the anchor with the given checker.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/attestation/AttestationTokenContent.Builder.html#validity(io.github.viewway.jdlms.datatypes.CosemDateTime,io.github.viewway.jdlms.datatypes.CosemDateTime)" class="member-name-link">validity(CosemDateTime, CosemDateTime)</a> - 类中的方法 io.github.viewway.jdlms.attestation.<a href="io/github/viewway/jdlms/attestation/AttestationTokenContent.Builder.html" title="io.github.viewway.jdlms.attestation中的类">AttestationTokenContent.Builder</a></dt>
 <dd>
 <div class="block">Sets the validity period of the token.</div>
@@ -15407,6 +15589,10 @@ loadScripts(document, 'script');</script>
 <div class="block">返回带有指定名称的该类的枚举常量。</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - 枚举类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></dt>
+<dd>
+<div class="block">返回带有指定名称的该类的枚举常量。</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - 枚举类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></dt>
 <dd>
 <div class="block">返回带有指定名称的该类的枚举常量。</div>
 </dd>
@@ -16191,6 +16377,11 @@ loadScripts(document, 'script');</script>
 顺序与声明这些常量的顺序相同</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html#values()" class="member-name-link">values()</a> - 枚举类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></dt>
+<dd>
+<div class="block">返回包含该枚举类的常量的数组，
+顺序与声明这些常量的顺序相同</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html#values()" class="member-name-link">values()</a> - 枚举类中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationPolicy.html" title="io.github.viewway.jdlms.certificates 中的枚举类">RevocationPolicy</a></dt>
 <dd>
 <div class="block">返回包含该枚举类的常量的数组，
 顺序与声明这些常量的顺序相同</div>
@@ -17310,6 +17501,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/WiSunSetupMethod.html" class="type-name-link" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">WiSunSetupMethod</a> - <a href="io/github/viewway/jdlms/interfaceclass/method/package-summary.html">io.github.viewway.jdlms.interfaceclass.method</a>中的枚举类</dt>
 <dd>
 <div class="block">Specific methods of interface class WI_SUN_SETUP (class_id 95, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.18.1.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/certificates/RevocationChecker.html#withFallback(io.github.viewway.jdlms.certificates.RevocationChecker,io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">withFallback(RevocationChecker, RevocationChecker)</a> - 接口中的静态方法 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></dt>
+<dd>
+<div class="block">A checker that asks the first one and, when that one could not determine the state, the
+ second: an OCSP checker with a CRL checker behind it.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/SessionKeys.html#withoutPending()" class="member-name-link">withoutPending()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SessionKeys.html" title="io.github.viewway.jdlms中的类">SessionKeys</a></dt>
 <dd>

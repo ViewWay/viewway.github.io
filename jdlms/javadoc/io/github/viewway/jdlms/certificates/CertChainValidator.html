@@ -103,8 +103,12 @@ loadScripts(document, 'script');</script>
  </p>
 
  <p>
- Certificate status checking (CRL/OCSP) is out of scope: the cRLDistributionPoints extension is not evaluated.
- The caller supplies the pool of intermediate certificates available to build the path.
+ The cRLDistributionPoints extension is not evaluated: how the revocation state of a certificate
+ is looked up is the caller's decision, given as an optional <a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口"><code>RevocationChecker</code></a>. When one
+ is configured, every certificate below the trust anchor is checked with it once the chain itself
+ is valid, the end entity first; a revoked certificate and an undetermined revocation state are
+ reported as findings like every other violation. The caller supplies the pool of intermediate
+ certificates available to build the path.
  </p></div>
 </section>
 <section class="summary">
@@ -128,13 +132,33 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Convenience variant of <a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date)"><code>validate(java.security.cert.X509Certificate, java.util.List&lt;java.security.cert.X509Certificate&gt;, java.util.Set&lt;java.security.cert.X509Certificate&gt;, java.util.Date)</code></a> with a single verdict.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isValid(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">isValid</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;availableCertificates,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;trustAnchors,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Date.html" title="java.util中的类或接口" class="external-link">Date</a>&nbsp;now,
+ <a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a>&nbsp;revocationChecker)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Convenience variant of <a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)"><code>validate(X509Certificate, List, Set, Date, RevocationChecker)</code></a>
+ with a single verdict.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;availableCertificates,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;trustAnchors,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Date.html" title="java.util中的类或接口" class="external-link">Date</a>&nbsp;now)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Validates the chain of the given certificate against the trust anchors.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)" class="member-name-link">validate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;availableCertificates,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;trustAnchors,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Date.html" title="java.util中的类或接口" class="external-link">Date</a>&nbsp;now,
+ <a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a>&nbsp;revocationChecker)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Validates the chain of the given certificate against the trust anchors and checks the
+ revocation state of every certificate of the chain below the anchor with the given checker.</div>
 </div>
 </div>
 </div>
@@ -174,6 +198,30 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)">
+<h3>validate</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">validate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;availableCertificates,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;trustAnchors,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Date.html" title="java.util中的类或接口" class="external-link">Date</a>&nbsp;now,
+ <a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a>&nbsp;revocationChecker)</span></div>
+<div class="block">Validates the chain of the given certificate against the trust anchors and checks the
+ revocation state of every certificate of the chain below the anchor with the given checker.</div>
+<dl class="notes">
+<dt>参数:</dt>
+<dd><code>certificate</code> - the end entity (or CA) certificate to validate</dd>
+<dd><code>availableCertificates</code> - the pool of further certificates (e.g. the server certificate store) to resolve intermediate
+            CAs; may be <code>null</code> if the certificate chains directly to an anchor</dd>
+<dd><code>trustAnchors</code> - the trusted Root-CA/Sub-CA certificates provisioned out of band</dd>
+<dd><code>now</code> - the reference time for the validity checks; <code>null</code> skips them</dd>
+<dd><code>revocationChecker</code> - the checker that decides the revocation state of the certificates; the checks run
+            only on a chain that is valid otherwise</dd>
+<dt>返回:</dt>
+<dd>the list of human readable violations; empty if the chain validates</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="isValid(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date)">
 <h3>isValid</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValid</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
@@ -188,6 +236,30 @@ loadScripts(document, 'script');</script>
             CAs; may be <code>null</code> if the certificate chains directly to an anchor</dd>
 <dd><code>trustAnchors</code> - the trusted Root-CA/Sub-CA certificates provisioned out of band</dd>
 <dd><code>now</code> - the reference time for the validity checks; <code>null</code> skips them</dd>
+<dt>返回:</dt>
+<dd><code>true</code> if the chain validates without violations</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isValid(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)">
+<h3>isValid</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValid</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&nbsp;certificate,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;availableCertificates,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;&nbsp;trustAnchors,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Date.html" title="java.util中的类或接口" class="external-link">Date</a>&nbsp;now,
+ <a href="RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a>&nbsp;revocationChecker)</span></div>
+<div class="block">Convenience variant of <a href="#validate(java.security.cert.X509Certificate,java.util.List,java.util.Set,java.util.Date,io.github.viewway.jdlms.certificates.RevocationChecker)"><code>validate(X509Certificate, List, Set, Date, RevocationChecker)</code></a>
+ with a single verdict.</div>
+<dl class="notes">
+<dt>参数:</dt>
+<dd><code>certificate</code> - the end entity (or CA) certificate to validate</dd>
+<dd><code>availableCertificates</code> - the pool of further certificates (e.g. the server certificate store) to resolve intermediate
+            CAs; may be <code>null</code> if the certificate chains directly to an anchor</dd>
+<dd><code>trustAnchors</code> - the trusted Root-CA/Sub-CA certificates provisioned out of band</dd>
+<dd><code>now</code> - the reference time for the validity checks; <code>null</code> skips them</dd>
+<dd><code>revocationChecker</code> - the checker that decides the revocation state of the certificates; the checks run
+            only on a chain that is valid otherwise</dd>
 <dt>返回:</dt>
 <dd><code>true</code> if the chain validates without violations</dd>
 </dl>

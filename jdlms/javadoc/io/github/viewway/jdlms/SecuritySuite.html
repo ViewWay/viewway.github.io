@@ -227,33 +227,39 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the certificate of the association peer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SecuritySuite.SecurityPolicy.html" title="io.github.viewway.jdlms 中的枚举类">SecuritySuite.SecurityPolicy</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSecurityPolicy()" class="member-name-link">getSecurityPolicy</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRevocationChecker()" class="member-name-link">getRevocationChecker</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the revocation checker the peer certificate chains are checked with.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SecuritySuite.SecurityPolicy.html" title="io.github.viewway.jdlms 中的枚举类">SecuritySuite.SecurityPolicy</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSecurityPolicy()" class="member-name-link">getSecurityPolicy</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the security policy of the suite, the protection the security control byte announces
  (Green Book Ed.10 Table 34 and Table 37).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTrustAnchors()" class="member-name-link">getTrustAnchors</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="java.util中的类或接口" class="external-link">Set</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/X509Certificate.html" title="java.security.cert中的类或接口" class="external-link">X509Certificate</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTrustAnchors()" class="member-name-link">getTrustAnchors</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the trust anchors the peer certificate chain is validated against.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBroadcastTransmission()" class="member-name-link">isBroadcastTransmission</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBroadcastTransmission()" class="member-name-link">isBroadcastTransmission</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the suite announces broadcast transmission: the Key_Set subfield bit 6 of the
  security control byte (Green Book Ed.10 Table 37).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isGeneralProtection()" class="member-name-link">isGeneralProtection</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isGeneralProtection()" class="member-name-link">isGeneralProtection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the general-protection feature is in use.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#newSecuritySuiteFrom(io.github.viewway.jdlms.SecuritySuite)" class="member-name-link">newSecuritySuiteFrom</a><wbr>(<a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a>&nbsp;suite)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#newSecuritySuiteFrom(io.github.viewway.jdlms.SecuritySuite)" class="member-name-link">newSecuritySuiteFrom</a><wbr>(<a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a>&nbsp;suite)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a deep copy of the suite: an instance of the same class with copies of all key
- arrays, the same policy, mechanisms, EC keys, certificates, trust anchors and flags.</div>
+ arrays, the same policy, mechanisms, EC keys, certificates, trust anchors, revocation checker
+ and flags.</div>
 </div>
 </div>
 </div>
@@ -423,6 +429,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getRevocationChecker()">
+<h3>getRevocationChecker</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="certificates/RevocationChecker.html" title="io.github.viewway.jdlms.certificates中的接口">RevocationChecker</a></span>&nbsp;<span class="element-name">getRevocationChecker</span>()</div>
+<div class="block">Returns the revocation checker the peer certificate chains are checked with.</div>
+<dl class="notes">
+<dt>返回:</dt>
+<dd>the checker of the suite, <a href="certificates/RevocationChecker.html#none()"><code>RevocationChecker.none()</code></a> for a suite without one</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="getAuthenticationMechanism()">
 <h3>getAuthenticationMechanism</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthenticationMechanism.html" title="io.github.viewway.jdlms 中的枚举类">AuthenticationMechanism</a></span>&nbsp;<span class="element-name">getAuthenticationMechanism</span>()</div>
@@ -494,9 +511,9 @@ loadScripts(document, 'script');</script>
 <h3>newSecuritySuiteFrom</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></span>&nbsp;<span class="element-name">newSecuritySuiteFrom</span><wbr><span class="parameters">(<a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a>&nbsp;suite)</span></div>
 <div class="block">Creates a deep copy of the suite: an instance of the same class with copies of all key
- arrays, the same policy, mechanisms, EC keys, certificates, trust anchors and flags. The copy
- shares no key array with the original, so renewing the keys of one suite leaves the other
- untouched.</div>
+ arrays, the same policy, mechanisms, EC keys, certificates, trust anchors, revocation checker
+ and flags. The copy shares no key array with the original, so renewing the keys of one suite
+ leaves the other untouched.</div>
 <dl class="notes">
 <dt>参数:</dt>
 <dd><code>suite</code> - the suite to copy</dd>
