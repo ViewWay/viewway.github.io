@@ -414,6 +414,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#large-data-transfers">Large Data Transfers</a></li>
 <li><a href="#threads-and-shutdown">Threads and Shutting Down</a></li>
 <li><a href="#observing-a-connection">Observing a Connection</a></li>
+<li><a href="#a-pool-of-connections-and-the-asynchronous-client">A Pool of Connections and the Asynchronous Client</a></li>
 </ul>
 </li>
 <li><a href="#modifying-and-compiling-jdlms">Modifying and Compiling jDLMS</a></li>
@@ -1536,6 +1537,136 @@ general block transfer counted once.</p></td>
 drop their clients.</p>
 </div>
 </div>
+<div class="sect2">
+<h3 id="a-pool-of-connections-and-the-asynchronous-client">A Pool of Connections and the Asynchronous Client</h3>
+<div class="paragraph">
+<p><code>DlmsConnectionPool</code> keeps the connections to one meter and runs requests on them for several
+callers at once. It implements <code>AsyncDlmsConnection</code>: the services of <code>DlmsConnection</code> — the reads,
+the writes and the method calls — each answered with a <code>CompletableFuture</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">DlmsConnectionPool meter = DlmsConnectionPool.create(() -&gt; <span class="keyword">new</span> TcpConnectionBuilder(address)
+        .setPort(<span class="integer">4059</span>)
+        .setLogicalDeviceId(<span class="integer">1</span>)
+        .setClientId(<span class="integer">16</span>)
+        .setSecuritySuite(suite)
+        .build());
+
+CompletableFuture&lt;GetResult&gt; clock = meter.get(<span class="keyword">new</span> AttributeAddress(<span class="integer">8</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">0.0.1.0.0.255</span><span class="delimiter">&quot;</span></span>, <span class="integer">2</span>));
+clock.thenAccept(result -&gt; <span class="predefined-type">System</span>.out.println(result.getResultData()));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The pool opens a connection when it needs one and keeps it for the next request: an association
+that stands spare a meter nothing, and the next request saves the whole handshake. How many
+connections it may hold and how long callers wait is set on the builder:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Setting</th>
+<th class="tableblock halign-left valign-top">What it limits. The default is safe for a meter that accepts a single association at a time.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maxConnections</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The connections to the meter at once, in use or spare. Default 1: many meters refuse a second
+association, and a serial line carries one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maxPending</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The requests allowed to wait for a connection. Default 64. A request that finds the queue full
+fails at once instead of waiting in a line without end.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>acquireTimeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long a request may wait for a connection; default 15 s. Then its future completes
+exceptionally with <code>TimeoutException</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maxIdle</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long a spare connection is kept for reuse; default 5 min. A connection idle longer is
+released. <code>Duration.ZERO</code> gives every request a connection of its own — still no more than
+<code>maxConnections</code> at once.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reconnectBackoff(minimum, maximum)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">After a failed attempt to open a connection the pool waits a random time before the next one, so
+that a thousand nodes do not hit a returning meter in the same instant. Default 200 ms to 10 s;
+after consecutive failures the wait doubles up to the maximum, and starts over after a success.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>retryReads</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether a read that failed on a failed connection is repeated once on a fresh one. Default yes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>executor</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the requests run. Default a pool of daemon threads of the pool&#8217;s own. A pool of virtual
+threads (JDK 21) makes the waiting of a request cost no platform thread; an executor given by the
+program is not shut down by the pool.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>What the pool guarantees:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A connection is used by one request at a time and returned when the request ends.</p>
+</li>
+<li>
+<p>A request that ends with an <code>IOException</code> — a timeout included — makes the pool discard that
+connection. An association that failed once is not trusted again; a healthy connection that is
+given up is released first, so the meter frees the association at once.</p>
+</li>
+<li>
+<p>A read is repeated once on a fresh connection when the first attempt failed on the connection;
+the caller sees the result of the repeat, or the exception of the last attempt with the first one
+as its suppressed exception. <strong>A write and a method call are never repeated</strong> by the convenience
+methods: the meter may have executed them before the connection failed. The same holds for a task
+given to <code>submit</code>.</p>
+</li>
+<li>
+<p><code>submit(task)</code> runs several requests on one connection, so that no other caller gets that
+connection in between; <code>submit(task, Retry.ONCE_WHEN_CONNECTION_FAILED)</code> repeats a task that is
+known to be harmless to repeat.</p>
+</li>
+<li>
+<p><code>acquire()</code> hands out a connection as a <code>PooledConnection</code> for work of the caller&#8217;s own; its
+<code>close()</code> gives the connection back and never throws.</p>
+</li>
+<li>
+<p><code>close()</code> stops the pool: requests that follow fail at once, spare connections are released, a
+request that is running finishes on its connection. <code>close()</code> returns without waiting for it.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>getStatistics()</code> returns a <code>PoolStatistics</code>: connections opened, reused and discarded, requests
+succeeded, failed and repeated, the waits that ran out, the requests refused because the queue was
+full, and the connections spare and in use at the moment.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">DlmsConnectionPool meter = DlmsConnectionPool.builder(factory)
+        .maxConnections(<span class="integer">2</span>)
+        .maxPending(<span class="integer">200</span>)
+        .acquireTimeout(<span class="predefined-type">Duration</span>.ofSeconds(<span class="integer">5</span>))
+        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The pool works on the blocking API and changes nothing in it: a program that opens its connections
+itself is not affected.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -2397,7 +2528,7 @@ root of the project.</p>
 <div id="footer">
 <div id="footer-text">
 Version 2.1.0<br>
-Last updated 2026-12-11 00:02:56 +0500
+Last updated 2026-12-11 01:16:40 +0500
 </div>
 </div>
 </body>

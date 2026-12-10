@@ -182,9 +182,28 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute 6 of interface class ISO_IEC_8_8_0_2_LLC_TYPE_2_SETUP.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#acquire()" class="member-name-link">acquire()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Takes a connection out of the pool for the caller, waiting up to the acquire timeout of the
+ pool: the future answers with the handle that gives the connection back through
+ <a href="io/github/viewway/jdlms/pool/PooledConnection.html#close()"><code>close</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#acquireTimeout(java.time.Duration)" class="member-name-link">acquireTimeout(Duration)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets how long a request may wait for a connection.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#action(boolean,io.github.viewway.jdlms.MethodParameter)" class="member-name-link">action(boolean, MethodParameter)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
 <div class="block">Invokes one method of one object (Green Book Ed.10, 9.3.8, the ACTION service).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#action(boolean,io.github.viewway.jdlms.MethodParameter)" class="member-name-link">action(boolean, MethodParameter)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Invokes one method of one object, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#action(boolean,io.github.viewway.jdlms.MethodParameter)"><code>action</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#action(boolean,io.github.viewway.jdlms.MethodParameter)" class="member-name-link">action(boolean, MethodParameter)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Invokes one method of one object.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#action(boolean,java.util.List)" class="member-name-link">action(boolean, List&lt;MethodParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
@@ -195,10 +214,28 @@ loadScripts(document, 'script');</script>
 <div class="block">Invokes one method of one object with normal priority (Green Book Ed.10, 9.3.8, the ACTION
  service).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#action(io.github.viewway.jdlms.MethodParameter)" class="member-name-link">action(MethodParameter)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Invokes one method of one object with normal priority, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#action(io.github.viewway.jdlms.MethodParameter)"><code>action</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#action(io.github.viewway.jdlms.MethodParameter)" class="member-name-link">action(MethodParameter)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Invokes one method of one object with normal priority.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#action(java.util.List)" class="member-name-link">action(List&lt;MethodParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
 <div class="block">Invokes a list of methods in one request with normal priority (Green Book Ed.10, 9.3.8, the
  ACTION service).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#action(java.util.List)" class="member-name-link">action(List&lt;MethodParameter&gt;)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Invokes a list of methods in one request, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#action(java.util.List)"><code>action</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#action(java.util.List)" class="member-name-link">action(List&lt;MethodParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Invokes a list of methods in one request; the results come back in the order of the request.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/ConformanceSetting.html#ACTION" class="member-name-link">ACTION</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConformanceSetting.html" title="io.github.viewway.jdlms 中的枚举类">ConformanceSetting</a></dt>
 <dd>
@@ -839,6 +876,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/AssociationSnMethod.html" class="type-name-link" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">AssociationSnMethod</a> - <a href="io/github/viewway/jdlms/interfaceclass/method/package-summary.html">io.github.viewway.jdlms.interfaceclass.method</a>中的枚举类</dt>
 <dd>
 <div class="block">Specific methods of interface class ASSOCIATION_SN (class_id 12, version 4), DLMS Blue Book Ed.16 Part 2 clause 4.4.3.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的接口</dt>
+<dd>
+<div class="block">The asynchronous client of the pool: the same services as a <a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类"><code>DlmsConnection</code></a>, each answered
+ with a future instead of blocking the calling thread.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/attestation/AttestationCertificateType.html" class="type-name-link" title="io.github.viewway.jdlms.attestation 中的枚举类">AttestationCertificateType</a> - <a href="io/github/viewway/jdlms/attestation/package-summary.html">io.github.viewway.jdlms.attestation</a>中的枚举类</dt>
 <dd>
@@ -1908,6 +1950,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Builds the manager.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Validates the settings and builds the pool.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/RawMessageData.RawMessageDataBuilder.html#build()" class="member-name-link">build()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/RawMessageData.RawMessageDataBuilder.html" title="io.github.viewway.jdlms中的类">RawMessageData.RawMessageDataBuilder</a></dt>
 <dd>
 <div class="block">Returns the raw message data with the fields set so far.</div>
@@ -1999,6 +2045,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/attestation/QualificationDeclarationContent.html#builder(long,byte%5B%5D,byte%5B%5D,byte%5B%5D,long)" class="member-name-link">builder(long, byte[], byte[], byte[], long)</a> - 类中的静态方法 io.github.viewway.jdlms.attestation.<a href="io/github/viewway/jdlms/attestation/QualificationDeclarationContent.html" title="io.github.viewway.jdlms.attestation中的类">QualificationDeclarationContent</a></dt>
 <dd>
 <div class="block">Creates a builder for a qualification declaration content, version v1.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#builder(io.github.viewway.jdlms.pool.ConnectionFactory)" class="member-name-link">builder(ConnectionFactory)</a> - 类中的静态方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Starts a builder for a pool over the given factory; the settings are validated when
+ <a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#build()"><code>build</code></a> is called.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.html#buildIpv6Packet(io.github.viewway.jdlms.schc.headers.Ipv6Header,io.github.viewway.jdlms.schc.headers.UdpHeader,io.github.viewway.jdlms.schc.headers.CosemWrapperHeader,byte%5B%5D)" class="member-name-link">buildIpv6Packet(Ipv6Header, UdpHeader, CosemWrapperHeader, byte[])</a> - 类中的静态方法 io.github.viewway.jdlms.schc.headers.<a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.html" title="io.github.viewway.jdlms.schc.headers中的类">VirtualPacketBuilder</a></dt>
 <dd>
@@ -2807,6 +2858,24 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Closes the connection and the transport underneath it without releasing the association.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#close()" class="member-name-link">close()</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Closes every pooled connection and stops the threads of the pool: it stops taking requests,
+ closes the connections that idle in the pool at once, lets the tasks that run finish and
+ closes their connections when they are returned, and shuts down the executor and the
+ scheduler when the pool owns them.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#close()" class="member-name-link">close()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Closes the pool: it stops taking requests, releases the connections that idle in it at once
+ (gracefully, so the meter frees the association at once), lets the tasks that run finish and
+ releases their connections when they are returned, and shuts down the executor and the
+ scheduler it owns.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PooledConnection.html#close()" class="member-name-link">close()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PooledConnection.html" title="io.github.viewway.jdlms.pool中的类">PooledConnection</a></dt>
+<dd>
+<div class="block">Hands the connection back to the pool for the next request.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/server/DlmsServer.html#close()" class="member-name-link">close()</a> - 类中的方法 io.github.viewway.jdlms.server.<a href="io/github/viewway/jdlms/server/DlmsServer.html" title="io.github.viewway.jdlms.server中的类">DlmsServer</a></dt>
 <dd>
 <div class="block">Stops the server: the transport stops accepting connections and the connections being served
@@ -3210,6 +3279,10 @@ loadScripts(document, 'script');</script>
 <div class="block">The association was established (the AARE was accepted and the high level security, when the
  mechanism asked for it, passed).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/PooledConnection.html#connection()" class="member-name-link">connection()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PooledConnection.html" title="io.github.viewway.jdlms.pool中的类">PooledConnection</a></dt>
+<dd>
+<div class="block">Returns the connection this handle reserved for its caller.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/JDlmsException.ExceptionId.html#CONNECTION_ALREADY_CLOSED" class="member-name-link">CONNECTION_ALREADY_CLOSED</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/JDlmsException.ExceptionId.html" title="io.github.viewway.jdlms 中的枚举类">JDlmsException.ExceptionId</a></dt>
 <dd>
 <div class="block">The connection was closed before it was used again.</div>
@@ -3253,6 +3326,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Called when the connection was closed on an error.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/ConnectionFactory.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的接口">ConnectionFactory</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的接口</dt>
+<dd>
+<div class="block">Opens one connection to the meter; the pool calls it whenever it needs a connection and never
+ keeps two calls running at the same moment for one pool.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayerListener.html#connectionInterrupted(java.io.IOException)" class="member-name-link">connectionInterrupted(IOException)</a> - 接口中的方法 io.github.viewway.jdlms.sessionlayer.client.<a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayerListener.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口">SessionLayerListener</a></dt>
 <dd>
 <div class="block">Called once when the connection to the peer is broken or was terminated by the peer, or when the
@@ -3290,6 +3368,12 @@ loadScripts(document, 'script');</script>
  <a href="io/github/viewway/jdlms/DlmsConnection.html#getStatistics()"><code>getStatistics</code></a> returns at the moment of the call: the
  requests the connection sent, the responses it received, the retries and the timeouts of the
  exchange, the octets that travelled both ways and the protected frames of the server it refused.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/ConnectionTask.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的接口">ConnectionTask&lt;T&gt;</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的接口</dt>
+<dd>
+<div class="block">A unit of work the pool runs on one pooled connection: the task takes the connection the pool
+ hands it, runs the requests of one application step over it, and its answer becomes the answer
+ of the <a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#submit(io.github.viewway.jdlms.pool.ConnectionTask,io.github.viewway.jdlms.pool.Retry)"><code>submit</code></a> future.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcConnection.html#connectSequence(io.github.viewway.jdlms.settings.client.HdlcSettings)" class="member-name-link">connectSequence(HdlcSettings)</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcConnection.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcConnection</a></dt>
 <dd>
@@ -3513,6 +3597,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/schc/headers/Ipv6Header.html#create(int,int,int,int,int,byte%5B%5D,byte%5B%5D)" class="member-name-link">create(int, int, int, int, int, byte[], byte[])</a> - 类中的静态方法 io.github.viewway.jdlms.schc.headers.<a href="io/github/viewway/jdlms/schc/headers/Ipv6Header.html" title="io.github.viewway.jdlms.schc.headers中的类">Ipv6Header</a></dt>
 <dd>
 <div class="block">Creates an IPv6 header.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#create(io.github.viewway.jdlms.pool.ConnectionFactory)" class="member-name-link">create(ConnectionFactory)</a> - 类中的静态方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Creates a pool with the default settings: one connection to the meter, sixty-four requests in
+ the pending queue, fifteen seconds of acquire timeout, five minutes of idle timeout, a
+ reconnect back-off of two hundred milliseconds to ten seconds, and the reads of the
+ convenience methods repeated once when their connection failed.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/schc/fr/SchcAckRequest.html#create(io.github.viewway.jdlms.schc.fr.SchcFrProfile,int)" class="member-name-link">create(SchcFrProfile, int)</a> - 类中的静态方法 io.github.viewway.jdlms.schc.fr.<a href="io/github/viewway/jdlms/schc/fr/SchcAckRequest.html" title="io.github.viewway.jdlms.schc.fr中的类">SchcAckRequest</a></dt>
 <dd>
@@ -4158,6 +4249,18 @@ loadScripts(document, 'script');</script>
  blocks of a general block transfer, and hands the notifications of the server to the event
  notification listener (Green Book Ed.10, clause 9).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的类</dt>
+<dd>
+<div class="block">The pool of short-lived connections behind one meter: it keeps at most
+ <a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#maxConnections(int)"><code>maxConnections</code></a> associations to the meter at any moment,
+ serves the requests of the <a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口"><code>asynchronous client</code></a> over them, and closes
+ a connection the moment it stops being trustworthy.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的类</dt>
+<dd>
+<div class="block">The builder of a pool: it carries the settings, validates them in <a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#build()"><code>build</code></a> with
+ a message that names the allowed range, and hands them to the pool it builds.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/DlmsEnumeration.html" class="type-name-link" title="io.github.viewway.jdlms.datatypes中的接口">DlmsEnumeration</a> - <a href="io/github/viewway/jdlms/datatypes/package-summary.html">io.github.viewway.jdlms.datatypes</a>中的接口</dt>
 <dd>
 <div class="block">An enumeration that carries its DLMS wire code: the constant the enumeration names on the wire,
@@ -4555,6 +4658,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/SingleActionScheduleAttribute.html#EXECUTION_TIME" class="member-name-link">EXECUTION_TIME</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/SingleActionScheduleAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SingleActionScheduleAttribute</a></dt>
 <dd>
 <div class="block">Attribute 4 of interface class SINGLE_ACTION_SCHEDULE.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#executor(java.util.concurrent.ExecutorService)" class="member-name-link">executor(ExecutorService)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets the executor the tasks run on.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/CoapSetupAttribute.html#EXPONENTIAL_BACK_OFF" class="member-name-link">EXPONENTIAL_BACK_OFF</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/CoapSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">CoapSetupAttribute</a></dt>
 <dd>
@@ -5009,6 +5116,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads one attribute of one object (Green Book Ed.10, 9.3.6, the GET service).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#get(boolean,io.github.viewway.jdlms.AttributeAddress)" class="member-name-link">get(boolean, AttributeAddress)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Reads one attribute of one object, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#get(boolean,io.github.viewway.jdlms.AttributeAddress)"><code>get</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#get(boolean,io.github.viewway.jdlms.AttributeAddress)" class="member-name-link">get(boolean, AttributeAddress)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Reads one attribute of one object.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#get(boolean,java.util.List)" class="member-name-link">get(boolean, List&lt;AttributeAddress&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
 <div class="block">Reads a list of attributes in one request (Green Book Ed.10, 9.3.6, the GET service).</div>
@@ -5017,6 +5133,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads one attribute of one object with normal priority (Green Book Ed.10, 9.3.6, the GET
  service).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#get(io.github.viewway.jdlms.AttributeAddress)" class="member-name-link">get(AttributeAddress)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Reads one attribute of one object with normal priority, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#get(io.github.viewway.jdlms.AttributeAddress)"><code>get</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#get(io.github.viewway.jdlms.AttributeAddress)" class="member-name-link">get(AttributeAddress)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Reads one attribute of one object with normal priority.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/CosemDate.html#get(io.github.viewway.jdlms.datatypes.CosemDateFormat.Field)" class="member-name-link">get(CosemDateFormat.Field)</a> - 类中的方法 io.github.viewway.jdlms.datatypes.<a href="io/github/viewway/jdlms/datatypes/CosemDate.html" title="io.github.viewway.jdlms.datatypes中的类">CosemDate</a></dt>
 <dd>&nbsp;</dd>
@@ -5038,6 +5163,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads a list of attributes in one request with normal priority (Green Book Ed.10, 9.3.6, the
  GET service).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#get(java.util.List)" class="member-name-link">get(List&lt;AttributeAddress&gt;)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Reads a list of attributes in one request, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#get(java.util.List)"><code>get</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#get(java.util.List)" class="member-name-link">get(List&lt;AttributeAddress&gt;)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Reads a list of attributes in one request; the results come back in the order of the request.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/ConformanceSetting.html#GET" class="member-name-link">GET</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConformanceSetting.html" title="io.github.viewway.jdlms 中的枚举类">ConformanceSetting</a></dt>
 <dd>
@@ -5081,9 +5215,19 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the selector of the selective access.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getAcquireTimeouts()" class="member-name-link">getAcquireTimeouts()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many requests gave up because they waited longer than the acquire timeout of the
+ pool for a connection.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/RawMessageData.Apdu.html#getAcsePdu()" class="member-name-link">getAcsePdu()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/RawMessageData.Apdu.html" title="io.github.viewway.jdlms中的类">RawMessageData.Apdu</a></dt>
 <dd>
 <div class="block">Returns the ACSE APDU.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getActiveConnections()" class="member-name-link">getActiveConnections()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many connections are in use at the moment of the snapshot, reserved by the
+ request that took them.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcFrame.html#getAddressPair()" class="member-name-link">getAddressPair()</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcFrame.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcFrame</a></dt>
 <dd>
@@ -5296,6 +5440,22 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the listener of the connections: it is told about every change of the state of one
  connection.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getConnectionsDiscarded()" class="member-name-link">getConnectionsDiscarded()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many connections the pool closed before their time: a request failed on them (any
+ exception of the task, an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a> included), they idled longer than the
+ idle timeout, the pool was built without reuse and they were closed on their return, or the
+ pool was closed.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getConnectionsOpened()" class="member-name-link">getConnectionsOpened()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many connections the pool opened through its factory since it was built.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getConnectionsReused()" class="member-name-link">getConnectionsReused()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many times a request took a connection that idled in the pool instead of opening
+ a new one.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/server/ServerConnectionInfo.html#getConnectionStatus()" class="member-name-link">getConnectionStatus()</a> - 接口中的方法 io.github.viewway.jdlms.server.<a href="io/github/viewway/jdlms/server/ServerConnectionInfo.html" title="io.github.viewway.jdlms.server中的接口">ServerConnectionInfo</a></dt>
 <dd>
@@ -6580,6 +6740,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the plain form of the payload, as it was sent unciphered or was deciphered.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getPooledConnections()" class="member-name-link">getPooledConnections()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many connections idle in the pool at the moment of the snapshot, ready to serve
+ the next request.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/transportlayer/schc/SchcFragmentationConfig.html#getProfile()" class="member-name-link">getProfile()</a> - 类中的方法 io.github.viewway.jdlms.transportlayer.schc.<a href="io/github/viewway/jdlms/transportlayer/schc/SchcFragmentationConfig.html" title="io.github.viewway.jdlms.transportlayer.schc中的类">SchcFragmentationConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/attestation/QualificationDeclaration.html#getQcaCertificate()" class="member-name-link">getQcaCertificate()</a> - 类中的方法 io.github.viewway.jdlms.attestation.<a href="io/github/viewway/jdlms/attestation/QualificationDeclaration.html" title="io.github.viewway.jdlms.attestation中的类">QualificationDeclaration</a></dt>
@@ -6640,15 +6805,36 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the referencing method the association serves its requests with.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getRejected()" class="member-name-link">getRejected()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many requests were refused at once because the pending queue of the pool was
+ full.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/ConnectionStatistics.html#getRequestRetries()" class="member-name-link">getRequestRetries()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></dt>
 <dd>
 <div class="block">Returns how many transmissions of a request were not answered within the response timeout and
  were sent again.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getRequestsFailed()" class="member-name-link">getRequestsFailed()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many requests of the pool failed with an exception that is neither the full
+ pending queue nor an expired acquire timeout: the task failed, the factory could not open a
+ connection, or the pool was closed.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getRequestsRetried()" class="member-name-link">getRequestsRetried()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many requests were run once more on a fresh connection after their first attempt
+ failed with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>, whether the repeat succeeded or not.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/ConnectionStatistics.html#getRequestsSent()" class="member-name-link">getRequestsSent()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></dt>
 <dd>
 <div class="block">Returns how many request APDUs the connection sent on the line: every transmission of a
  request counts, the repetitions after a response timeout included.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#getRequestsSucceeded()" class="member-name-link">getRequestsSucceeded()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
+<dd>
+<div class="block">Returns how many requests of the pool were answered: the convenience reads, writes and method
+ invocations and the submitted tasks, a repeated request once for its success.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/ConnectionStatistics.html#getRequestsTimedOut()" class="member-name-link">getRequestsTimedOut()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></dt>
 <dd>
@@ -6832,6 +7018,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns an immutable snapshot of the counters of this connection: the requests sent, the
  responses received, the retries and the timeouts of the exchange, the octets both ways and
  the security rejections of the receipt.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#getStatistics()" class="member-name-link">getStatistics()</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Returns an immutable snapshot of the counters of the pool at the moment of the call, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#getStatistics()"><code>getStatistics</code></a> does for one connection.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#getStatistics()" class="member-name-link">getStatistics()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Returns an immutable snapshot of the counters of the pool at the moment of the call.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/server/DlmsServer.html#getStatistics()" class="member-name-link">getStatistics()</a> - 类中的方法 io.github.viewway.jdlms.server.<a href="io/github/viewway/jdlms/server/DlmsServer.html" title="io.github.viewway.jdlms.server中的类">DlmsServer</a></dt>
 <dd>
@@ -8179,6 +8374,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/package-summary.html">io.github.viewway.jdlms.interfaceclass.attribute</a> - 程序包 io.github.viewway.jdlms.interfaceclass.attribute</dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/method/package-summary.html">io.github.viewway.jdlms.interfaceclass.method</a> - 程序包 io.github.viewway.jdlms.interfaceclass.method</dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a> - 程序包 io.github.viewway.jdlms.pool</dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/schc/package-summary.html">io.github.viewway.jdlms.schc</a> - 程序包 io.github.viewway.jdlms.schc</dt>
 <dd>&nbsp;</dd>
@@ -10283,6 +10480,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="io/github/viewway/jdlms/schc/fr/SchcFrProfile.Builder.html#maxAckRequests(int)" class="member-name-link">maxAckRequests(int)</a> - 类中的方法 io.github.viewway.jdlms.schc.fr.<a href="io/github/viewway/jdlms/schc/fr/SchcFrProfile.Builder.html" title="io.github.viewway.jdlms.schc.fr中的类">SchcFrProfile.Builder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#maxConnections(int)" class="member-name-link">maxConnections(int)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets the quota of connections to the meter: at most this many associations exist at any
+ moment, pooled or in use.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#maxIdle(java.time.Duration)" class="member-name-link">maxIdle(Duration)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets how long a connection may idle in the pool before it is closed and not reused.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeTunnelSetupAttribute.html#MAXIMUM_INCOMING_TRANSFER_SIZE" class="member-name-link">MAXIMUM_INCOMING_TRANSFER_SIZE</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeTunnelSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeTunnelSetupAttribute</a></dt>
 <dd>
 <div class="block">Attribute 2: maximum_incoming_transfer_size.</div>
@@ -10299,6 +10505,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the upper bound for one reassembled SCHC packet in bytes, see
  <a href="io/github/viewway/jdlms/schc/fr/SchcFrProfile.html#maxPacketBytes"><code>SchcFrProfile.maxPacketBytes</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#maxPending(int)" class="member-name-link">maxPending(int)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets how many requests may wait for a connection at once; a request that finds the queue
+ full fails at once with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>, which is the back-pressure of the pool
+ against an endless queue.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/CosemDate.Month.html#MAY" class="member-name-link">MAY</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.datatypes.<a href="io/github/viewway/jdlms/datatypes/CosemDate.Month.html" title="io.github.viewway.jdlms.datatypes 中的枚举类">CosemDate.Month</a></dt>
 <dd>
@@ -10657,6 +10869,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunSetupAttribute.html#NETWORK_NAME" class="member-name-link">NETWORK_NAME</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WiSunSetupAttribute</a></dt>
 <dd>
 <div class="block">Attribute 2: network_name.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/Retry.html#NEVER" class="member-name-link">NEVER</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/Retry.html" title="io.github.viewway.jdlms.pool 中的枚举类">Retry</a></dt>
+<dd>
+<div class="block">The request runs exactly once.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/datatypes/DataObject.html#newArrayData(java.util.List)" class="member-name-link">newArrayData(List&lt;DataObject&gt;)</a> - 类中的静态方法 io.github.viewway.jdlms.datatypes.<a href="io/github/viewway/jdlms/datatypes/DataObject.html" title="io.github.viewway.jdlms.datatypes中的类">DataObject</a></dt>
 <dd>
@@ -11185,6 +11401,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Called by the SCHC transport layer for every APDU it has received in full.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/Retry.html#ONCE_WHEN_CONNECTION_FAILED" class="member-name-link">ONCE_WHEN_CONNECTION_FAILED</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/Retry.html" title="io.github.viewway.jdlms.pool 中的枚举类">Retry</a></dt>
+<dd>
+<div class="block">When the first attempt fails with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>, the pool discards the connection
+ and runs the request once more on a connection it opens fresh for the repeat (the reconnect
+ back-off of the pool delays the opening when the meter refuses connections).</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/EventNotificationListener.html#onDataNotification(long,long,io.github.viewway.jdlms.datatypes.DataObject)" class="member-name-link">onDataNotification(long, long, DataObject)</a> - 接口中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/EventNotificationListener.html" title="io.github.viewway.jdlms中的接口">EventNotificationListener</a></dt>
 <dd>
 <div class="block">Called for a data notification the server sent.</div>
@@ -11261,6 +11483,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcConnection.html#onTransportLayerOpen()" class="member-name-link">onTransportLayerOpen()</a> - 类中的方法 io.github.viewway.jdlms.sessionlayer.hdlc.<a href="io/github/viewway/jdlms/sessionlayer/hdlc/HdlcConnection.html" title="io.github.viewway.jdlms.sessionlayer.hdlc中的类">HdlcConnection</a></dt>
 <dd>
 <div class="block">Starts the reader of the received frames and arms the inactivity watchdog.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/ConnectionFactory.html#open()" class="member-name-link">open()</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/ConnectionFactory.html" title="io.github.viewway.jdlms.pool中的接口">ConnectionFactory</a></dt>
+<dd>
+<div class="block">Opens and associates one connection to the meter (the association request of the connection
+ builder has run when this returns).</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/transportlayer/client/Iec21Layer.html#open()" class="member-name-link">open()</a> - 类中的方法 io.github.viewway.jdlms.transportlayer.client.<a href="io/github/viewway/jdlms/transportlayer/client/Iec21Layer.html" title="io.github.viewway.jdlms.transportlayer.client中的类">Iec21Layer</a></dt>
 <dd>&nbsp;</dd>
@@ -11501,6 +11728,19 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908DiagnosticAttribute.html#PLC_SIGNAL_QUALITY_STATUS" class="member-name-link">PLC_SIGNAL_QUALITY_STATUS</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908DiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">IsoIec14908DiagnosticAttribute</a></dt>
 <dd>
 <div class="block">Attribute 2: plc_signal_quality_status.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PooledConnection.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的类">PooledConnection</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的类</dt>
+<dd>
+<div class="block">One connection taken out of the pool by <a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#acquire()"><code>acquire</code></a>: the handle
+ carries the connection while the caller works with it and hands it back to the pool on
+ <a href="io/github/viewway/jdlms/pool/PooledConnection.html#close()"><code>close</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html" class="type-name-link" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的类</dt>
+<dd>
+<div class="block">An immutable snapshot of the counters of one pool, what
+ <a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#getStatistics()"><code>getStatistics</code></a> returns at the moment of the call: the
+ connections it opened, reused and discarded, the requests it answered and failed, and the
+ connections it serves at the moment of the snapshot.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/settings/client/TcpSettings.html#port()" class="member-name-link">port()</a> - 接口中的方法 io.github.viewway.jdlms.settings.client.<a href="io/github/viewway/jdlms/settings/client/TcpSettings.html" title="io.github.viewway.jdlms.settings.client中的接口">TcpSettings</a></dt>
 <dd>
@@ -12007,6 +12247,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Builds a receiver abort frame for the profile (DTag 0).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#reconnectBackoff(java.time.Duration,java.time.Duration)" class="member-name-link">reconnectBackoff(Duration, Duration)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets the reconnect back-off: after a failed attempt to open a connection the pool waits a
+ random time between the minimum grown by a factor of two per consecutive failure and the
+ maximum before the next attempt, and resets the growth after a success.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/ConnectionBuilder.SettingsImpl.html#referencingMethod()" class="member-name-link">referencingMethod()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConnectionBuilder.SettingsImpl.html" title="io.github.viewway.jdlms中的类">ConnectionBuilder.SettingsImpl</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/SerialConnectionBuilder.HdlcSettingsImpl.html#referencingMethod()" class="member-name-link">referencingMethod()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/SerialConnectionBuilder.HdlcSettingsImpl.html" title="io.github.viewway.jdlms中的类">SerialConnectionBuilder.HdlcSettingsImpl</a></dt>
@@ -12464,6 +12710,16 @@ loadScripts(document, 'script');</script>
  object list of the association object names every object with its base name, its interface
  class and its version (Blue Book Ed.16 part 2, the "Association SN" object, class 12).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/Retry.html" class="type-name-link" title="io.github.viewway.jdlms.pool 中的枚举类">Retry</a> - <a href="io/github/viewway/jdlms/pool/package-summary.html">io.github.viewway.jdlms.pool</a>中的枚举类</dt>
+<dd>
+<div class="block">Whether a request that failed because its connection failed is run once more on a fresh
+ connection.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html#retryReads(io.github.viewway.jdlms.pool.Retry)" class="member-name-link">retryReads(Retry)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.Builder.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool.Builder</a></dt>
+<dd>
+<div class="block">Sets whether the reads of the convenience methods are repeated once on a fresh connection
+ after their first attempt failed with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html#ROOT_CA" class="member-name-link">ROOT_CA</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.certificates.<a href="io/github/viewway/jdlms/certificates/DlmsCertificateType.html" title="io.github.viewway.jdlms.certificates 中的枚举类">DlmsCertificateType</a></dt>
 <dd>
 <div class="block">Certificate of the Root CA: the self-signed trust anchor of the PKI (Table 33).</div>
@@ -12537,6 +12793,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/OneTimeKeySessionManager.SessionTask.html#run(io.github.viewway.jdlms.DlmsConnection)" class="member-name-link">run(DlmsConnection)</a> - 接口中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/OneTimeKeySessionManager.SessionTask.html" title="io.github.viewway.jdlms中的接口">OneTimeKeySessionManager.SessionTask</a></dt>
 <dd>
 <div class="block">Runs the business of the session.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/ConnectionTask.html#run(io.github.viewway.jdlms.DlmsConnection)" class="member-name-link">run(DlmsConnection)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/ConnectionTask.html" title="io.github.viewway.jdlms.pool中的接口">ConnectionTask</a></dt>
+<dd>
+<div class="block">Runs the work of this task on the given connection.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html#runSession(io.github.viewway.jdlms.OneTimeKeySessionManager.SessionTask)" class="member-name-link">runSession(OneTimeKeySessionManager.SessionTask&lt;R&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类">OneTimeKeySessionManager</a></dt>
 <dd>
@@ -13425,6 +13685,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Writes one attribute of one object (Green Book Ed.10, 9.3.7, the SET service).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#set(boolean,io.github.viewway.jdlms.SetParameter)" class="member-name-link">set(boolean, SetParameter)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Writes one attribute of one object, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#set(boolean,io.github.viewway.jdlms.SetParameter)"><code>set</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#set(boolean,io.github.viewway.jdlms.SetParameter)" class="member-name-link">set(boolean, SetParameter)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Writes one attribute of one object.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#set(boolean,java.util.List)" class="member-name-link">set(boolean, List&lt;SetParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
 <div class="block">Writes a list of attributes in one request (Green Book Ed.10, 9.3.7, the SET service).</div>
@@ -13434,10 +13703,29 @@ loadScripts(document, 'script');</script>
 <div class="block">Writes one attribute of one object with normal priority (Green Book Ed.10, 9.3.7, the SET
  service).</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#set(io.github.viewway.jdlms.SetParameter)" class="member-name-link">set(SetParameter)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Writes one attribute of one object with normal priority, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#set(io.github.viewway.jdlms.SetParameter)"><code>set</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#set(io.github.viewway.jdlms.SetParameter)" class="member-name-link">set(SetParameter)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Writes one attribute of one object with normal priority.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/DlmsConnection.html#set(java.util.List)" class="member-name-link">set(List&lt;SetParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/DlmsConnection.html" title="io.github.viewway.jdlms中的类">DlmsConnection</a></dt>
 <dd>
 <div class="block">Writes a list of attributes in one request with normal priority (Green Book Ed.10, 9.3.7,
  the SET service).</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#set(java.util.List)" class="member-name-link">set(List&lt;SetParameter&gt;)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Writes a list of attributes in one request, like
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#set(java.util.List)"><code>set</code></a>.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#set(java.util.List)" class="member-name-link">set(List&lt;SetParameter&gt;)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Writes a list of attributes in one request; the results come back in the order of the
+ request.</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/ConformanceSetting.html#SET" class="member-name-link">SET</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ConformanceSetting.html" title="io.github.viewway.jdlms 中的枚举类">ConformanceSetting</a></dt>
 <dd>
@@ -14166,6 +14454,23 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads a string valued attribute from an X.500 principal by its object identifier.</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#submit(io.github.viewway.jdlms.pool.ConnectionTask)" class="member-name-link">submit(ConnectionTask&lt;T&gt;)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Runs the task on one pooled connection and answers with what the task returns.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#submit(io.github.viewway.jdlms.pool.ConnectionTask)" class="member-name-link">submit(ConnectionTask&lt;T&gt;)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Runs the task on one pooled connection, exactly once.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html#submit(io.github.viewway.jdlms.pool.ConnectionTask,io.github.viewway.jdlms.pool.Retry)" class="member-name-link">submit(ConnectionTask&lt;T&gt;, Retry)</a> - 接口中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/AsyncDlmsConnection.html" title="io.github.viewway.jdlms.pool中的接口">AsyncDlmsConnection</a></dt>
+<dd>
+<div class="block">Runs the task on one pooled connection and answers with what the task returns.</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html#submit(io.github.viewway.jdlms.pool.ConnectionTask,io.github.viewway.jdlms.pool.Retry)" class="member-name-link">submit(ConnectionTask&lt;T&gt;, Retry)</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/DlmsConnectionPool.html" title="io.github.viewway.jdlms.pool中的类">DlmsConnectionPool</a></dt>
+<dd>
+<div class="block">Runs the task on one pooled connection, repeated once on a fresh connection when the retry
+ asks for it and the first attempt failed with an <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="java.io中的类或接口" class="external-link"><code>IOException</code></a>.</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908IdentificationAttribute.html#SUBNET_ID" class="member-name-link">SUBNET_ID</a> - 枚举类 中的枚举常量 io.github.viewway.jdlms.interfaceclass.attribute.<a href="io/github/viewway/jdlms/interfaceclass/attribute/IsoIec14908IdentificationAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">IsoIec14908IdentificationAttribute</a></dt>
 <dd>
 <div class="block">Attribute 3: subnet_ID.</div>
@@ -14582,6 +14887,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/github/viewway/jdlms/MethodResult.html#toString()" class="member-name-link">toString()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/MethodResult.html" title="io.github.viewway.jdlms中的类">MethodResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/ObisCode.html#toString()" class="member-name-link">toString()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ObisCode.html" title="io.github.viewway.jdlms中的类">ObisCode</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/github/viewway/jdlms/pool/PoolStatistics.html#toString()" class="member-name-link">toString()</a> - 类中的方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/PoolStatistics.html" title="io.github.viewway.jdlms.pool中的类">PoolStatistics</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/github/viewway/jdlms/RawMessageData.Apdu.html#toString()" class="member-name-link">toString()</a> - 类中的方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/RawMessageData.Apdu.html" title="io.github.viewway.jdlms中的类">RawMessageData.Apdu</a></dt>
 <dd>&nbsp;</dd>
@@ -15779,6 +16086,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">返回带有指定名称的该类的枚举常量。</div>
 </dd>
+<dt><a href="io/github/viewway/jdlms/pool/Retry.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - 枚举类中的静态方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/Retry.html" title="io.github.viewway.jdlms.pool 中的枚举类">Retry</a></dt>
+<dd>
+<div class="block">返回带有指定名称的该类的枚举常量。</div>
+</dd>
 <dt><a href="io/github/viewway/jdlms/RawMessageData.MessageSource.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - 枚举类中的静态方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/RawMessageData.MessageSource.html" title="io.github.viewway.jdlms 中的枚举类">RawMessageData.MessageSource</a></dt>
 <dd>
 <div class="block">返回带有指定名称的该类的枚举常量。</div>
@@ -16725,6 +17036,11 @@ loadScripts(document, 'script');</script>
 顺序与声明这些常量的顺序相同</div>
 </dd>
 <dt><a href="io/github/viewway/jdlms/ObisCode.Medium.html#values()" class="member-name-link">values()</a> - 枚举类中的静态方法 io.github.viewway.jdlms.<a href="io/github/viewway/jdlms/ObisCode.Medium.html" title="io.github.viewway.jdlms 中的枚举类">ObisCode.Medium</a></dt>
+<dd>
+<div class="block">返回包含该枚举类的常量的数组，
+顺序与声明这些常量的顺序相同</div>
+</dd>
+<dt><a href="io/github/viewway/jdlms/pool/Retry.html#values()" class="member-name-link">values()</a> - 枚举类中的静态方法 io.github.viewway.jdlms.pool.<a href="io/github/viewway/jdlms/pool/Retry.html" title="io.github.viewway.jdlms.pool 中的枚举类">Retry</a></dt>
 <dd>
 <div class="block">返回包含该枚举类的常量的数组，
 顺序与声明这些常量的顺序相同</div>

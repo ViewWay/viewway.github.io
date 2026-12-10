@@ -5,6 +5,7 @@ io.github.viewway.jdlms.datatypes
 io.github.viewway.jdlms.interfaceclass
 io.github.viewway.jdlms.interfaceclass.attribute
 io.github.viewway.jdlms.interfaceclass.method
+io.github.viewway.jdlms.pool
 io.github.viewway.jdlms.schc
 io.github.viewway.jdlms.schc.config
 io.github.viewway.jdlms.schc.fr
