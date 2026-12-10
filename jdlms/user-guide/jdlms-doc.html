@@ -413,6 +413,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#per-client-access-rights">Per-Client Access Rights</a></li>
 <li><a href="#large-data-transfers">Large Data Transfers</a></li>
 <li><a href="#threads-and-shutdown">Threads and Shutting Down</a></li>
+<li><a href="#observing-a-connection">Observing a Connection</a></li>
 </ul>
 </li>
 <li><a href="#modifying-and-compiling-jdlms">Modifying and Compiling jDLMS</a></li>
@@ -1332,6 +1333,209 @@ clients which may disappear sets <code>setInactivityTimeout</code>.</p>
 </ul>
 </div>
 </div>
+<div class="sect2">
+<h3 id="observing-a-connection">Observing a Connection</h3>
+<div class="paragraph">
+<p>A connection tells what happens to it in three ways: a listener for the turns of its life, a
+snapshot of its counters, and log records of named loggers.</p>
+</div>
+<div class="paragraph">
+<p>A <code>ConnectionListener</code> is registered on the builder. It is told when the association was
+established and when the connection stopped being usable on its own — the line broke, or a request
+failed so that the association cannot continue. It is not told when the program itself disconnects
+or closes, and a request that ran into the response timeout is not a loss either: the connection
+may still work. A connection pool drops a connection on <code>connectionLost</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">ConnectionListener listener = <span class="keyword">new</span> ConnectionListener() {
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> connected(DlmsConnection connection) {
+        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">associated: </span><span class="delimiter">&quot;</span></span> + connection.getConformance());
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> connectionLost(DlmsConnection connection, <span class="exception">IOException</span> cause) {
+        <span class="predefined-type">System</span>.out.println(<span class="string"><span class="delimiter">&quot;</span><span class="content">connection lost: </span><span class="delimiter">&quot;</span></span> + cause);
+    }
+};
+
+DlmsConnection connection = <span class="keyword">new</span> TcpConnectionBuilder(<span class="predefined-type">InetAddress</span>.getLoopbackAddress())
+        .setPort(<span class="integer">4059</span>)
+        .setConnectionListener(listener)
+        .build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The callbacks run on library threads: <code>connected</code> on the thread that built the connection, before
+<code>build()</code> returns; <code>connectionLost</code> on the thread that noticed the loss, which is the reader thread
+of the session layer in most cases. A callback must not block, and whatever a callback hands to
+the rest of the program should be treated as coming from another thread. An exception a callback
+throws is logged and otherwise ignored.</p>
+</div>
+<div class="paragraph">
+<p><code>connection.getStatistics()</code> returns a <code>ConnectionStatistics</code>: an immutable snapshot of the
+counters of the connection, taken at the call.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Counter</th>
+<th class="tableblock halign-left valign-top">What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getRequestsSent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The data requests the connection wrote to the meter, a request written again after a timeout
+included. The association request and the confirmations of the block transfer are not requests.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getResponsesReceived</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The complete answers of the meter to a request, a failure answer included. Notifications are not
+responses; an answer that came in general block transfer counts once.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getRequestRetries</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The requests written again because no answer came within the response timeout.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getRequestsTimedOut</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The requests that failed with <code>ResponseTimeoutException</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getBytesSent</code>, <code>getBytesReceived</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The octets handed to the transport and taken from it, every kind of message included.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getSecurityRejections</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The protected messages of the meter that were refused on receipt: a frame counter that was used
+before, an authentication tag that does not match, a text that cannot be deciphered.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The counters are meant for a periodic report — a poller sums them up over its connections every
+minute, a drop in <code>responsesReceived</code> with rising <code>requestRetries</code> shows a link that degrades
+before requests fail.</p>
+</div>
+<div class="paragraph">
+<p>The library logs through <code>java.util.logging</code>, without a logging framework of its own. The records
+are on two named loggers and are switched off unless the program asks for them:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Logger</th>
+<th class="tableblock halign-left valign-top">Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>io.github.viewway.jdlms.server.association</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At <code>FINE</code>: an association established (client id, logical device id, referencing method, security
+mechanisms, the address of the client where the transport has one), an association refused with the
+diagnostic, an association released by the client, an association ended by an error with the cause,
+ended by the inactivity timeout, ended because the server was closed, ended by the write watchdog,
+and a protected message of a client refused on receipt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>io.github.viewway.jdlms.connection</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At <code>FINE</code>: the association established (with the referencing method, the client id, the logical
+device id, the security mechanisms and the negotiated PDU size), the association released or the
+connection closed by the program, the connection lost with its cause, a request written again, a
+request that timed out, a protected message refused on receipt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>io.github.viewway.jdlms.hdlc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At <code>FINE</code>: an HDLC link released with its reason, a link given up after its retransmissions, a
+link interrupted by the line; at <code>FINER</code>: every frame written again.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>To see them on the console:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="predefined-type">Logger</span> logger = <span class="predefined-type">Logger</span>.getLogger(<span class="string"><span class="delimiter">&quot;</span><span class="content">io.github.viewway.jdlms.connection</span><span class="delimiter">&quot;</span></span>);
+logger.setLevel(<span class="predefined-type">Level</span>.FINE);
+<span class="predefined-type">ConsoleHandler</span> handler = <span class="keyword">new</span> <span class="predefined-type">ConsoleHandler</span>();
+handler.setLevel(<span class="predefined-type">Level</span>.FINE);
+logger.addHandler(handler);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The records name addresses, identifiers, lengths and the messages of exceptions. They never contain
+keys, passwords, the values of the authentication, or the content of a message. The library does
+not configure its loggers and writes nothing to the console of the program on its own.</p>
+</div>
+<div class="paragraph">
+<p>On the server the <code>ServerConnectionListener</code> registered on the server builder is told, as before,
+when a connection opens and closes. <code>ServerConnectionInfo.getEndCause()</code> now names why an
+association ended: the failure that ended it — the line broke, the inactivity timeout ran out, a
+message was refused — or <code>null</code> while the connection is open and when the client released the
+association or the server was closed. The exception keeps its class, so a listener can tell a
+timeout from a broken line.</p>
+</div>
+<div class="paragraph">
+<p><code>DlmsServer.getStatistics()</code> returns a <code>ServerStatistics</code>, the counters of the whole server over
+every transport it serves:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Counter</th>
+<th class="tableblock halign-left valign-top">What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getAssociationsEstablished</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The association requests answered with an acceptance.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getAssociationsRefused</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The association requests answered with a rejection, whatever the reason was.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getAssociationsReleased</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The associations the client released.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getAssociationsEndedByError</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The associations a failure ended. An association ended by closing the server counts in none of
+these.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getOpenAssociations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The associations established at the moment of the call.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getMessagesReceived</code>, <code>getMessagesSent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The messages the server took from its associations and wrote to them, a message that travelled in
+general block transfer counted once.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A rise in <code>associationsRefused</code> is a client with a wrong password or a wrong address at the door;
+<code>associationsEndedByError</code> going up with <code>getEndCause()</code> reporting timeouts points at links that
+drop their clients.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -2193,7 +2397,7 @@ root of the project.</p>
 <div id="footer">
 <div id="footer-text">
 Version 2.1.0<br>
-Last updated 2026-12-10 15:28:01 +0500
+Last updated 2026-12-11 00:02:56 +0500
 </div>
 </div>
 </body>

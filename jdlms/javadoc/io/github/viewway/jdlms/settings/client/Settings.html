@@ -131,93 +131,99 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the SAP the client calls the server with: the public client 16 for the management
  association (Green Book Ed.10, 9.4.4).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="../../FrameCounterStore.html" title="io.github.viewway.jdlms中的接口">FrameCounterStore</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#frameCounterStore()" class="member-name-link">frameCounterStore</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="../../ConnectionListener.html" title="io.github.viewway.jdlms中的接口">ConnectionListener</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#connectionListener()" class="member-name-link">connectionListener</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns the listener the client tells of the life of the connection: the establishment of the
+ association and the loss of the connection (Green Book Ed.10, 9.4.5).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="../../FrameCounterStore.html" title="io.github.viewway.jdlms中的接口">FrameCounterStore</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#frameCounterStore()" class="member-name-link">frameCounterStore</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Returns the store the frame counters of the ciphered associations are taken from (Green Book
  Ed.10, 9.2.7.2): the invocation counter of an AES-GCM protected APDU must grow strictly.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#generalBlockTransfer()" class="member-name-link">generalBlockTransfer</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#generalBlockTransfer()" class="member-name-link">generalBlockTransfer</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Returns whether the client proposes the general-block-transfer feature of the Green Book
  Ed.10 9.3.4 in the association.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#hdlcMaxInformationLength()" class="member-name-link">hdlcMaxInformationLength</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#hdlcMaxInformationLength()" class="member-name-link">hdlcMaxInformationLength</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the largest information field an HDLC frame of this connection carries (IEC 62056-46,
  6.4.3.3): the upper bound the standard allows, 2030, by default.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#hlsGmacSharesInvocationCounter()" class="member-name-link">hlsGmacSharesInvocationCounter</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#hlsGmacSharesInvocationCounter()" class="member-name-link">hlsGmacSharesInvocationCounter</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Returns whether the HLS 5 GMAC authentication shares the invocation counter of the ciphered
  APDUs instead of counting its own.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#logicalDeviceId()" class="member-name-link">logicalDeviceId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#logicalDeviceId()" class="member-name-link">logicalDeviceId</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the logical device number of the server the client addresses: the upper HDLC address
  of the frames the client sends (IEC 62056-46, 6.4.2.2), the management logical device 1 by
  default.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#physicalDeviceId()" class="member-name-link">physicalDeviceId</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#physicalDeviceId()" class="member-name-link">physicalDeviceId</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the physical device number of the server the client addresses: the lower HDLC address
  of the frames the client sends (IEC 62056-46, 6.4.2.3), 0 when it stays unsaid.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../RawMessageListener.html" title="io.github.viewway.jdlms中的接口">RawMessageListener</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#rawMessageListener()" class="member-name-link">rawMessageListener</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../RawMessageListener.html" title="io.github.viewway.jdlms中的接口">RawMessageListener</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#rawMessageListener()" class="member-name-link">rawMessageListener</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the listener the client tells every message it exchanges with the server.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ReferencingMethod.html" title="io.github.viewway.jdlms.settings.client 中的枚举类">ReferencingMethod</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#referencingMethod()" class="member-name-link">referencingMethod</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ReferencingMethod.html" title="io.github.viewway.jdlms.settings.client 中的枚举类">ReferencingMethod</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#referencingMethod()" class="member-name-link">referencingMethod</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the referencing method of the association: how the services name the accessed object
  (Green Book Ed.10, the application context of Table 74).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#requestRetries()" class="member-name-link">requestRetries</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#requestRetries()" class="member-name-link">requestRetries</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Returns how often a timed out request is sent again: reads and writes are idempotent, so they
  are repeated as configured.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#responseTimeout()" class="member-name-link">responseTimeout</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#responseTimeout()" class="member-name-link">responseTimeout</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns how long a request waits for the response of the server before the client repeats or
  abandons it.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#securitySuite()" class="member-name-link">securitySuite</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#securitySuite()" class="member-name-link">securitySuite</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the security suite of the association: its keys, its mechanisms and the security
  policy that drives the security control byte (Green Book Ed.10, Table 37).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#selectiveAccessValidationDisabled()" class="member-name-link">selectiveAccessValidationDisabled</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#selectiveAccessValidationDisabled()" class="member-name-link">selectiveAccessValidationDisabled</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns whether the client skips the validation of the selective access descriptors it sends.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>byte[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#systemTitle()" class="member-name-link">systemTitle</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>byte[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#systemTitle()" class="member-name-link">systemTitle</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the system title of the client: the three letter manufacturer identifier of the
  client followed by the five octet device number (Green Book Ed.10, the calling-AP-title the
  AARQ carries, 8 octets).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#updateAuthenticationKey(byte%5B%5D)" class="member-name-link">updateAuthenticationKey</a><wbr>(byte[]&nbsp;authenticationKey)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#updateAuthenticationKey(byte%5B%5D)" class="member-name-link">updateAuthenticationKey</a><wbr>(byte[]&nbsp;authenticationKey)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Replaces the authentication key of the security suite the association uses, the key renewed
  by a key transfer (Green Book Ed.10, 9.2.5.4).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#updateGlobalEncryptionKey(byte%5B%5D)" class="member-name-link">updateGlobalEncryptionKey</a><wbr>(byte[]&nbsp;globalEncryptionKey)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#updateGlobalEncryptionKey(byte%5B%5D)" class="member-name-link">updateGlobalEncryptionKey</a><wbr>(byte[]&nbsp;globalEncryptionKey)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Replaces the global unicast encryption key of the security suite the association uses.</div>
 </div>
 </div>
@@ -362,6 +368,18 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>返回:</dt>
 <dd>the raw message listener, <code>null</code> when nothing listens</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="connectionListener()">
+<h3>connectionListener</h3>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../ConnectionListener.html" title="io.github.viewway.jdlms中的接口">ConnectionListener</a></span>&nbsp;<span class="element-name">connectionListener</span>()</div>
+<div class="block">Returns the listener the client tells of the life of the connection: the establishment of the
+ association and the loss of the connection (Green Book Ed.10, 9.4.5).</div>
+<dl class="notes">
+<dt>返回:</dt>
+<dd>the connection listener, <code>null</code> when nothing listens</dd>
 </dl>
 </section>
 </li>

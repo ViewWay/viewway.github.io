@@ -192,92 +192,99 @@ loadScripts(document, 'script');</script>
  16 for the management association by default.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFrameCounterStore(io.github.viewway.jdlms.FrameCounterStore)" class="member-name-link">setFrameCounterStore</a><wbr>(<a href="FrameCounterStore.html" title="io.github.viewway.jdlms中的接口">FrameCounterStore</a>&nbsp;frameCounterStore)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setConnectionListener(io.github.viewway.jdlms.ConnectionListener)" class="member-name-link">setConnectionListener</a><wbr>(<a href="ConnectionListener.html" title="io.github.viewway.jdlms中的接口">ConnectionListener</a>&nbsp;connectionListener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the listener the client tells of the life of the connection: the establishment of the
+ association before the build returns and the loss of the connection when it stops being
+ usable without the application asking for it.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFrameCounterStore(io.github.viewway.jdlms.FrameCounterStore)" class="member-name-link">setFrameCounterStore</a><wbr>(<a href="FrameCounterStore.html" title="io.github.viewway.jdlms中的接口">FrameCounterStore</a>&nbsp;frameCounterStore)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the store the frame counters of the ciphered associations are taken from (Green Book
  Ed.10, 9.2.7.2): the invocation counter of a protected APDU must grow strictly.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGeneralBlockTransfer(boolean)" class="member-name-link">setGeneralBlockTransfer</a><wbr>(boolean&nbsp;generalBlockTransfer)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGeneralBlockTransfer(boolean)" class="member-name-link">setGeneralBlockTransfer</a><wbr>(boolean&nbsp;generalBlockTransfer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether the client proposes the general block transfer of the Green Book Ed.10, 9.3.4
  in the association.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHdlcMaxInformationLength(int)" class="member-name-link">setHdlcMaxInformationLength</a><wbr>(int&nbsp;hdlcMaxInformationLength)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHdlcMaxInformationLength(int)" class="member-name-link">setHdlcMaxInformationLength</a><wbr>(int&nbsp;hdlcMaxInformationLength)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the largest information field an HDLC frame of the connection carries (IEC 62056-46,
  6.4.3.3): the value the SNRM command of the establishment proposes.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHdlcMaxRetransmissions(int)" class="member-name-link">setHdlcMaxRetransmissions</a><wbr>(int&nbsp;hdlcMaxRetransmissions)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHdlcMaxRetransmissions(int)" class="member-name-link">setHdlcMaxRetransmissions</a><wbr>(int&nbsp;hdlcMaxRetransmissions)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets how often the HDLC session layer sends an unacknowledged frame again before it gives
  the link up (IEC 62056-46, 8.4.5.6.2).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHlsGmacSharesInvocationCounter(boolean)" class="member-name-link">setHlsGmacSharesInvocationCounter</a><wbr>(boolean&nbsp;hlsGmacSharesInvocationCounter)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHlsGmacSharesInvocationCounter(boolean)" class="member-name-link">setHlsGmacSharesInvocationCounter</a><wbr>(boolean&nbsp;hlsGmacSharesInvocationCounter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether the HLS 5 GMAC authentication shares the invocation counter of the ciphered
  APDUs instead of counting its own.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLogicalDeviceId(int)" class="member-name-link">setLogicalDeviceId</a><wbr>(int&nbsp;logicalDeviceId)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLogicalDeviceId(int)" class="member-name-link">setLogicalDeviceId</a><wbr>(int&nbsp;logicalDeviceId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the logical device number of the server the client addresses (IEC 62056-46, 6.4.2.2):
  the management logical device 1 by default.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPhysicalDeviceAddress(int)" class="member-name-link">setPhysicalDeviceAddress</a><wbr>(int&nbsp;physicalDeviceAddress)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPhysicalDeviceAddress(int)" class="member-name-link">setPhysicalDeviceAddress</a><wbr>(int&nbsp;physicalDeviceAddress)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the physical device number of the server the client addresses (IEC 62056-46, 6.4.2.3):
  the lower HDLC address of the frames, 0 when it stays unsaid.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRawMessageListener(io.github.viewway.jdlms.RawMessageListener)" class="member-name-link">setRawMessageListener</a><wbr>(<a href="RawMessageListener.html" title="io.github.viewway.jdlms中的接口">RawMessageListener</a>&nbsp;rawMessageListener)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRawMessageListener(io.github.viewway.jdlms.RawMessageListener)" class="member-name-link">setRawMessageListener</a><wbr>(<a href="RawMessageListener.html" title="io.github.viewway.jdlms中的接口">RawMessageListener</a>&nbsp;rawMessageListener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the listener the client tells every message it exchanges with the server.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setReferencingMethod(io.github.viewway.jdlms.settings.client.ReferencingMethod)" class="member-name-link">setReferencingMethod</a><wbr>(<a href="settings/client/ReferencingMethod.html" title="io.github.viewway.jdlms.settings.client 中的枚举类">ReferencingMethod</a>&nbsp;referencingMethod)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setReferencingMethod(io.github.viewway.jdlms.settings.client.ReferencingMethod)" class="member-name-link">setReferencingMethod</a><wbr>(<a href="settings/client/ReferencingMethod.html" title="io.github.viewway.jdlms.settings.client 中的枚举类">ReferencingMethod</a>&nbsp;referencingMethod)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the referencing method of the association: how the services name the accessed objects
  (Green Book Ed.10, the application context of Table 74).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRequestRetries(int)" class="member-name-link">setRequestRetries</a><wbr>(int&nbsp;requestRetries)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRequestRetries(int)" class="member-name-link">setRequestRetries</a><wbr>(int&nbsp;requestRetries)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets how often a timed out read or write is sent again: reads and writes are idempotent, so
  they are repeated as configured.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setResponseTimeout(int)" class="member-name-link">setResponseTimeout</a><wbr>(int&nbsp;responseTimeout)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setResponseTimeout(int)" class="member-name-link">setResponseTimeout</a><wbr>(int&nbsp;responseTimeout)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets how long a request waits for the response of the server before the client repeats or
  abandons it.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSecuritySuite(io.github.viewway.jdlms.SecuritySuite)" class="member-name-link">setSecuritySuite</a><wbr>(<a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a>&nbsp;securitySuite)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSecuritySuite(io.github.viewway.jdlms.SecuritySuite)" class="member-name-link">setSecuritySuite</a><wbr>(<a href="SecuritySuite.html" title="io.github.viewway.jdlms中的类">SecuritySuite</a>&nbsp;securitySuite)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the security suite of the association: its keys, its mechanisms and its security policy
  (Green Book Ed.10, 9.2.5).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelectiveAccessValidationDisabled(boolean)" class="member-name-link">setSelectiveAccessValidationDisabled</a><wbr>(boolean&nbsp;selectiveAccessValidationDisabled)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelectiveAccessValidationDisabled(boolean)" class="member-name-link">setSelectiveAccessValidationDisabled</a><wbr>(boolean&nbsp;selectiveAccessValidationDisabled)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether the client skips the validation of the selective access descriptors it sends.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSnObjectMapping(java.util.Map)" class="member-name-link">setSnObjectMapping</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="java.util中的类或接口" class="external-link">Map</a>&lt;<a href="ObisCode.html" title="io.github.viewway.jdlms中的类">ObisCode</a>,<wbr><a href="SnObjectInfo.html" title="io.github.viewway.jdlms中的类">SnObjectInfo</a>&gt;&nbsp;snObjectMapping)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSnObjectMapping(java.util.Map)" class="member-name-link">setSnObjectMapping</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="java.util中的类或接口" class="external-link">Map</a>&lt;<a href="ObisCode.html" title="io.github.viewway.jdlms中的类">ObisCode</a>,<wbr><a href="SnObjectInfo.html" title="io.github.viewway.jdlms中的类">SnObjectInfo</a>&gt;&nbsp;snObjectMapping)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the short name mapping the association with short name referencing uses: the objects of
  the server by their OBIS code with the short names they are accessed by (Green Book Ed.10,
  clause 12).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSystemTitle(java.lang.String,long)" class="member-name-link">setSystemTitle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&nbsp;manufacturerId,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSystemTitle(java.lang.String,long)" class="member-name-link">setSystemTitle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="java.lang中的类或接口" class="external-link">String</a>&nbsp;manufacturerId,
  long&nbsp;deviceId)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the system title of the client (Green Book Ed.10, Table 43): the three letter
  manufacturer identifier of the client followed by the five octet device number.</div>
 </div>
@@ -568,6 +575,21 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>参数:</dt>
 <dd><code>rawMessageListener</code> - the listener of the raw messages, may be <code>null</code></dd>
+<dt>返回:</dt>
+<dd>this builder</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="setConnectionListener(io.github.viewway.jdlms.ConnectionListener)">
+<h3>setConnectionListener</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ConnectionBuilder.html" title="ConnectionBuilder中的类型参数">T</a></span>&nbsp;<span class="element-name">setConnectionListener</span><wbr><span class="parameters">(<a href="ConnectionListener.html" title="io.github.viewway.jdlms中的接口">ConnectionListener</a>&nbsp;connectionListener)</span></div>
+<div class="block">Sets the listener the client tells of the life of the connection: the establishment of the
+ association before the build returns and the loss of the connection when it stops being
+ usable without the application asking for it.</div>
+<dl class="notes">
+<dt>参数:</dt>
+<dd><code>connectionListener</code> - the listener of the connection life, may be <code>null</code></dd>
 <dt>返回:</dt>
 <dd>this builder</dd>
 </dl>

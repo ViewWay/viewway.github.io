@@ -194,33 +194,40 @@ implements <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base
 <div class="block">Reads a list of attributes in one request with normal priority (Green Book Ed.10, 9.3.6, the
  GET service).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(boolean,io.github.viewway.jdlms.SetParameter)" class="member-name-link">set</a><wbr>(boolean&nbsp;highPriority,
- <a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&nbsp;parameter)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStatistics()" class="member-name-link">getStatistics</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns an immutable snapshot of the counters of this connection: the requests sent, the
+ responses received, the retries and the timeouts of the exchange, the octets both ways and
+ the security rejections of the receipt.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(boolean,io.github.viewway.jdlms.SetParameter)" class="member-name-link">set</a><wbr>(boolean&nbsp;highPriority,
+ <a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&nbsp;parameter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes one attribute of one object (Green Book Ed.10, 9.3.7, the SET service).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#set(boolean,java.util.List)" class="member-name-link">set</a><wbr>(boolean&nbsp;highPriority,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#set(boolean,java.util.List)" class="member-name-link">set</a><wbr>(boolean&nbsp;highPriority,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&gt;&nbsp;parameters)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Writes a list of attributes in one request (Green Book Ed.10, 9.3.7, the SET service).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(io.github.viewway.jdlms.SetParameter)" class="member-name-link">set</a><wbr>(<a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&nbsp;parameter)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(io.github.viewway.jdlms.SetParameter)" class="member-name-link">set</a><wbr>(<a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&nbsp;parameter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes one attribute of one object with normal priority (Green Book Ed.10, 9.3.7, the SET
  service).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(java.util.List)" class="member-name-link">set</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&gt;&nbsp;parameters)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a><wbr>&lt;<a href="AccessResultCode.html" title="io.github.viewway.jdlms 中的枚举类">AccessResultCode</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(java.util.List)" class="member-name-link">set</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="java.util中的类或接口" class="external-link">List</a>&lt;<a href="SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a>&gt;&nbsp;parameters)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes a list of attributes in one request with normal priority (Green Book Ed.10, 9.3.7,
  the SET service).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEventNotificationListener(io.github.viewway.jdlms.EventNotificationListener)" class="member-name-link">setEventNotificationListener</a><wbr>(<a href="EventNotificationListener.html" title="io.github.viewway.jdlms中的接口">EventNotificationListener</a>&nbsp;listener)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEventNotificationListener(io.github.viewway.jdlms.EventNotificationListener)" class="member-name-link">setEventNotificationListener</a><wbr>(<a href="EventNotificationListener.html" title="io.github.viewway.jdlms中的接口">EventNotificationListener</a>&nbsp;listener)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Registers the listener of the notifications of the server: the event notification, the data
  notification and the information report (Green Book Ed.10, 9.3.15, 9.3.17 and 9.4.6.7).</div>
 </div>
@@ -521,6 +528,20 @@ implements <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base
 <dl class="notes">
 <dt>参数:</dt>
 <dd><code>listener</code> - the listener of the notifications, null to clear</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getStatistics()">
+<h3>getStatistics</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></span>&nbsp;<span class="element-name">getStatistics</span>()</div>
+<div class="block">Returns an immutable snapshot of the counters of this connection: the requests sent, the
+ responses received, the retries and the timeouts of the exchange, the octets both ways and
+ the security rejections of the receipt. The counters are read without a lock while the
+ connection works, so the snapshot is the state at some moment during the call.</div>
+<dl class="notes">
+<dt>返回:</dt>
+<dd>the counters of this connection at the moment of the call</dd>
 </dl>
 </section>
 </li>

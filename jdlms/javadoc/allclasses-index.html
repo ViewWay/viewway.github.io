@@ -349,6 +349,19 @@ loadScripts(document, 'script');</script>
  of the two stations, the security material of the association, the timeouts and the retries of
  the exchange, the HDLC parameters and the features the client proposes in the association.</div>
 </div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/ConnectionListener.html" title="io.github.viewway.jdlms中的接口">ConnectionListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">The observer of the life of a client connection: the connection tells it when the association
+ was established and when the connection stopped being usable without the application asking for
+ it.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/ConnectionStatistics.html" title="io.github.viewway.jdlms中的类">ConnectionStatistics</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">An immutable snapshot of the counters of one client connection, what
+ <a href="io/github/viewway/jdlms/DlmsConnection.html#getStatistics()"><code>getStatistics</code></a> returns at the moment of the call: the
+ requests the connection sent, the responses it received, the retries and the timeouts of the
+ exchange, the octets that travelled both ways and the protected frames of the server it refused.</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab6"><a href="io/github/viewway/jdlms/server/CosemAttribute.html" title="io.github.viewway.jdlms.server 中的批注接口">CosemAttribute</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab6">
 <div class="block">Marks a field of a <a href="io/github/viewway/jdlms/server/CosemInterfaceObject.html" title="io.github.viewway.jdlms.server中的类"><code>CosemInterfaceObject</code></a> as one attribute of the COSEM object (Blue Book
@@ -1695,251 +1708,257 @@ loadScripts(document, 'script');</script>
  limit of concurrent clients, and the callbacks and parameters the association serves the requests
  with.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/transportlayer/ServerTransportLayer.html" title="io.github.viewway.jdlms.server.transportlayer中的接口">ServerTransportLayer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/server/ServerStatistics.html" title="io.github.viewway.jdlms.server中的类">ServerStatistics</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">An immutable snapshot of the counters of one server, what <a href="io/github/viewway/jdlms/server/DlmsServer.html#getStatistics()"><code>getStatistics</code></a> returns at the moment of the call: the associations it established, refused,
+ released and lost to failures, the associations that are open at the moment of the snapshot, and
+ the xDLMS APDUs the associations took from and handed to their clients.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/transportlayer/ServerTransportLayer.html" title="io.github.viewway.jdlms.server.transportlayer中的接口">ServerTransportLayer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">A transport layer a server listens for clients on.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/server/sessionlayer/ServerWrapperLayer.html" title="io.github.viewway.jdlms.server.sessionlayer中的类">ServerWrapperLayer</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/server/sessionlayer/ServerWrapperLayer.html" title="io.github.viewway.jdlms.server.sessionlayer中的类">ServerWrapperLayer</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The server session layer of the TCP configuration: it frames the xDLMS APDUs with the wrapper
  protocol (WPDU, Green Book Ed.10, 7.3.3.2).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SessionKeys.html" title="io.github.viewway.jdlms中的类">SessionKeys</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SessionKeys.html" title="io.github.viewway.jdlms中的类">SessionKeys</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The symmetric key material of an association with one remote server, as managed by the
  <a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类"><code>OneTimeKeySessionManager</code></a>: the current authentication and unicast encryption keys, an optional
  pending pair written ahead of a key transfer (the generation the manager pushes next), and the master key
  (KEK) that wraps transferred keys, see Green Book Ed. 10, 9.2.5.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/SessionKeyStore.html" title="io.github.viewway.jdlms中的接口">SessionKeyStore</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/SessionKeyStore.html" title="io.github.viewway.jdlms中的接口">SessionKeyStore</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The durable storage of the <a href="io/github/viewway/jdlms/SessionKeys.html" title="io.github.viewway.jdlms中的类"><code>SessionKeys</code></a> of one remote server, as used by the
  <a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类"><code>OneTimeKeySessionManager</code></a>: the store is what makes one-time keys survive a crash between the key
  transfer to the meter and the confirmation on the client side, see the manager documentation.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/SessionKeyStrategy.html" title="io.github.viewway.jdlms中的接口">SessionKeyStrategy</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/SessionKeyStrategy.html" title="io.github.viewway.jdlms中的接口">SessionKeyStrategy</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The pluggable key mechanism an <a href="io/github/viewway/jdlms/OneTimeKeySessionManager.html" title="io.github.viewway.jdlms中的类"><code>OneTimeKeySessionManager</code></a> uses to give every session a unique key
  generation, see Green Book Ed. 10, 9.2.5 (key management).</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayer.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口">SessionLayer</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayer.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口">SessionLayer</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The session layer a DLMS/COSEM client talks to its server over: it carries complete xDLMS APDUs
  between the association and the peer, whatever the transport underneath is (the wrapper layer over
  TCP or UDP, or the HDLC layer).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayerListener.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口">SessionLayerListener</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayerListener.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口">SessionLayerListener</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The receiver of the events of a client <a href="io/github/viewway/jdlms/sessionlayer/client/SessionLayer.html" title="io.github.viewway.jdlms.sessionlayer.client中的接口"><code>SessionLayer</code></a>: the complete xDLMS APDUs the peer sends
  and the interruptions of the connection.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SetParameter.html" title="io.github.viewway.jdlms中的类">SetParameter</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">One attribute and the value a set request writes into it.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/settings/client/Settings.html" title="io.github.viewway.jdlms.settings.client中的接口">Settings</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/settings/client/Settings.html" title="io.github.viewway.jdlms.settings.client中的接口">Settings</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The parameters a DLMS/COSEM client connects to its server with: the identities of the two
  stations, the security material of the association and the timeouts of the exchange (Green Book
  Ed.10, clause 9).</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskActiveInitiatorAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskActiveInitiatorAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskActiveInitiatorAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskActiveInitiatorAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SFSK_ACTIVE_INITIATOR (class_id 51, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.10.4.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskMacCountersAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskMacCountersAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskMacCountersAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskMacCountersAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SFSK_MAC_COUNTERS (class_id 53, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.10.6.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/SfskMacCountersMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">SfskMacCountersMethod</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/SfskMacCountersMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">SfskMacCountersMethod</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Specific methods of interface class SFSK_MAC_COUNTERS (class_id 53, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.10.6.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskMacSynchronizationTimeoutsAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskMacSynchronizationTimeoutsAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskMacSynchronizationTimeoutsAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskMacSynchronizationTimeoutsAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SFSK_MAC_SYNCHRONIZATION_TIMEOUTS (class_id 52, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.10.5.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskPhyMacSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskPhyMacSetupAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskPhyMacSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskPhyMacSetupAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SFSK_PHY_MAC_SETUP (class_id 50, version 1), DLMS Blue Book Ed.16 Part 2 clause 4.10.3.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskReportingSystemListAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskReportingSystemListAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SfskReportingSystemListAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SfskReportingSystemListAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SFSK_REPORTING_SYSTEM_LIST (class_id 56, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.10.8.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SingleActionScheduleAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SingleActionScheduleAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SingleActionScheduleAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SingleActionScheduleAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SINGLE_ACTION_SCHEDULE (class_id 22, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.5.7.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SmtpSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SmtpSetupAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SmtpSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SmtpSetupAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SMTP_SETUP (class_id 46, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.9.6.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SnObjectInfo.html" title="io.github.viewway.jdlms中的类">SnObjectInfo</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/SnObjectInfo.html" title="io.github.viewway.jdlms中的类">SnObjectInfo</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The short name of one object of the server: the base name the attributes and the methods of the
  object are addressed by, its interface class and its version, and the first method of its method
  part (Green Book Ed.10, clause 12; Blue Book Ed.16 part 1, 4.4.2).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SpecialDaysTableAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SpecialDaysTableAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/SpecialDaysTableAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">SpecialDaysTableAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class SPECIAL_DAYS_TABLE (class_id 11, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.5.4.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/SpecialDaysTableMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">SpecialDaysTableMethod</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/SpecialDaysTableMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">SpecialDaysTableMethod</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Specific methods of interface class SPECIAL_DAYS_TABLE (class_id 11, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.5.4.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/StatusMappingAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">StatusMappingAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/StatusMappingAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">StatusMappingAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class STATUS_MAPPING (class_id 63, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.3.9.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/transportlayer/StreamAccessor.html" title="io.github.viewway.jdlms.transportlayer中的接口">StreamAccessor</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/transportlayer/StreamAccessor.html" title="io.github.viewway.jdlms.transportlayer中的接口">StreamAccessor</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Access to the byte stream a transport layer carries between the stations.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/TcpConnectionBuilder.html" title="io.github.viewway.jdlms中的类">TcpConnectionBuilder</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/TcpConnectionBuilder.html" title="io.github.viewway.jdlms中的类">TcpConnectionBuilder</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The builder of a client connection over TCP or UDP (IEC 62056-47; Green Book Ed.10, clause 7):
  the address and the port of the server, the transport protocol, the TLS context of a secured
  transport and the session layer over the transport — the wrapper of IEC 62056-47 by default or
  the HDLC data link layer of IEC 62056-46.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/TcpConnectionBuilder.InetTransportProtocol.html" title="io.github.viewway.jdlms 中的枚举类">TcpConnectionBuilder.InetTransportProtocol</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/TcpConnectionBuilder.InetTransportProtocol.html" title="io.github.viewway.jdlms 中的枚举类">TcpConnectionBuilder.InetTransportProtocol</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">The transport protocol the connection runs over: TCP, the stream transport of IEC 62056-47
  4.5, or UDP, the datagram transport of IEC 62056-47 4.4.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/transportlayer/client/TcpLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的类">TcpLayer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/transportlayer/client/TcpLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的类">TcpLayer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The client transport layer of the TCP profile (IEC 62056-47, 4.5 and 7.4; Green Book Ed.10,
  7.4): a byte stream over one TCP connection with the server.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/settings/TcpServerSettings.html" title="io.github.viewway.jdlms.server.settings中的接口">TcpServerSettings</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/settings/TcpServerSettings.html" title="io.github.viewway.jdlms.server.settings中的接口">TcpServerSettings</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The settings of a server on the TCP transport (GB/T 17215.697, IEC 62056-47): the port it listens
  on and the TLS context of the accepted connections.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/settings/client/TcpSettings.html" title="io.github.viewway.jdlms.settings.client中的接口">TcpSettings</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/settings/client/TcpSettings.html" title="io.github.viewway.jdlms.settings.client中的接口">TcpSettings</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The parameters a client connection over TCP or UDP carries with it (IEC 62056-47, the TCP/UDP
  communication profile of the Green Book Ed.10 clause 7): the address and the port of the server,
  the transport protocol the APDUs travel over and the TLS context of a secured transport.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/TcpUdpSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">TcpUdpSetupAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/TcpUdpSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">TcpUdpSetupAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class TCP_UDP_SETUP (class_id 41, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.9.1.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/transportlayer/client/TransportLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的接口">TransportLayer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/transportlayer/client/TransportLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的接口">TransportLayer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The transport layer a client session uses to reach a DLMS server: a byte stream or a datagram
  connection the session opens before it exchanges messages on it.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/UdpHeader.html" title="io.github.viewway.jdlms.schc.headers中的类">UdpHeader</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/UdpHeader.html" title="io.github.viewway.jdlms.schc.headers中的类">UdpHeader</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Immutable UDP header (8 octets) with the RFC 2460 checksum computation.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/transportlayer/client/UdpLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的类">UdpLayer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/transportlayer/client/UdpLayer.html" title="io.github.viewway.jdlms.transportlayer.client中的类">UdpLayer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The client transport layer of the UDP profile (IEC 62056-47, 4.4 and 7.3; Green Book Ed.10,
  7.3): a datagram socket with the server as its peer.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/settings/UdpServerSettings.html" title="io.github.viewway.jdlms.server.settings中的接口">UdpServerSettings</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="io/github/viewway/jdlms/server/settings/UdpServerSettings.html" title="io.github.viewway.jdlms.server.settings中的接口">UdpServerSettings</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">The settings of a server on the UDP transport (GB/T 17215.697, IEC 62056-47): the port it listens
  on.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/UtilityTablesAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">UtilityTablesAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/UtilityTablesAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">UtilityTablesAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class UTILITY_TABLES (class_id 26, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.3.7.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.html" title="io.github.viewway.jdlms.schc.headers中的类">VirtualPacketBuilder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.html" title="io.github.viewway.jdlms.schc.headers中的类">VirtualPacketBuilder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builds and parses the DLMS/COSEM SCHC virtual packet consisting of an IPv6
  base header (40 octets), a UDP header (8 octets), a COSEM wrapper header
  (8 octets) and the DLMS APDU, see IEC 62056-8-12, Annex A.1.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.ParsedHeaders.html" title="io.github.viewway.jdlms.schc.headers中的类">VirtualPacketBuilder.ParsedHeaders</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.ParsedHeaders.html" title="io.github.viewway.jdlms.schc.headers中的类">VirtualPacketBuilder.ParsedHeaders</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The parse result of <a href="io/github/viewway/jdlms/schc/headers/VirtualPacketBuilder.html#fromBytes(byte%5B%5D)"><code>VirtualPacketBuilder.fromBytes(byte[])</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WirelessModeQChannelAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WirelessModeQChannelAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WirelessModeQChannelAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WirelessModeQChannelAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Attributes of interface class WIRELESS_MODE_Q_CHANNEL (class_id 73, version 1), DLMS Blue Book Ed.16 Part 2 clause 4.8.4.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunDiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WiSunDiagnosticAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunDiagnosticAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WiSunDiagnosticAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "Wi-SUN diagnostic" interface class
  (class_id = 96, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.18.2.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/WiSunDiagnosticMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">WiSunDiagnosticMethod</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/WiSunDiagnosticMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">WiSunDiagnosticMethod</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Specific methods of interface class WI_SUN_DIAGNOSTIC (class_id 96, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.18.2.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WiSunSetupAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/WiSunSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">WiSunSetupAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "Wi-SUN setup" interface class
  (class_id = 95, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.18.1.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/WiSunSetupMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">WiSunSetupMethod</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/WiSunSetupMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">WiSunSetupMethod</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Specific methods of interface class WI_SUN_SETUP (class_id 95, version 0), DLMS Blue Book Ed.16 Part 2 clause 4.18.1.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperHeader</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperHeader</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The header of a wrapper PDU (WPDU, Green Book 7.3.3.2): four fields of 16 bits, the protocol
  <code>version</code>, the <code>source wPort</code>, the <code>destination wPort</code> and the <code>length</code> of the
  data the header introduces, which is the complete xDLMS APDU the WPDU carries.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.WrapperHeaderBuilder.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperHeader.WrapperHeaderBuilder</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.WrapperHeaderBuilder.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperHeader.WrapperHeaderBuilder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Builder of an outgoing <a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.html" title="io.github.viewway.jdlms.sessionlayer.client中的类"><code>WrapperHeader</code></a>: the version, the wPorts and the byte order are fixed
  when the builder is created, the length is set per WPDU.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperLayer.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperLayer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperLayer.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperLayer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The client session layer over the wrapper protocol of the Green Book (Ed.10, 7.3.3.2): it puts the
  four field WPDU header on every APDU the association sends, reads the WPDUs of the peer on a
  dedicated receive thread and hands the APDUs they carry to the listener of the session.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperPdu.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperPdu</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="io/github/viewway/jdlms/sessionlayer/client/WrapperPdu.html" title="io.github.viewway.jdlms.sessionlayer.client中的类">WrapperPdu</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">One wrapper PDU (WPDU) the client received from its server: the <a href="io/github/viewway/jdlms/sessionlayer/client/WrapperHeader.html" title="io.github.viewway.jdlms.sessionlayer.client中的类"><code>WrapperHeader</code></a> and the data
  it introduces, which is the complete xDLMS APDU the server sent (Green Book Ed.10, 7.3.3.2).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeNetworkControlAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeNetworkControlAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeNetworkControlAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeNetworkControlAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "ZigBee network control" interface class
  (class_id = 104, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.5.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/ZigBeeNetworkControlMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">ZigBeeNetworkControlMethod</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/method/ZigBeeNetworkControlMethod.html" title="io.github.viewway.jdlms.interfaceclass.method 中的枚举类">ZigBeeNetworkControlMethod</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the methods of the "ZigBee network control" interface class
  (class_id = 104, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.5.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasApsFragmentationAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasApsFragmentationAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasApsFragmentationAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasApsFragmentationAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "ZigBee SAS APS fragmentation" interface class
  (class_id = 103, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.4.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasJoinAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasJoinAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasJoinAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasJoinAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "ZigBee SAS join" interface class
  (class_id = 102, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.3.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasStartupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasStartupAttribute</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeSasStartupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeSasStartupAttribute</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "ZigBee SAS startup" interface class
  (class_id = 101, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.2.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeTunnelSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeTunnelSetupAttribute</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="io/github/viewway/jdlms/interfaceclass/attribute/ZigBeeTunnelSetupAttribute.html" title="io.github.viewway.jdlms.interfaceclass.attribute 中的枚举类">ZigBeeTunnelSetupAttribute</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enumeration of the attributes of the "ZigBee tunnel setup" interface class
  (class_id = 105, version = 0), as specified in DLMS UA 1000-1 Ed. 16 Part 2
  (Blue Book), clause 4.15.6.</div>
